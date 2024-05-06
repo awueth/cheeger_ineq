@@ -61,6 +61,39 @@
 <div id="statements">
 
     
+    <div class="dep-modal-container" id="def:conductance_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:conductance" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">0.2</span></div>
+    <div class="thm_thmcontent">
+<div class="displaymath" id="a0000000003">
+  \[  \varphi (S) = \frac{|\partial S|}{\min \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \} }  \]
+</div>
+</div>
+
+    <a class="latex_link" href="index.html#def:conductance">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/conductance">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
     <div class="dep-modal-container" id="def:volume_modal">
       <div class="dep-modal-content">
           <button class="dep-closebtn">
@@ -73,7 +106,10 @@
       Definition
       </span>
       <span class="definition_thmlabel">0.1</span></div>
-    <div class="thm_thmcontent"><p>  test </p>
+    <div class="thm_thmcontent">
+<div class="displaymath" id="a0000000002">
+  \[  \operatorname{vol}(S) = \sum _{v \in S} d_v  \]
+</div>
 </div>
 
     <a class="latex_link" href="index.html#def:volume">LaTeX</a>
@@ -107,7 +143,7 @@ graphContainer.graphviz({useWorker: true})
     .width(width)
     .height(height)
     .fit(true)
-    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:volume"	[color=blue,		fillcolor="#A3D6FF",		label=volume,		shape=box,		style=filled];}`)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:volume"	[color=blue,		fillcolor="#A3D6FF",		label=volume,		shape=box,		style=filled];	"def:conductance"	[color=blue,		fillcolor="#A3D6FF",		label=conductance,		shape=box,		style=filled];}`)
     .on("end", interactive);
 
 latexLabelEscaper = function(label) {

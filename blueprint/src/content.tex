@@ -12,5 +12,15 @@ Hello this is a test
 \begin{definition}
   \label{def:volume}
   \lean{volume}
-  test
+  \[
+    \vol(S) = \sum_{v \in S} d_v  
+  \]
+\end{definition}
+
+\begin{definition}
+    \label{def:conductance}
+    \lean{conductance}
+    \[
+      \varphi(S) = \frac{|\partial S|}{\min\{ \vol(S), \vol(S^c)  \}}
+    \]
 \end{definition}

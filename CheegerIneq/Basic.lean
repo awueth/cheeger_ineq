@@ -1,8 +1,8 @@
 import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 import CheegerIneq.Cut
+import CheegerIneq.Volume
 
 open BigOperators Finset Matrix
-
 
 variable {V : Type*} [Fintype V] [Nonempty V] [DecidableEq V] (hV : 1 < Fintype.card V )
 variable (G : SimpleGraph V) [DecidableRel G.Adj] (hd : ∀ v : V, 0 < G.degree v)
@@ -28,31 +28,10 @@ theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by
 noncomputable def gap : ℝ :=
   ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
 
-def volume (s : Finset V) : ℕ := ∑ v in s, G.degree v
-
-theorem volume_univ (s : Finset V) : volume G univ = volume G s + volume G sᶜ := by
-  unfold volume
-  rw [← sum_add_sum_compl s]
-
-theorem volume_compl (s : Finset V) : volume G sᶜ = volume G univ - volume G s := by
-  rw [volume_univ G s, add_tsub_cancel_left]
-
-theorem volume_monotone {s t : Finset V} (h : s ⊆ t) : volume G s ≤ volume G t := by
-  unfold volume
-  exact sum_le_sum_of_subset h
-
-theorem volume_univ_le_max (s : Finset V) : volume G univ ≤ 2 * max (volume G s) (volume G sᶜ) := by
-    cases max_cases (volume G s) (volume G sᶜ) with
-    | inl h₁ => rw [h₁.1, volume_univ G s, two_mul]; rel [h₁.2]
-    | inr h₂ => rw [h₂.1, volume_univ G s, two_mul]; rel [h₂.2]
-
 noncomputable def conductance (s : Finset V) : NNReal := cut G s / min (volume G s) (volume G sᶜ)
 
-theorem universe_powerSet_nonempty : (Finset.powerset (Finset.univ : Finset V)).Nonempty := by
-  apply Finset.powerset_nonempty
-
 noncomputable def minConductance : NNReal := (Finset.powerset (Finset.univ : Finset V)).inf'
-  (universe_powerSet_nonempty) (conductance G)
+  (Finset.powerset_nonempty univ) (conductance G)
 
 end preliminaries
 
@@ -101,7 +80,7 @@ theorem three (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) :
 #check max_mul_min
 
 theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
-  obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' universe_powerSet_nonempty (conductance G)
+  obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
 
   have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0} ↦ R G ↑f) := by
     simp only [BddBelow, Set.nonempty_def]
@@ -118,7 +97,6 @@ theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
     · exact sum_gLow_mul_degree G s
     · rfl
 
-  unfold gap
   calc
     gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
     _ ≤ 2 * (conductance G s) := by simp_rw [three G s]
