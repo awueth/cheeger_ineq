@@ -78,10 +78,10 @@ theorem three (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) :
   calc
     2 * ↑(volume G univ) ^ 2 * ↑(cut G s) / (2 * (↑(volume G univ) * ↑(volume G s) * ↑(volume G sᶜ)))
       ≤ (volume G univ : ℝ) * ↑(cut G s) / (↑(volume G s) * ↑(volume G sᶜ)) := by apply calc_helper1
-    _ = ↑(volume G univ) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by simp only [Nat.cast_max, Nat.cast_min, max_mul_min]
+    _ = ↑(volume G univ) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by simp_rw [Nat.cast_max, Nat.cast_min, max_mul_min]
     _ ≤ ↑(2 * max (volume G s) (volume G sᶜ)) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by gcongr; exact volume_univ_le_max G s
-    _ ≤ 2 * (cut G s) / min (volume G s) (volume G sᶜ) := by simp only [Nat.cast_mul, Nat.cast_ofNat, calc_helper2]
-    _ = 2 * conductance G s := by rw [mul_div_assoc]; simp [conductance];
+    _ ≤ 2 * (cut G s) / min (volume G s) (volume G sᶜ) := by simp_rw [Nat.cast_mul, Nat.cast_ofNat, calc_helper2]
+    _ = 2 * conductance G s := by simp [mul_div_assoc, conductance];
 
 theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
