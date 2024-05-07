@@ -59,16 +59,19 @@ theorem one (s : Finset V) :
       = (if (u ∈ s ∧ v ∉ s) ∨ (v ∈ s ∧ u ∉ s) then 1 else 0) := by aesop
   conv_lhs => arg 2; arg 2; intro x; rw [h, ite_or]; rfl; tactic => aesop
   rw [sum_add_distrib]
-  sorry
+  simp only [sum_boole, Finset.filter_filter]
+  rw [← cut, ← cut_alt]
+  ring
 
 theorem two (s : Finset V) :
     ∑ v, (gLow G s v) ^ (2 : ℕ) * G.degree v = (volume G univ) * (volume G s) * (volume G sᶜ) := by
   simp only [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, Set.indicator_apply, mem_coe,
     Pi.one_apply, mul_ite, mul_one, mul_zero]
-  simp [sub_sq', sub_mul, add_mul, sum_sub_distrib, sum_add_distrib]
-  sorry
-
-#check div_self_le_one
+  simp only [sub_sq', ite_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_ite,
+    mul_zero, ite_mul, zero_mul, sub_mul, add_mul, sum_sub_distrib, sum_add_distrib, sum_ite_mem,
+    univ_inter, ← mul_sum]
+  rw [← Nat.cast_sum, ← Nat.cast_sum, ← volume, ← volume, volume_univ G s, Nat.cast_add]
+  ring
 
 theorem three (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) := by
   rw [R, one G s, two G s]
