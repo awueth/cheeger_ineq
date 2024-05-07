@@ -12,11 +12,11 @@ section preliminaries
 
 noncomputable abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v^2 * G.degree v)
 
-theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by
+theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by positivity
+  /-
   unfold R
   apply div_nonneg
   · apply sum_nonneg
-    intro _ _
     simp [sq_nonneg]
   · apply mul_nonneg (zero_le_two);
     apply sum_nonneg
@@ -24,6 +24,7 @@ theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by
     apply mul_nonneg
     · apply sq_nonneg
     · apply Nat.cast_nonneg
+  -/
 
 noncomputable def gap : ℝ :=
   ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
@@ -67,17 +68,17 @@ theorem two (s : Finset V) :
   simp [sub_sq', sub_mul, add_mul, sum_sub_distrib, sum_add_distrib]
   sorry
 
+#check div_self_le_one
+
 theorem three (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) := by
   rw [R, one G s, two G s]
   calc
     2 * ↑(volume G univ) ^ 2 * ↑(cut G s) / (2 * (↑(volume G univ) * ↑(volume G s) * ↑(volume G sᶜ)))
-      = (volume G univ : ℝ) * ↑(cut G s) / (↑(volume G s) * ↑(volume G sᶜ)) := sorry
+      ≤ (volume G univ : ℝ) * ↑(cut G s) / (↑(volume G s) * ↑(volume G sᶜ)) := by apply calc_helper1
     _ = ↑(volume G univ) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by simp only [Nat.cast_max, Nat.cast_min, max_mul_min]
     _ ≤ ↑(2 * max (volume G s) (volume G sᶜ)) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by gcongr; exact volume_univ_le_max G s
-    _ = 2 * ((cut G s) /  min (volume G s) (volume G sᶜ)) := sorry
-    _ = 2 * conductance G s := by simp [conductance];
-
-#check max_mul_min
+    _ ≤ 2 * (cut G s) / min (volume G s) (volume G sᶜ) := by simp only [Nat.cast_mul, Nat.cast_ofNat, calc_helper2]
+    _ = 2 * conductance G s := by rw [mul_div_assoc]; simp [conductance];
 
 theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
