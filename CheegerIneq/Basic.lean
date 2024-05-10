@@ -1,43 +1,34 @@
 import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 import CheegerIneq.Cut
 import CheegerIneq.Volume
+import Mathlib.Data.FinEnum
+import Mathlib.Data.Fin.Tuple.Sort
 
 open BigOperators Finset Matrix
 
-variable {V : Type*} [Fintype V] [Nonempty V] [DecidableEq V] (hV : 1 < Fintype.card V )
+variable {V : Type*} [Fintype V] [Nonempty V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj] (hd : ∀ v : V, 0 < G.degree v)
 
 
-section preliminaries
+noncomputable section preliminaries
 
-noncomputable abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v^2 * G.degree v)
+abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v^2 * G.degree v)
 
 theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by positivity
-  /-
-  unfold R
-  apply div_nonneg
-  · apply sum_nonneg
-    simp [sq_nonneg]
-  · apply mul_nonneg (zero_le_two);
-    apply sum_nonneg
-    intro _ _
-    apply mul_nonneg
-    · apply sq_nonneg
-    · apply Nat.cast_nonneg
-  -/
 
-noncomputable def gap : ℝ :=
-  ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
+def gap : ℝ := ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
 
-noncomputable def conductance (s : Finset V) : NNReal := cut G s / min (volume G s) (volume G sᶜ)
+def conductance (s : Finset V) : NNReal := cut G s / min (volume G s) (volume G sᶜ)
 
-noncomputable def minConductance : NNReal := (Finset.powerset (Finset.univ : Finset V)).inf'
-  (Finset.powerset_nonempty univ) (conductance G)
+def minConductance : NNReal :=
+  (Finset.powerset (Finset.univ : Finset V)).inf' (Finset.powerset_nonempty univ) (conductance G)
 
 end preliminaries
 
 
-noncomputable def gLow (s : Finset V) : V → ℝ :=
+noncomputable section easy
+
+def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
 theorem sum_gLow_mul_degree (s : Finset V) : ∑ v : V, gLow G s v * G.degree v = 0 := by
@@ -105,3 +96,59 @@ theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
     gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
     _ ≤ 2 * (conductance G s) := by simp_rw [three G s]
     _ = 2 * (minConductance G : ℝ) := by rw [minConductance, h]
+
+end easy
+
+
+noncomputable section hard
+
+variable [FinEnum V]
+
+def V' (f : V → ℝ) : Fin (FinEnum.card V) → V :=
+  (@FinEnum.equiv V).invFun ∘ Tuple.sort (f ∘ (@FinEnum.equiv V).invFun)
+
+def sweep (f : V → ℝ) (i : Fin (FinEnum.card V)) : Finset V := {V' f j | j < i}.toFinset
+
+theorem sweep_family_nonempty (f : V → ℝ) (hV : 0 < FinEnum.card V) :
+    {sweep f i | i : Fin (FinEnum.card V)}.toFinset.Nonempty := by
+  rw [Set.toFinset_nonempty, ← Set.range, Set.range_nonempty_iff_nonempty, ← Fin.pos_iff_nonempty]
+  exact hV
+
+def minSweepConductance (f : V → ℝ) (hV : 0 < FinEnum.card V) : NNReal :=
+  {sweep f i | i : Fin (FinEnum.card V)}.toFinset.inf' (sweep_family_nonempty f hV) (conductance G)
+
+theorem minConductance_le_minSweepConductance (f : V → ℝ):
+    minConductance G ≤ (minSweepConductance G f hV) := by
+  simp_rw [minConductance.eq_1, powerset_univ, minSweepConductance, Set.mem_setOf_eq,
+    le_inf'_iff, inf'_le_iff, mem_univ, true_and]
+  intro s _
+  use s
+
+theorem nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
+    {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.Nonempty := by
+  simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
+  use ⟨0, hV⟩
+  have h : sweep f ⟨0, hV⟩ = ∅ := sorry
+  rw [h, volume_empty]
+  apply zero_le
+
+def r (f : V → ℝ) (hV : 0 < FinEnum.card V) : Fin (FinEnum.card V) :=
+  {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.max' (nonempty_helper G f hV)
+
+def vᵣ (f : V → ℝ) (hV : 0 < FinEnum.card V) : V := V' f (r G f hV)
+
+def shift (f : V → ℝ) (h : 0 < FinEnum.card V) : V → ℝ := fun v ↦ f v - f (vᵣ G f h)
+
+theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
+    ∑ v : V, f v ^ 2 * G.degree v ≤ ∑ v : V, (f v - f (vᵣ G f hV)) ^ 2 * G.degree v := by
+  simp only [sub_sq', right_distrib, sub_mul, sum_add_distrib, sum_sub_distrib,
+   add_sub_assoc, le_add_iff_nonneg_right, sub_nonneg]
+  conv_lhs => arg 2; intro v; rw [mul_comm (2 * f v), mul_assoc, mul_assoc]
+  rw [← mul_sum, ← mul_sum, hf, mul_zero, mul_zero]
+  apply sum_nonneg
+  intro v _
+  apply mul_nonneg
+  · apply sq_nonneg
+  · apply Nat.cast_nonneg
+
+end hard
