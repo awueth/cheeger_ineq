@@ -96,3 +96,9 @@ theorem posPart_sub_sq_add_negPart_sub_sq (a b : ℝ) :
     apply lt_trans h15 at h9
     apply lt_irrefl at h9
     contradiction
+
+theorem Set.not_mem_setOf_eq {α : Type u} {x : α} {p : α → Prop} : (x ∉ {y | p y}) = ¬p x := rfl
+
+theorem Set.setOf_eq_empty_iff {α : Type u} {p : α → Prop} : {x | p x} = ∅ ↔ ∀ x, ¬p x := by
+  rw [Set.eq_empty_iff_forall_not_mem]
+  rfl
