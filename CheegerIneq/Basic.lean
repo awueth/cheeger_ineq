@@ -124,7 +124,7 @@ theorem minConductance_le_minSweepConductance (f : V → ℝ):
   intro s _
   use s
 
-theorem nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
+lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
     {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use ⟨0, hV⟩
@@ -152,5 +152,19 @@ theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
   apply mul_nonneg
   · apply sq_nonneg
   · apply Nat.cast_nonneg
+
+theorem part1 (f : V → ℝ) (hf : ∑ v, f v * G.degree v = 0) :
+    min (R G (shift G f hV)⁺) (R G (shift G f hV)⁻) ≤ R G f := by
+  set g := shift G f hV
+  rw [R, R]
+  calc
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2) + ∑ (u : V) (v : V) with G.Adj u v, ((g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, g⁺ v ^ 2 * G.degree v + 2 * ∑ v, g⁻ v ^ 2 * G.degree v) := sorry
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := sorry
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (g u - g v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := sorry
+    _ = (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := sorry
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v - g⁻ v) ^ 2 * G.degree v) := sorry
+    _ = (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, g v ^ 2 * G.degree v) := sorry
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := sorry
+    _ = R G f := sorry
 
 end hard
