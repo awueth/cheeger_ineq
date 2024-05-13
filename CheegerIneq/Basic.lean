@@ -7,7 +7,7 @@ import Mathlib.Data.Fin.Tuple.Sort
 open BigOperators Finset Matrix
 
 variable {V : Type*} [Fintype V] [Nonempty V] [DecidableEq V]
-variable (G : SimpleGraph V) [DecidableRel G.Adj] (hd : ∀ v : V, 0 < G.degree v)
+variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 
 noncomputable section preliminaries
@@ -17,6 +17,10 @@ abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f 
 theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by positivity
 
 def gap : ℝ := ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
+
+theorem gap_exists : ∃ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f = gap G := by
+  unfold gap
+  sorry
 
 def conductance (s : Finset V) : NNReal := cut G s / min (volume G s) (volume G sᶜ)
 
@@ -153,7 +157,7 @@ theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
   · apply sq_nonneg
   · apply Nat.cast_nonneg
 
-theorem part1 (f : V → ℝ) (hf : ∑ v, f v * G.degree v = 0) :
+theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
     min (R G (shift G f hV)⁺) (R G (shift G f hV)⁻) ≤ R G f := by
   set g := shift G f hV
   rw [R, R]
@@ -166,5 +170,15 @@ theorem part1 (f : V → ℝ) (hf : ∑ v, f v * G.degree v = 0) :
     _ = (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, g v ^ 2 * G.degree v) := sorry
     _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := sorry
     _ = R G f := sorry
+
+lemma part2 {f : V → ℝ} (hf : R G f = gap G) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
+  sorry
+
+theorem cheegerIneq_hard (hV : 0 < FinEnum.card V) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
+  obtain ⟨f, hf⟩ := gap_exists G
+  calc
+    _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
+    _ ≤ gap G := part2 G hf
+
 
 end hard
