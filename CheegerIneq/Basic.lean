@@ -157,7 +157,7 @@ theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
   · apply sq_nonneg
   · apply Nat.cast_nonneg
 
-theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
+theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v : V, f v ^ 2 * G.degree v) :
     min (R G (shift G f hV)⁺) (R G (shift G f hV)⁻) ≤ R G f := by
   set g := shift G f hV with hg
 
@@ -174,12 +174,8 @@ theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
        rw [Pi.posPart_apply, Pi.negPart_apply];
        exact sub_sq_le_sq_add_sq (posPart_nonneg g _) (negPart_nonneg g _);
 
-  have : 0 < ∑ v : V, f v ^ 2 * G.degree v := sorry
-  have : 0 < ∑ v : V, g⁺ v ^ 2 * (G.degree v) := sorry
-  have : 0 < ∑ v : V, g⁻ v ^ 2 * (G.degree v) := sorry
-
   calc
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2) + ∑ (u : V) (v : V) with G.Adj u v, ((g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, g⁺ v ^ 2 * G.degree v + 2 * ∑ v, g⁻ v ^ 2 * G.degree v) := by apply min_le_mediant; positivity; positivity
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2) + ∑ (u : V) (v : V) with G.Adj u v, ((g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, g⁺ v ^ 2 * G.degree v + 2 * ∑ v, g⁻ v ^ 2 * G.degree v) := by apply min_le_mediant'; repeat positivity;
     _ = (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by simp_rw [← mul_add, ← sum_add_distrib, add_mul];
     _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by gcongr; simp_rw [h1]
     _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := by gcongr;

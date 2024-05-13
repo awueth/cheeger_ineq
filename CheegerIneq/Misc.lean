@@ -131,3 +131,24 @@ theorem min_le_mediant {c d : ℝ} (a b : ℝ) (hc : 0 < c) (hd : 0 < d) :
     rw [min_eq_right h]
     rw [add_comm a b, add_comm c d]
     apply mediant_right hd hc h
+
+theorem min_le_mediant' {a b c d : ℝ} : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 ≤ d →
+    min (a / c) (b / d) ≤ (a + b) / (c + d) := by
+  intro ha hb hc hd
+  by_cases hc : c = 0
+  · rw [hc, div_zero]
+    have : min 0 (b / d) = 0 := by
+      apply min_eq_left
+      positivity
+    rw [this]
+    positivity
+  · by_cases hd : d = 0
+    · rw [hd, div_zero]
+      have : min (a / c) 0 = 0 := by
+        apply min_eq_right
+        positivity
+      rw [this]
+      positivity
+    · apply min_le_mediant
+      · positivity
+      · positivity
