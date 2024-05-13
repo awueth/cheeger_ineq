@@ -109,7 +109,7 @@ noncomputable section hard
 variable [FinEnum V]
 
 def V' (f : V → ℝ) : Fin (FinEnum.card V) → V :=
-  (@FinEnum.equiv V).invFun ∘ Tuple.sort (f ∘ (@FinEnum.equiv V).invFun)
+  (@FinEnum.equiv V).invFun ∘ Tuple.sort (-f ∘ (@FinEnum.equiv V).invFun)
 
 def sweep (f : V → ℝ) (i : Fin (FinEnum.card V)) : Finset V := {V' f j | j < i}.toFinset
 
@@ -146,8 +146,8 @@ def vᵣ (f : V → ℝ) (hV : 0 < FinEnum.card V) : V := V' f (r G f hV)
 def shift (f : V → ℝ) (h : 0 < FinEnum.card V) : V → ℝ := fun v ↦ f v - f (vᵣ G f h)
 
 theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
-    ∑ v : V, f v ^ 2 * G.degree v ≤ ∑ v : V, (f v - f (vᵣ G f hV)) ^ 2 * G.degree v := by
-  simp only [sub_sq', right_distrib, sub_mul, sum_add_distrib, sum_sub_distrib,
+    ∑ v : V, f v ^ 2 * G.degree v ≤ ∑ v : V, (shift G f hV v) ^ 2 * G.degree v := by
+  simp only [shift, sub_sq', right_distrib, sub_mul, sum_add_distrib, sum_sub_distrib,
    add_sub_assoc, le_add_iff_nonneg_right, sub_nonneg]
   conv_lhs => arg 2; intro v; rw [mul_comm (2 * f v), mul_assoc, mul_assoc]
   rw [← mul_sum, ← mul_sum, hf, mul_zero, mul_zero]
@@ -159,17 +159,31 @@ theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
 
 theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
     min (R G (shift G f hV)⁺) (R G (shift G f hV)⁻) ≤ R G f := by
-  set g := shift G f hV
-  rw [R, R]
+  set g := shift G f hV with hg
+
+  have h1 (u v : V) : (g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2 ≤ (f u - f v) ^ 2 := by
+    calc
+      _ ≤ (g u - g v) ^ 2 := by simp [posPart_sub_sq_add_negPart_sub_sq]
+      _ = (f u - f v) ^ 2 := by simp_rw [hg, shift, sub_sub_sub_cancel_right]
+  have h2 : ∑ v, f v ^ 2 * G.degree v ≤ ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v := by
+    calc
+      _ ≤ ∑ v, g v ^ 2 * G.degree v := sum_sq_deg_le G hf
+      _ = ∑ v, (g⁺ v - g⁻ v) ^ 2 * G.degree v := by simp_rw [Pi.posPart_apply, Pi.negPart_apply, posPart_sub_negPart]
+      _ ≤ ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v := by
+       gcongr;
+       rw [Pi.posPart_apply, Pi.negPart_apply];
+       exact sub_sq_le_sq_add_sq (posPart_nonneg g _) (negPart_nonneg g _);
+
+  have : 0 < ∑ v : V, f v ^ 2 * G.degree v := sorry
+  have : 0 < ∑ v : V, g⁺ v ^ 2 * (G.degree v) := sorry
+  have : 0 < ∑ v : V, g⁻ v ^ 2 * (G.degree v) := sorry
+
   calc
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2) + ∑ (u : V) (v : V) with G.Adj u v, ((g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, g⁺ v ^ 2 * G.degree v + 2 * ∑ v, g⁻ v ^ 2 * G.degree v) := sorry
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := sorry
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (g u - g v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := sorry
-    _ = (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := sorry
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v - g⁻ v) ^ 2 * G.degree v) := sorry
-    _ = (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, g v ^ 2 * G.degree v) := sorry
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := sorry
-    _ = R G f := sorry
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2) + ∑ (u : V) (v : V) with G.Adj u v, ((g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, g⁺ v ^ 2 * G.degree v + 2 * ∑ v, g⁻ v ^ 2 * G.degree v) := by apply min_le_mediant; positivity; positivity
+    _ = (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by simp_rw [← mul_add, ← sum_add_distrib, add_mul];
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by gcongr; simp_rw [h1]
+    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := by gcongr;
+    _ = R G f := rfl
 
 lemma part2 {f : V → ℝ} (hf : R G f = gap G) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
   sorry

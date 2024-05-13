@@ -102,3 +102,32 @@ theorem Set.not_mem_setOf_eq {α : Type u} {x : α} {p : α → Prop} : (x ∉ {
 theorem Set.setOf_eq_empty_iff {α : Type u} {p : α → Prop} : {x | p x} = ∅ ↔ ∀ x, ¬p x := by
   rw [Set.eq_empty_iff_forall_not_mem]
   rfl
+
+theorem sub_sq_le_sq_add_sq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : (a - b) ^ 2 ≤ a ^ 2 + b ^ 2 := by
+  simp only [sub_sq', tsub_le_iff_right, le_add_iff_nonneg_right]
+  positivity
+
+theorem mediant_left {a b c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : a / c ≤ b / d) :
+    (a + b) / (c + d) ≤ b / d := by
+  rw [div_le_div_iff (a := a + b) (b := c + d) (c := b) (d := d) (add_pos hc hd) hd]
+  rw [add_mul, mul_add, add_le_add_iff_right]
+  rw [div_le_div_iff hc hd] at h
+  exact h
+
+theorem mediant_right {a b c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : a / c ≤ b / d) :
+    a / c ≤ (a + b) / (c + d) := by
+  rw [div_le_div_iff (a := a) (b := c) (c := a + b) (d := c + d) hc (add_pos hc hd)]
+  rw [add_mul, mul_add, add_le_add_iff_left]
+  rw [div_le_div_iff hc hd] at h
+  exact h
+
+theorem min_le_mediant {c d : ℝ} (a b : ℝ) (hc : 0 < c) (hd : 0 < d) :
+    min (a / c) (b / d) ≤ (a + b) / (c + d) := by
+  by_cases h : a / c ≤ b / d
+  · rw [min_eq_left h]
+    exact mediant_right hc hd h
+  · push_neg at h
+    apply le_of_lt at h
+    rw [min_eq_right h]
+    rw [add_comm a b, add_comm c d]
+    apply mediant_right hd hc h
