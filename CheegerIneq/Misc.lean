@@ -132,6 +132,7 @@ theorem min_le_mediant {c d : ℝ} (a b : ℝ) (hc : 0 < c) (hd : 0 < d) :
     rw [add_comm a b, add_comm c d]
     apply mediant_right hd hc h
 
+-- only c and d have to be nonnegative
 theorem min_le_mediant' {a b c d : ℝ} : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 ≤ d →
     min (a / c) (b / d) ≤ (a + b) / (c + d) := by
   intro ha hb hc hd

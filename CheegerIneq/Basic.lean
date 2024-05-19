@@ -18,6 +18,7 @@ theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by positivity
 
 def gap : ℝ := ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
 
+-- f must be nonzero
 theorem gap_exists : ∃ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f = gap G := by
   unfold gap
   sorry
