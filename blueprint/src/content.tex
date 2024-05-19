@@ -6,8 +6,7 @@
 % the current file can be a simple sequence of \input. Otherwise It
 % can start with a \section or \chapter for instance.
 
-
-Hello this is a test
+\chapter{Preliminaries}
 
 \begin{definition}
   \label{def:volume}
@@ -15,6 +14,12 @@ Hello this is a test
   \[
     \vol(S) = \sum_{v \in S} d_v  
   \]
+\end{definition}
+
+\begin{definition}
+  \label{def:cut}
+  \lean{cut}
+  We denote by $|\partial S|$ the number of edges with one vertex in $S$ and the other in $S^c$.
 \end{definition}
 
 \begin{definition}
@@ -26,51 +31,90 @@ Hello this is a test
 \end{definition}
 
 \begin{definition}
-  \label{def:gap}
-  \lean{gap}
   \[
-    \lambda_G = \inf_{f} \frac{\sum_{u \sim v} (f(u) - f(v))^2}{\sum_{v} f(v) d_v }  
+    R_G(f) := \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v } 
   \]
 \end{definition}
 
 \begin{definition}
+  \label{def:gap}
+  \lean{gap}
+  \[
+    \lambda_G = \inf_{f} R_G(f)
+  \]
+\end{definition}
+
+\begin{definition}
+  \label{def:cheeger_constant}
+  \lean{minConductance}
   \[
     h_G = \inf_{S} \varphi(S)  
   \]
 \end{definition}
 
+
+
+\chapter{Upper bound of \(\lambda_G\)}
+
+The idea is to define a function \( g \) with \( \sum g(v)d_v = 0 \) such that \( \lambda_G \leq R_G(g) \leq h_G \).
+We will show that the following function \( g_S \) satisfies the desired properties for a subset \( S \subset V \)
+with \( \varphi(S) = h_G \).
+
 \begin{definition}
+  \label{def:gLow}
+  \lean{gLow}
   \[
     g_S := \vol(G) \cdot 1_S - \vol(S)
   \]
 \end{definition}
 
 \begin{lemma}
+  \label{lem:sum_gLow_mul_degree_eq_zero}
+  \lean{sum_gLow_mul_degree_eq_zero}
+  \uses{def:gLow}
   \[
     \sum_v g_S(v) d_v = 0  
   \]
 \end{lemma}
 
+The next two lemmas are used to compute the numerator and the denominator of the Rayleigh quotient of \( g_S \).
+
 \begin{lemma}
+  \label{lem:numerator}
   \[
-    \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(S)^2 \cdot | \partial S |
+    \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(G)^2 \cdot | \partial S |
   \]
 \end{lemma}
 
 \begin{lemma}
+  \label{lem:denominator}
   \[
     \sum_{v} g_S(v)^2 d_v = \vol(G) \cdot \vol(S) \cdot \vol(S^c)  
   \]
 \end{lemma}
 
+Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the following upper bound.
+
 \begin{lemma}
+  \label{lem:rayleigh_of_g}
+  For any subset \( S \) of \( V \) it holds that
   \[
-    R_G (g_S) \leq 2 \varphi(S)
+    R_G (g_S) \leq 2 \varphi(S).
   \]
 \end{lemma}
+\begin{proof}
+  \begin{align*}
+    R_G(g_S) &= \frac{\sum_{u \sim v} (g_S(u) - g_S(v))^2}{2 \sum_{v} g_S(v) d_v} \\
+             &= \frac{2 \cdot \vol(G)^2 \cdot | \partial S |}{2 \vol(G) \cdot \vol(S) \cdot \vol(S^c)} \\
+             &= \frac{\vol(G) \cdot | \partial S |}{\vol(S) \cdot \vol(S^c)}
+  \end{align*}
+\end{proof}
+
+Now we can put all together to prove the main theorem.
 
 \begin{theorem}
   \label{thm:cheeger_easy}
+  \uses{def:cheeger_constant, def:gap, lem:sum_gLow_mul_degree_eq_zero, lem:rayleigh_of_g}
   \[
     \lambda_G \leq 2 h_G
   \]

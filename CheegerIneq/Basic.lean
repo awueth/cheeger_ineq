@@ -36,7 +36,8 @@ noncomputable section easy
 def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
-theorem sum_gLow_mul_degree (s : Finset V) : ∑ v : V, gLow G s v * G.degree v = 0 := by
+theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
+    ∑ v : V, gLow G s v * G.degree v = 0 := by
   simp only [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_mul, sum_sub_distrib]
   simp_rw [mul_assoc ((volume G univ) : ℝ) (s.toSet.indicator 1 ?x) ((G.degree ?x) : ℝ), ← mul_sum]
   apply sub_eq_zero.2
@@ -94,7 +95,7 @@ theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
     simp only [Set.mem_range, Subtype.exists, exists_prop]
     use gLow G s
     constructor
-    · exact sum_gLow_mul_degree G s
+    · exact sum_gLow_mul_degree_eq_zero G s
     · rfl
 
   calc
