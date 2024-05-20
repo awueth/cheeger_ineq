@@ -61,24 +61,24 @@
 <div id="statements">
 
     
-    <div class="dep-modal-container" id="a0000000006_modal">
+    <div class="dep-modal-container" id="a0000000007_modal">
       <div class="dep-modal-content">
           <button class="dep-closebtn">
 <svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
 </button>
         
-  <div class="thm" id="a0000000006" style="display: none">
+  <div class="thm" id="a0000000007" style="display: none">
     <div class="thm_thmheading">
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">1.4</span></div>
-    <div class="thm_thmcontent"><div class="displaymath" id="a0000000007">
-  \[  R_G(f) := \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d_v }  \]
+      <span class="definition_thmlabel">1.5</span></div>
+    <div class="thm_thmcontent"><div class="displaymath" id="a0000000008">
+  \[  R_G(f) := \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d_v}  \]
 </div>
 </div>
 
-    <a class="latex_link" href="sect0001.html#a0000000006">LaTeX</a>
+    <a class="latex_link" href="sect0001.html#a0000000007">LaTeX</a>
     
     
   
@@ -104,9 +104,9 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">1.6</span></div>
+      <span class="definition_thmlabel">1.4</span></div>
     <div class="thm_thmcontent">
-<div class="displaymath" id="a0000000009">
+<div class="displaymath" id="a0000000006">
   \[  h_G = \inf _{S} \varphi (S)  \]
 </div>
 </div>
@@ -200,11 +200,12 @@
       <span class="definition_thmcaption">
       Definition
       </span>
-      <span class="definition_thmlabel">1.5</span></div>
-    <div class="thm_thmcontent">
-<div class="displaymath" id="a0000000008">
-  \[  \lambda _G = \inf _{f} R_G(f)  \]
+      <span class="definition_thmlabel">1.6</span></div>
+    <div class="thm_thmcontent"><p>  We define the spectral gap of \( G \) as </p>
+<div class="displaymath" id="a0000000009">
+  \[  \lambda _G = \inf _{f} R_G(f),  \]
 </div>
+<p> where the infimum ranges over all nonzero functions \( f : V \to \mathbb {R} \) with \( \sum _v f(v) d_v = 0 \). </p>
 </div>
 
     <a class="latex_link" href="sect0001.html#def:gap">LaTeX</a>
@@ -234,10 +235,11 @@
       Definition
       </span>
       <span class="definition_thmlabel">2.1</span></div>
-    <div class="thm_thmcontent">
-<div class="displaymath" id="a0000000010">
-  \[  g_S := \operatorname{vol}(G) \cdot 1_S - \operatorname{vol}(S)  \]
+    <div class="thm_thmcontent"><p>  For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb {R} \) as </p>
+<div class="displaymath" id="a0000000012">
+  \[  g_S := \operatorname{vol}(G) \cdot 1_S - \operatorname{vol}(S),  \]
 </div>
+<p> where \( 1_S \) is the indicator function of \( S \). </p>
 </div>
 
     <a class="latex_link" href="sect0002.html#def:gLow">LaTeX</a>
@@ -301,7 +303,7 @@
       </span>
       <span class="lemma_thmlabel">2.4</span></div>
     <div class="thm_thmcontent">
-<div class="displaymath" id="a0000000013">
+<div class="displaymath" id="a0000000015">
   \[  \sum _{v} g_S(v)^2 d_v = \operatorname{vol}(G) \cdot \operatorname{vol}(S) \cdot \operatorname{vol}(S^c)  \]
 </div>
 </div>
@@ -334,7 +336,7 @@
       </span>
       <span class="lemma_thmlabel">2.3</span></div>
     <div class="thm_thmcontent">
-<div class="displaymath" id="a0000000012">
+<div class="displaymath" id="a0000000014">
   \[  \sum _{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \operatorname{vol}(G)^2 \cdot | \partial S |  \]
 </div>
 </div>
@@ -367,7 +369,7 @@
       </span>
       <span class="lemma_thmlabel">2.5</span></div>
     <div class="thm_thmcontent"><p> For any subset \( S \) of \( V \) it holds that </p>
-<div class="displaymath" id="a0000000015">
+<div class="displaymath" id="a0000000017">
   \[  R_G (g_S) \leq 2 \varphi (S).  \]
 </div>
 </div>
@@ -400,7 +402,7 @@
       </span>
       <span class="lemma_thmlabel">2.2</span></div>
     <div class="thm_thmcontent">
-<div class="displaymath" id="a0000000011">
+<div class="displaymath" id="a0000000013">
   \[  \sum _v g_S(v) d_v = 0  \]
 </div>
 </div>
@@ -433,7 +435,7 @@
       </span>
       <span class="theorem_thmlabel">2.6</span></div>
     <div class="thm_thmcontent">
-<div class="displaymath" id="a0000000018">
+<div class="displaymath" id="a0000000020">
   \[  \lambda _G \leq 2 h_G  \]
 </div>
 </div>
@@ -469,7 +471,7 @@ graphContainer.graphviz({useWorker: true})
     .width(width)
     .height(height)
     .fit(true)
-    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:cut"	[color=blue,		fillcolor="#A3D6FF",		label=cut,		shape=box,		style=filled];	"def:gap"	[color=blue,		fillcolor="#A3D6FF",		label=gap,		shape=box,		style=filled];	"thm:cheeger_easy"	[label=cheeger_easy,		shape=ellipse];	"def:gap" -> "thm:cheeger_easy"	[style=dashed];	a0000000006	[color=blue,		fillcolor="#A3D6FF",		label=a0000000006,		shape=box,		style=filled];	"def:gLow"	[color=blue,		fillcolor="#A3D6FF",		label=gLow,		shape=box,		style=filled];	"lem:sum_gLow_mul_degree_eq_zero"	[label=sum_gLow_mul_degree_eq_zero,		shape=ellipse];	"def:gLow" -> "lem:sum_gLow_mul_degree_eq_zero"	[style=dashed];	"lem:sum_gLow_mul_degree_eq_zero" -> "thm:cheeger_easy"	[style=dashed];	"lem:numerator"	[color=blue,		label=numerator,		shape=ellipse];	"lem:rayleigh_of_g"	[color=blue,		fillcolor="#A3D6FF",		label=rayleigh_of_g,		shape=ellipse,		style=filled];	"lem:rayleigh_of_g" -> "thm:cheeger_easy"	[style=dashed];	"def:volume"	[color=blue,		fillcolor="#A3D6FF",		label=volume,		shape=box,		style=filled];	"def:conductance"	[color=blue,		fillcolor="#A3D6FF",		label=conductance,		shape=box,		style=filled];	"def:cheeger_constant"	[color=blue,		fillcolor="#A3D6FF",		label=cheeger_constant,		shape=box,		style=filled];	"def:cheeger_constant" -> "thm:cheeger_easy"	[style=dashed];	"lem:denominator"	[color=blue,		label=denominator,		shape=ellipse];}`)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"def:cut"	[color=blue,		fillcolor="#A3D6FF",		label=cut,		shape=box,		style=filled];	"def:gap"	[color=blue,		fillcolor="#A3D6FF",		label=gap,		shape=box,		style=filled];	"thm:cheeger_easy"	[label=cheeger_easy,		shape=ellipse];	"def:gap" -> "thm:cheeger_easy"	[style=dashed];	"def:gLow"	[color=blue,		fillcolor="#A3D6FF",		label=gLow,		shape=box,		style=filled];	"lem:sum_gLow_mul_degree_eq_zero"	[label=sum_gLow_mul_degree_eq_zero,		shape=ellipse];	"def:gLow" -> "lem:sum_gLow_mul_degree_eq_zero"	[style=dashed];	"lem:sum_gLow_mul_degree_eq_zero" -> "thm:cheeger_easy"	[style=dashed];	"lem:numerator"	[color=blue,		label=numerator,		shape=ellipse];	"lem:denominator"	[color=blue,		label=denominator,		shape=ellipse];	"lem:rayleigh_of_g"	[color=blue,		fillcolor="#A3D6FF",		label=rayleigh_of_g,		shape=ellipse,		style=filled];	"lem:rayleigh_of_g" -> "thm:cheeger_easy"	[style=dashed];	"def:volume"	[color=blue,		fillcolor="#A3D6FF",		label=volume,		shape=box,		style=filled];	"def:conductance"	[color=blue,		fillcolor="#A3D6FF",		label=conductance,		shape=box,		style=filled];	"def:cheeger_constant"	[color=blue,		fillcolor="#A3D6FF",		label=cheeger_constant,		shape=box,		style=filled];	"def:cheeger_constant" -> "thm:cheeger_easy"	[style=dashed];	a0000000007	[color=blue,		fillcolor="#A3D6FF",		label=a0000000007,		shape=box,		style=filled];}`)
     .on("end", interactive);
 
 latexLabelEscaper = function(label) {

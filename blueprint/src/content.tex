@@ -8,6 +8,8 @@
 
 \chapter{Preliminaries}
 
+Let \( G \) be a simple graph on a finite vertex type \( V \).
+
 \begin{definition}
   \label{def:volume}
   \lean{volume}
@@ -31,20 +33,6 @@
 \end{definition}
 
 \begin{definition}
-  \[
-    R_G(f) := \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v } 
-  \]
-\end{definition}
-
-\begin{definition}
-  \label{def:gap}
-  \lean{gap}
-  \[
-    \lambda_G = \inf_{f} R_G(f)
-  \]
-\end{definition}
-
-\begin{definition}
   \label{def:cheeger_constant}
   \lean{minConductance}
   \[
@@ -52,6 +40,38 @@
   \]
 \end{definition}
 
+\begin{definition}
+  \[
+    R_G(f) := \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v}
+  \]
+\end{definition}
+
+\begin{definition}
+  \label{def:gap}
+  \lean{gap}
+  We define the spectral gap of \( G \) as
+  \[
+    \lambda_G = \inf_{f} R_G(f),
+  \]
+  where the infimum ranges over all nonzero functions \( f : V \to \mathbb{R} \) with \( \sum_v f(v) d_v = 0 \).
+\end{definition}
+
+\begin{remark}
+  Let $D$ denote the degree matrix and $L_G$ the Laplacian matrix of $G$. 
+  Define the normalised Laplacian matrix to be \( \mathcal{L} = D^{-1/2} L_G D^{-1/2} \).
+  Then the spectral gap \( \lambda_G \) is the second least eigenvalue of the normalised Laplacian matrix of \( G \).
+  Indeed,
+  \begin{align*}
+    \lambda_G 
+    &= \inf_{f \neq 0, \sum_v f(v) d_v = 0} \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v} \\
+    &= \inf_{f \neq 0, Df \perp 1} \frac{f^T L_G f}{(D^{1/2}f)^T (D^{1/2}f)} \\
+    % &= \inf_{f, f \perp D1} \frac{(D^{1/2}f)^T D^{-1/2} L_G D^{-1/2} D^{1/2}f}{(D^{1/2}f)^T D^{1/2}f} \\
+    &= \inf_{f \neq 0, f \perp D1} \frac{(D^{1/2}f)^T \mathcal{L}_G (D^{1/2}f)}{(D^{1/2}f)^T (D^{1/2}f)} \\
+    &= \inf_{f \neq 0, f \perp D^{1/2}1} \frac{f^T \mathcal{L}_G f}{f^T f},
+  \end{align*}
+  the claim follows from the fact that \( D^{1/2}1 \) is an eigenvector to the eigenvalue zero and from the Courant-Fischer theorem.
+  
+\end{remark}
 
 
 \chapter{Upper bound of \(\lambda_G\)}
@@ -63,9 +83,11 @@ with \( \varphi(S) = h_G \).
 \begin{definition}
   \label{def:gLow}
   \lean{gLow}
+  For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb{R} \) as
   \[
-    g_S := \vol(G) \cdot 1_S - \vol(S)
+    g_S := \vol(G) \cdot 1_S - \vol(S),
   \]
+  where \( 1_S \) is the indicator function of \( S \).
 \end{definition}
 
 \begin{lemma}
@@ -106,8 +128,11 @@ Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the 
   \begin{align*}
     R_G(g_S) &= \frac{\sum_{u \sim v} (g_S(u) - g_S(v))^2}{2 \sum_{v} g_S(v) d_v} \\
              &= \frac{2 \cdot \vol(G)^2 \cdot | \partial S |}{2 \vol(G) \cdot \vol(S) \cdot \vol(S^c)} \\
-             &= \frac{\vol(G) \cdot | \partial S |}{\vol(S) \cdot \vol(S^c)}
+             &= \frac{\vol(G) \cdot | \partial S |}{\vol(S) \cdot \vol(S^c)} \\
+             &\leq \frac{\max\{ \vol(S), \vol(S^c) \} | \partial S |}{2 \min\{ \vol(S), \vol(S^c) \} \max\{ \vol(S), \vol(S^c) \}} \\
+             &= \varphi(S),
   \end{align*}
+  where we used the fact that \( \vol(G) \leq 2 \max\{ \vol(S), \vol(S^c) \} \).
 \end{proof}
 
 Now we can put all together to prove the main theorem.

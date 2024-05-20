@@ -1,7 +1,7 @@
 volume
 cut
 conductance
-gap
 minConductance
+gap
 gLow
 sum_gLow_mul_degree_eq_zero
