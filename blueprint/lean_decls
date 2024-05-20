@@ -5,3 +5,7 @@ minConductance
 gap
 gLow
 sum_gLow_mul_degree_eq_zero
+R_numerator
+R_denominator
+R_gLow_le_conductance
+cheegerEasy

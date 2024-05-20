@@ -12,7 +12,7 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Upper bound of \(\lambda _G\)</title>
+<title>Upper bound of spectral gap</title>
 <link rel="prev" href="sect0001.html" title="Preliminaries" />
 <link rel="up" href="index.html" title="Formalising Cheeger’s inequality" />
 <link rel="stylesheet" href="styles/theme-white.css" />
@@ -35,7 +35,7 @@
   <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Preliminaries</span></a>
  </li>
 <li class=" active current">
-  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Upper bound of \(\lambda _G\)</span></a>
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -46,7 +46,7 @@
 
 
 <div class="main-text">
-<h1 id="a0000000003">2 Upper bound of \(\lambda _G\)</h1>
+<h1 id="a0000000003">2 Upper bound of spectral gap</h1>
 <p>The idea is to define a function \( g \) with \( \sum g(v)d_v = 0 \) such that \( \lambda _G \leq R_G(g) \leq h_G \). We will show that the following function \( g_S \) satisfies the desired properties for a subset \( S \subset V \) with \( \varphi (S) = h_G \). </p>
 <div class="definition_thmwrapper theorem-style-plain" id="def:gLow">
   <div class="definition_thmheading">
@@ -173,6 +173,25 @@
     
     
     
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/R_numerator" class="lean_decl">R_numerator</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
         </div>
   </div>
   <div class="lemma_thmcontent">
@@ -197,6 +216,25 @@
     <a class="icon proof" href="sect0002.html#lem:denominator">#</a>
     
     
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/R_denominator" class="lean_decl">R_denominator</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
     
         </div>
   </div>
@@ -227,10 +265,29 @@
     
     
     
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/R_gLow_le_conductance" class="lean_decl">R_gLow_le_conductance</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p> For any subset \( S \) of \( V \) it holds that </p>
+  <p>  For any subset \( S \) of \( V \) it holds that </p>
 <div class="displaymath" id="a0000000017">
   \[  R_G (g_S) \leq 2 \varphi (S).  \]
 </div>
@@ -296,6 +353,25 @@
     </div>
 
     
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/cheegerEasy" class="lean_decl">cheegerEasy</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
     
         </div>
   </div>

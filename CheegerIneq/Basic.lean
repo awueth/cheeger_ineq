@@ -16,10 +16,10 @@ abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f 
 
 theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by positivity
 
+-- Forgot to impose f ≠ 0
 def gap : ℝ := ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
 
--- f must be nonzero
-theorem gap_exists : ∃ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f = gap G := by
+theorem gap_exists : ∃ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0}, R G f = gap G := by
   unfold gap
   sorry
 
@@ -45,7 +45,7 @@ theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
     univ_inter, ← Nat.cast_sum]
   rw [← volume, ← volume, mul_comm]
 
-theorem one (s : Finset V) :
+theorem R_numerator (s : Finset V) :
     ∑ (u : V) (v : V) with G.Adj u v, (gLow G s u - gLow G s v) ^ 2 = 2 * (volume G univ : ℝ) ^ 2 * cut G s := by
   simp only [univ_product_univ, gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply,
     sub_sub_sub_cancel_right]
@@ -60,7 +60,7 @@ theorem one (s : Finset V) :
   rw [← cut, ← cut_alt]
   ring
 
-theorem two (s : Finset V) :
+theorem R_denominator (s : Finset V) :
     ∑ v, (gLow G s v) ^ (2 : ℕ) * G.degree v = (volume G univ) * (volume G s) * (volume G sᶜ) := by
   simp only [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, Set.indicator_apply, mem_coe,
     Pi.one_apply, mul_ite, mul_one, mul_zero]
@@ -70,8 +70,8 @@ theorem two (s : Finset V) :
   rw [← Nat.cast_sum, ← Nat.cast_sum, ← volume, ← volume, volume_univ G s, Nat.cast_add]
   ring
 
-theorem three (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) := by
-  rw [R, one G s, two G s]
+theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) := by
+  rw [R, R_numerator G s, R_denominator G s]
   calc
     2 * ↑(volume G univ) ^ 2 * ↑(cut G s) / (2 * (↑(volume G univ) * ↑(volume G s) * ↑(volume G sᶜ)))
       ≤ (volume G univ : ℝ) * ↑(cut G s) / (↑(volume G s) * ↑(volume G sᶜ)) := by apply calc_helper1
@@ -80,7 +80,7 @@ theorem three (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) :
     _ ≤ 2 * (cut G s) / min (volume G s) (volume G sᶜ) := by simp_rw [Nat.cast_mul, Nat.cast_ofNat, calc_helper2]
     _ = 2 * conductance G s := by simp [mul_div_assoc, conductance];
 
-theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
+theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
 
   have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0} ↦ R G ↑f) := by
@@ -100,7 +100,7 @@ theorem four : gap G ≤ 2 * (minConductance G : ℝ) := by
 
   calc
     gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
-    _ ≤ 2 * (conductance G s) := by simp_rw [three G s]
+    _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
     _ = 2 * (minConductance G : ℝ) := by rw [minConductance, h]
 
 end easy

@@ -103,6 +103,7 @@ The next two lemmas are used to compute the numerator and the denominator of the
 
 \begin{lemma}
   \label{lem:numerator}
+  \lean{R_numerator}
   \[
     \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(G)^2 \cdot | \partial S |
   \]
@@ -110,6 +111,7 @@ The next two lemmas are used to compute the numerator and the denominator of the
 
 \begin{lemma}
   \label{lem:denominator}
+  \lean{R_denominator}
   \[
     \sum_{v} g_S(v)^2 d_v = \vol(G) \cdot \vol(S) \cdot \vol(S^c)  
   \]
@@ -119,6 +121,7 @@ Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the 
 
 \begin{lemma}
   \label{lem:rayleigh_of_g}
+  \lean{R_gLow_le_conductance}
   For any subset \( S \) of \( V \) it holds that
   \[
     R_G (g_S) \leq 2 \varphi(S).
@@ -139,6 +142,7 @@ Now we can put all together to prove the main theorem.
 
 \begin{theorem}
   \label{thm:cheeger_easy}
+  \lean{cheegerEasy}
   \uses{def:cheeger_constant, def:gap, lem:sum_gLow_mul_degree_eq_zero, lem:rayleigh_of_g}
   \[
     \lambda_G \leq 2 h_G
