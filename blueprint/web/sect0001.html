@@ -38,6 +38,9 @@
 <li class="">
   <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
  </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">hard</span></a>
+ </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
 </nav>
@@ -87,7 +90,7 @@
   </div>
   <div class="definition_thmcontent">
   
-<div class="displaymath" id="a0000000004">
+<div class="displaymath" id="a0000000005">
   \[  \operatorname{vol}(S) = \sum _{v \in S} d_v  \]
 </div>
 
@@ -172,7 +175,7 @@
   </div>
   <div class="definition_thmcontent">
   
-<div class="displaymath" id="a0000000005">
+<div class="displaymath" id="a0000000006">
   \[  \varphi (S) = \frac{|\partial S|}{\min \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \} }  \]
 </div>
 
@@ -216,13 +219,13 @@
   </div>
   <div class="definition_thmcontent">
   
-<div class="displaymath" id="a0000000006">
+<div class="displaymath" id="a0000000007">
   \[  h_G = \inf _{S} \varphi (S)  \]
 </div>
 
   </div>
 </div>
-<div class="definition_thmwrapper theorem-style-plain" id="a0000000007">
+<div class="definition_thmwrapper theorem-style-plain" id="a0000000008">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
@@ -233,14 +236,14 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0001.html#a0000000007">#</a>
+    <a class="icon proof" href="sect0001.html#a0000000008">#</a>
     
     
     
         </div>
   </div>
   <div class="definition_thmcontent">
-  <div class="displaymath" id="a0000000008">
+  <div class="displaymath" id="a0000000009">
   \[  R_G(f) := \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d_v}  \]
 </div>
 
@@ -284,14 +287,14 @@
   </div>
   <div class="definition_thmcontent">
   <p>  We define the spectral gap of \( G \) as </p>
-<div class="displaymath" id="a0000000009">
+<div class="displaymath" id="a0000000010">
   \[  \lambda _G = \inf _{f} R_G(f),  \]
 </div>
 <p> where the infimum ranges over all nonzero functions \( f : V \to \mathbb {R} \) with \( \sum _v f(v) d_v = 0 \). </p>
 
   </div>
 </div>
-<div class="remark_thmwrapper theorem-style-plain" id="a0000000010">
+<div class="remark_thmwrapper theorem-style-plain" id="a0000000011">
   <div class="remark_thmheading">
     <span class="remark_thmcaption">
     Remark
@@ -302,7 +305,7 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0001.html#a0000000010">#</a>
+    <a class="icon proof" href="sect0001.html#a0000000011">#</a>
     
     
     
@@ -310,7 +313,7 @@
   </div>
   <div class="remark_thmcontent">
   <p>Let \(D\) denote the degree matrix and \(L_G\) the Laplacian matrix of \(G\). Define the normalised Laplacian matrix to be \( \mathcal{L} = D^{-1/2} L_G D^{-1/2} \). Then the spectral gap \( \lambda _G \) is the second least eigenvalue of the normalised Laplacian matrix of \( G \). Indeed, </p>
-<div class="displaymath" id="a0000000011">
+<div class="displaymath" id="a0000000012">
   \begin{align*}  \lambda _G & = \inf _{f \neq 0, \sum _v f(v) d_v = 0} \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d_v} \\ & = \inf _{f \neq 0, Df \perp 1} \frac{f^T L_G f}{(D^{1/2}f)^T (D^{1/2}f)} \\ & = \inf _{f \neq 0, f \perp D1} \frac{(D^{1/2}f)^T \mathcal{L}_G (D^{1/2}f)}{(D^{1/2}f)^T (D^{1/2}f)} \\ & = \inf _{f \neq 0, f \perp D^{1/2}1} \frac{f^T \mathcal{L}_G f}{f^T f}, \end{align*}
 </div>
 <p> the claim follows from the fact that \( D^{1/2}1 \) is an eigenvector to the eigenvalue zero and from the Courant-Fischer theorem. </p>

@@ -113,7 +113,7 @@ variable [FinEnum V]
 def V' (f : V → ℝ) : Fin (FinEnum.card V) → V :=
   (@FinEnum.equiv V).invFun ∘ Tuple.sort (-f ∘ (@FinEnum.equiv V).invFun)
 
-def sweep (f : V → ℝ) (i : Fin (FinEnum.card V)) : Finset V := {V' f j | j < i}.toFinset
+def sweep (f : V → ℝ) (i : Fin (FinEnum.card V)) : Finset V := {V' f j | j ≤ i}.toFinset
 
 theorem sweep_family_nonempty (f : V → ℝ) (hV : 0 < FinEnum.card V) :
     {sweep f i | i : Fin (FinEnum.card V)}.toFinset.Nonempty := by
@@ -134,11 +134,14 @@ lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
     {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use ⟨0, hV⟩
+  /-
   have h : sweep f ⟨0, hV⟩ = ∅ := by simp_rw [sweep, Set.toFinset_eq_empty, Set.setOf_eq_empty_iff,
    not_exists, not_and, forall_apply_eq_imp_iff₂, imp_false, not_lt, Fin.le_iff_val_le_val, zero_le,
    implies_true]
   rw [h, volume_empty]
   apply zero_le
+  -/
+  sorry
 
 def r (f : V → ℝ) (hV : 0 < FinEnum.card V) : Fin (FinEnum.card V) :=
   {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.max' (nonempty_helper G f hV)

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>hard</title>
+<link rel="prev" href="sect0002.html" title="Upper bound of spectral gap" />
+<link rel="up" href="index.html" title="Formalising Cheeger’s inequality" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Formalising Cheeger’s inequality</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Preliminaries</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">hard</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000004">3 hard</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="a0000000023">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.1</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#a0000000023">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000024"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <div class="displaymath" id="a0000000025">
+  \begin{align*}  \sum _{0 \leq i{\lt}n-1}\left(f_{+}(i)^2-f_{+}(i+1)^2\right)|\partial (S_i)| \leq \sum _{i \sim j} f_{+}(i)^2-f_{+}(j)^2 \end{align*}
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000024">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <div class="displaymath" id="a0000000026">
+  \begin{align*}  TODO \end{align*}
+</div>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000027">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3.2</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#a0000000027">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000028"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <div class="displaymath" id="a0000000029">
+  \[  \frac{\alpha ^2}{2} \leq R(g_+)  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000028">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <div class="displaymath" id="a0000000030">
+  \begin{align*}  \frac{\alpha _G^2}{2} &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)^2}{\left(\sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)^2} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i{\lt}n-1}\left(f_{+}(i)^2-f_{+}(i+1)^2\right) \operatorname{vol}(S_i)\right)^2}{\left(\sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)^2} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i{\lt}n-1}\left(f_{+}(i)^2-f_{+}(i+1)^2\right) \min \{ \operatorname{vol}S_i, \operatorname{vol}S_i^c\} \right)^2}{\left(\sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{0 \leq i{\lt}n-1}\left(f_{+}(i)^2-f_{+}(i+1)^2\right)|\partial (S_i)|\right)^2}{2\left(\sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j} f_{+}(i)^2-f_{+}(j)^2\right)^2}{\left(2 \sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_{+}(i)+f_{+}(j))^2\right)\left(\sum _{i \sim j}(f_{+}(i)-f_{+}(j))^2\right)}{\left(\sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_{+}(i)+f_{+}(j))^2\right)\left(\sum _{i \sim j}(f_{+}(i)-f_{+}(j))^2\right)}{\left(\sum _{0 \leq i{\lt}n} f_{+}(i)^2 d_i\right)\left(\sum _{i \sim j}(f_{+}(i)+f_{+}(j))^2\right)} \\ &  =\frac{\sum _{i \sim j}(f_{+}(i)-f_{+}(j))^2}{\sum _{i=1}^n f_{+}(i)^2 d_i} \\ &  =\frac{\sum _{u \sim v}(g_{+}(u)-g_{+}(v))^2}{\sum _v g_{+}(v)^2 d_v} \\ &  =R(g_{+}) . \end{align*}
+</div>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0002.html" title="Upper bound of spectral gap"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Formalising Cheeger’s inequality"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

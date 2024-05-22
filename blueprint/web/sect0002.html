@@ -13,6 +13,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Upper bound of spectral gap</title>
+<link rel="next" href="sect0003.html" title="hard" />
 <link rel="prev" href="sect0001.html" title="Preliminaries" />
 <link rel="up" href="index.html" title="Formalising Cheeger’s inequality" />
 <link rel="stylesheet" href="styles/theme-white.css" />
@@ -36,6 +37,9 @@
  </li>
 <li class=" active current">
   <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">hard</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -86,7 +90,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>  For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb {R} \) as </p>
-<div class="displaymath" id="a0000000012">
+<div class="displaymath" id="a0000000013">
   \[  g_S := \operatorname{vol}(G) \cdot 1_S - \operatorname{vol}(S),  \]
 </div>
 <p> where \( 1_S \) is the indicator function of \( S \). </p>
@@ -151,7 +155,7 @@
   </div>
   <div class="lemma_thmcontent">
   
-<div class="displaymath" id="a0000000013">
+<div class="displaymath" id="a0000000014">
   \[  \sum _v g_S(v) d_v = 0  \]
 </div>
 
@@ -196,7 +200,7 @@
   </div>
   <div class="lemma_thmcontent">
   
-<div class="displaymath" id="a0000000014">
+<div class="displaymath" id="a0000000015">
   \[  \sum _{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \operatorname{vol}(G)^2 \cdot | \partial S |  \]
 </div>
 
@@ -240,7 +244,7 @@
   </div>
   <div class="lemma_thmcontent">
   
-<div class="displaymath" id="a0000000015">
+<div class="displaymath" id="a0000000016">
   \[  \sum _{v} g_S(v)^2 d_v = \operatorname{vol}(G) \cdot \operatorname{vol}(S) \cdot \operatorname{vol}(S^c)  \]
 </div>
 
@@ -260,7 +264,7 @@
 
     <a class="icon proof" href="sect0002.html#lem:rayleigh_of_g">#</a>
     
-    <a class="icon proof" href="sect0002.html#a0000000016"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0002.html#a0000000017"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -288,13 +292,13 @@
   </div>
   <div class="lemma_thmcontent">
   <p>  For any subset \( S \) of \( V \) it holds that </p>
-<div class="displaymath" id="a0000000017">
+<div class="displaymath" id="a0000000018">
   \[  R_G (g_S) \leq 2 \varphi (S).  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000016">
+<div class="proof_wrapper" id="a0000000017">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -302,7 +306,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <div class="displaymath" id="a0000000018">
+  <div class="displaymath" id="a0000000019">
   \begin{align*}  R_G(g_S) & = \frac{\sum _{u \sim v} (g_S(u) - g_S(v))^2}{2 \sum _{v} g_S(v) d_v} \\ & = \frac{2 \cdot \operatorname{vol}(G)^2 \cdot | \partial S |}{2 \operatorname{vol}(G) \cdot \operatorname{vol}(S) \cdot \operatorname{vol}(S^c)} \\ & = \frac{\operatorname{vol}(G) \cdot | \partial S |}{\operatorname{vol}(S) \cdot \operatorname{vol}(S^c)} \\ & \leq \frac{\max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  | \partial S |}{2 \min \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  \max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \} } \\ & = \varphi (S), \end{align*}
 </div>
 <p> where we used the fact that \( \operatorname{vol}(G) \leq 2 \max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  \). </p>
@@ -323,7 +327,7 @@
 
     <a class="icon proof" href="sect0002.html#thm:cheeger_easy">#</a>
     
-    <a class="icon proof" href="sect0002.html#a0000000019"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0002.html#a0000000020"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -377,13 +381,13 @@
   </div>
   <div class="theorem_thmcontent">
   
-<div class="displaymath" id="a0000000020">
+<div class="displaymath" id="a0000000021">
   \[  \lambda _G \leq 2 h_G  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000019">
+<div class="proof_wrapper" id="a0000000020">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -392,7 +396,7 @@
   </div>
   <div class="proof_content">
   <p>Let \(S\) be a such that \(\varphi (S) = h_G\), then </p>
-<div class="displaymath" id="a0000000021">
+<div class="displaymath" id="a0000000022">
   \begin{align*}  \lambda _G & \leq R_G(g_S) \\ & \leq 2 \varphi (S) \\ & = 2 h_G \end{align*}
 </div>
 
@@ -412,6 +416,8 @@
   <a href="sect0001.html" title="Preliminaries"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
   <a href="index.html" title="Formalising Cheeger’s inequality"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0003.html" title="hard"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

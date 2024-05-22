@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999993 (TeX Live 2022/dev/Debian) (preloaded format=xelatex 2024.5.6)  6 MAY 2024 15:17
+This is XeTeX, Version 3.141592653-2.6-0.999993 (TeX Live 2022/dev/Debian) (preloaded format=xelatex 2024.5.6)  22 MAY 2024 11:27
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -708,19 +708,42 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 32.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-] (./content.tex)
-[1] (/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.aux)
+] (./content.tex
+Chapter 1.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 10.00107pt on input line 11.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 7.00075pt on input line 11.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 5.00053pt on input line 11.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 9.99893pt on input line 11.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 6.99925pt on input line 11.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 4.99947pt on input line 11.
+[1
+
+] [2]
+Chapter 2.
+[3
+
+] [4]
+Chapter 3.
+[5
+
+]) [6] (/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.aux)
 Package rerunfilecheck Info: File `print.out' has not changed.
-(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+(rerunfilecheck)             Checksum: 72638886AD4C06CA91336A393B6D7AF5;361.
  ) 
 Here is how much of TeX's memory you used:
- 16514 strings out of 478158
- 306625 string characters out of 5853403
- 791995 words of memory out of 5000000
- 36941 multiletter control sequences out of 15000+600000
- 472809 words of font info for 56 fonts, out of 8000000 for 9000
+ 16568 strings out of 478158
+ 308021 string characters out of 5853403
+ 814995 words of memory out of 5000000
+ 36976 multiletter control sequences out of 15000+600000
+ 474614 words of font info for 75 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 86i,6n,115p,332b,349s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 86i,10n,115p,332b,437s stack positions out of 5000i,500n,10000p,200000b,80000s
 
 Output written on /home/adrianwu/documents/cheeger_ineq/blueprint/print/print.p
-df (2 pages).
+df (7 pages).

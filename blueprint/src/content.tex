@@ -157,4 +157,79 @@ Now we can put all together to prove the main theorem.
   \end{align*}
 \end{proof}
 
-  
+
+\chapter{hard}
+
+\begin{definition}
+  \[
+    S_i = \{v_0,...,v_i\}
+  \]
+\end{definition}
+
+\begin{lemma}
+  Let \( g : V \to \mathbb R \) be a function with \( R_G(f) = \lambda_G \) and let \( f(v) := g(v) -  g(v_r) \), then 
+  \[
+    \min\{ R_G(f_-), R_G(f_+) \} \leq \lambda_G .
+  \]
+\end{lemma}
+
+\begin{lemma}
+  \[
+    \sum_{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum_{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
+  \]
+\end{lemma}
+\begin{proof}
+  \begin{align*}
+    \sum_{0 \leq i \leq n-1} f_{+}(i)^2 d_i
+    &= f_+(n-1)^2 \sum_{0 \leq i \leq n-1} d_i - \sum_{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum_{0 \leq j \leq i} d_i \\
+    &= \sum_{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
+  \end{align*}
+\end{proof}
+
+\begin{lemma}
+  \[
+    \sum_{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum_{0 \leq i \leq n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \vol(S_i^c)
+  \]
+\end{lemma}
+
+\begin{lemma}
+  \[
+    \alpha_G \min\{ \vol(S_i), \vol(S_i^c) \} \leq |\partial(S_i)| 
+  \]
+\end{lemma}
+
+\begin{lemma}
+  For any \( f : V \to \mathbb{R} \),
+  \begin{align*}
+    \sum_{0 \leq i \leq n-2}(f(i)^2-f(i+1)^2)|\partial(S_i)| = \sum_{i \sim j} f(i)^2-f(j)^2
+  \end{align*}
+\end{lemma}
+\begin{proof}
+  \begin{align*}
+    \sum_{0 \leq i \leq n-2}(f(i)-f(i+1))|\partial(S_i)|
+    &= \sum_{0 \leq i \leq n-2}(f(i)-f(i+1)) \sum_{0 \leq j \leq i} \sum_{i < k \leq n-1} 1_{j \sim k} \\
+    &= \sum_{0 \leq j \leq n-2} \sum_{j < k \leq n-1} 1_{j \sim k} \sum_{j \leq i < k} (f(i)-f(i+1)) \\
+    &= \sum_{0 \leq j \leq n-2} \sum_{j < k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\
+    &= \sum_{i \sim j} (f(i)-f(j))
+  \end{align*}
+\end{proof}
+
+\begin{theorem}
+  \[
+    \frac{\alpha^2}{2} \leq R(f_\pm)
+  \]
+\end{theorem}
+\begin{proof}
+  \begin{align*}
+    \frac{\alpha_G^2}{2} 
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \min \{\vol S_i, \vol S_i^c\}\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & \leq \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & = \frac{\left(\sum_{i \sim j} f_\pm(i)^2-f_\pm(j)^2\right)^2}{\left(2 \sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)} \\
+    & =\frac{\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2}{\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i} \\
+    & =R(f_\pm) .
+  \end{align*}
+\end{proof}
