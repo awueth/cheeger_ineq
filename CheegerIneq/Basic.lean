@@ -144,7 +144,24 @@ lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
     {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use ⟨0, hV⟩
-  sorry
+  have h : sweep f ⟨0, hV⟩ = {V' f ⟨0, hV⟩} := by
+    unfold sweep
+    apply eq_singleton_iff_unique_mem.mpr
+    constructor
+    · simp
+      use ⟨0, hV⟩
+    · simp
+      intro i hi
+      congr
+      rw [Fin.le_def] at hi
+      simp at hi
+      exact Fin.eq_mk_iff_val_eq.mpr hi
+
+  rw [h, volume_singleton]
+  calc
+   _ = (2 * G.degree (V' f ⟨0, hV⟩)) / 2 := by simp only [ne_eq, OfNat.ofNat_ne_zero,
+     not_false_eq_true, mul_div_cancel_left₀]
+   _ ≤ volume G univ / 2 := by gcongr; apply two_mul_degree_le_vol_univ
 
 def r (f : V → ℝ) (hV : 0 < FinEnum.card V) : Fin (FinEnum.card V) :=
   {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.max' (nonempty_helper G f hV)
