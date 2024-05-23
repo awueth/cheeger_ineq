@@ -150,6 +150,8 @@ def vᵣ (f : V → ℝ) (hV : 0 < FinEnum.card V) : V := V' f (r G f hV)
 
 def shift (f : V → ℝ) (h : 0 < FinEnum.card V) : V → ℝ := fun v ↦ f v - f (vᵣ G f h)
 
+def shift' (f : V → ℝ) (h : 0 < FinEnum.card V) : ℕ → ℝ := fun i ↦ if hi : i < FinEnum.card V then shift G f h (V' f ⟨i, hi⟩) else 0
+
 theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
     ∑ v : V, f v ^ 2 * G.degree v ≤ ∑ v : V, (shift G f hV v) ^ 2 * G.degree v := by
   simp only [shift, sub_sq', right_distrib, sub_mul, sum_add_distrib, sum_sub_distrib,
@@ -187,7 +189,12 @@ theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v 
     _ = R G f := rfl
 
 lemma part2 {f : V → ℝ} (hf : R G f = gap G) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
-  sorry
+  set α := minSweepConductance G f hV
+  calc
+    _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 / (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 := by sorry
+    _ ≤ R G ((shift G f hV)⁺) := sorry
+    _ ≤ R G f := sorry
+    _ = gap G := hf
 
 theorem cheegerIneq_hard (hV : 0 < FinEnum.card V) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   obtain ⟨f, hf⟩ := gap_exists G
