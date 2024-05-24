@@ -176,7 +176,7 @@ theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
   · apply sq_nonneg
   · apply Nat.cast_nonneg
 
-theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v : V, f v ^ 2 * G.degree v) :
+theorem part1 {f : V → ℝ} (hV : 0 < FinEnum.card V) (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v : V, f v ^ 2 * G.degree v) :
     min (R G (shift G f hV)⁺) (R G (shift G f hV)⁻) ≤ R G f := by
   set g := shift G f hV with hg
 
@@ -200,19 +200,23 @@ theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v 
     _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := by gcongr;
     _ = R G f := rfl
 
-lemma part2 {f : V → ℝ} (hf : R G f = gap G) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
+lemma part2 {f : V → ℝ} (hf : R G f = gap G) (hf0 : ∑ v, f v * G.degree v = 0) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
   set α := minSweepConductance G f hV
-  calc
-    _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 / (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 := by sorry
-    _ ≤ R G ((shift G f hV)⁺) := sorry
-    _ ≤ R G f := sorry
-    _ = gap G := hf
+  cases min_le_iff.1 (part1 G hV hf0 sorry)
+  · rename_i h
+    calc
+      _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 / (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 := by sorry
+      _ ≤ R G ((shift G f hV)⁺) := sorry
+      _ ≤ R G f := h
+      _ = gap G := hf
+  · rename_i h
+    sorry
 
 theorem cheegerIneq_hard (hV : 0 < FinEnum.card V) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   obtain ⟨f, hf⟩ := gap_exists G
   calc
     _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
-    _ ≤ gap G := part2 G hf
+    _ ≤ gap G := part2 G hf f.2.1
 
 
 end hard
