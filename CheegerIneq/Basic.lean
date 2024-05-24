@@ -130,18 +130,14 @@ theorem minConductance_le_minSweepConductance (f : V → ℝ):
   intro s _
   use s
 
-lemma two_mul_degree_le_vol_univ (u : V) : 2 * G.degree u ≤ volume G univ := by
-  unfold volume
-  rw [Finset.sum_eq_sum_diff_singleton_add (i := u), two_mul]
-  gcongr
+lemma degree_le_vol_complement (u : V) : G.degree u ≤ volume G {u}ᶜ := by
   calc
     _ = ∑ v ∈ G.neighborFinset u, 1 := by simp
     _ ≤ ∑ v ∈ G.neighborFinset u, G.degree v := by gcongr; rename_i h; rw [Nat.succ_le_iff, SimpleGraph.degree_pos_iff_exists_adj]; use u; rw [SimpleGraph.mem_neighborFinset] at h; exact G.adj_symm h
     _ ≤ ∑ v ∈ {u}ᶜ, G.degree v := by apply Finset.sum_le_sum_of_subset; simp
-  simp
 
 lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
-    {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.Nonempty := by
+    {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ volume G (sweep f i)ᶜ}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use ⟨0, hV⟩
   have h : sweep f ⟨0, hV⟩ = {V' f ⟨0, hV⟩} := by
@@ -156,15 +152,11 @@ lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
       rw [Fin.le_def] at hi
       simp at hi
       exact Fin.eq_mk_iff_val_eq.mpr hi
-
   rw [h, volume_singleton]
-  calc
-   _ = (2 * G.degree (V' f ⟨0, hV⟩)) / 2 := by simp only [ne_eq, OfNat.ofNat_ne_zero,
-     not_false_eq_true, mul_div_cancel_left₀]
-   _ ≤ volume G univ / 2 := by gcongr; apply two_mul_degree_le_vol_univ
+  apply degree_le_vol_complement
 
 def r (f : V → ℝ) (hV : 0 < FinEnum.card V) : Fin (FinEnum.card V) :=
-  {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.max' (nonempty_helper G f hV)
+  {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ volume G (sweep f i)ᶜ}.toFinset.max' (nonempty_helper G f hV)
 
 def vᵣ (f : V → ℝ) (hV : 0 < FinEnum.card V) : V := V' f (r G f hV)
 
