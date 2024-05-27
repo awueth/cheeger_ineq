@@ -9,8 +9,9 @@ open BigOperators Finset Matrix
 variable {V : Type*} [Fintype V] [Nonempty V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
+noncomputable section
 
-noncomputable section preliminaries
+section preliminaries
 
 abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v^2 * G.degree v)
 
@@ -74,10 +75,15 @@ theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conducta
   rw [R, R_numerator G s, R_denominator G s]
   calc
     2 * ↑(volume G univ) ^ 2 * ↑(cut G s) / (2 * (↑(volume G univ) * ↑(volume G s) * ↑(volume G sᶜ)))
-      ≤ (volume G univ : ℝ) * ↑(cut G s) / (↑(volume G s) * ↑(volume G sᶜ)) := by apply calc_helper1
+      = (volume G univ : ℝ) * ↑(cut G s) / (↑(volume G s) * ↑(volume G sᶜ)) := calc_helper1 ..
     _ = ↑(volume G univ) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by simp_rw [Nat.cast_max, Nat.cast_min, max_mul_min]
-    _ ≤ ↑(2 * max (volume G s) (volume G sᶜ)) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by gcongr; exact volume_univ_le_max G s
-    _ ≤ 2 * (cut G s) / min (volume G s) (volume G sᶜ) := by simp_rw [Nat.cast_mul, Nat.cast_ofNat, calc_helper2]
+    _ ≤ ↑(2 * max (volume G s) (volume G sᶜ)) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by
+      gcongr
+      exact volume_univ_le_max G s
+    _ ≤ 2 * (cut G s) / min (volume G s) (volume G sᶜ) := by
+      simp_rw [Nat.cast_mul, Nat.cast_ofNat]
+      apply calc_helper2
+      all_goals positivity
     _ = 2 * conductance G s := by simp [mul_div_assoc, conductance];
 
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
@@ -106,7 +112,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
 end easy
 
 
-noncomputable section hard
+section hard
 
 variable [FinEnum V]
 
