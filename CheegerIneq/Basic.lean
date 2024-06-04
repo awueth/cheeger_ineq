@@ -114,30 +114,27 @@ end easy
 
 section hard
 
-variable [FinEnum V]
+variable {n : ℕ} (F : SimpleGraph (Fin n)) [DecidableRel F.Adj]
 
-def V' (f : V → ℝ) : Fin (FinEnum.card V) → V :=
-  (@FinEnum.equiv V).invFun ∘ Tuple.sort (-f ∘ (@FinEnum.equiv V).invFun)
+def sweep (i : Fin n) : Finset (Fin n) := {j | j ≤ i}.toFinset
 
-def sweep (f : V → ℝ) (i : Fin (FinEnum.card V)) : Finset V := {V' f j | j ≤ i}.toFinset
-
-theorem sweep_family_nonempty (f : V → ℝ) (hV : 0 < FinEnum.card V) :
-    {sweep f i | i : Fin (FinEnum.card V)}.toFinset.Nonempty := by
+theorem sweep_family_nonempty (hV : 0 < n) :
+    {sweep i | i : Fin n}.toFinset.Nonempty := by
   rw [Set.toFinset_nonempty, ← Set.range, Set.range_nonempty_iff_nonempty, ← Fin.pos_iff_nonempty]
   exact hV
 
-def minSweepConductance (f : V → ℝ) (hV : 0 < FinEnum.card V) : NNReal :=
-  {sweep f i | i : Fin (FinEnum.card V)}.toFinset.inf' (sweep_family_nonempty f hV) (conductance G)
+def minSweepConductance (hV : 0 < n) : NNReal :=
+  {sweep i | i : Fin n}.toFinset.inf' (sweep_family_nonempty hV) (conductance F)
 
-theorem minConductance_le_minSweepConductance (f : V → ℝ):
-    minConductance G ≤ (minSweepConductance G f hV) := by
+theorem minConductance_le_minSweepConductance :
+    minConductance F ≤ (minSweepConductance F hV) := by
   simp_rw [minConductance.eq_1, powerset_univ, minSweepConductance, Set.mem_setOf_eq,
     le_inf'_iff, inf'_le_iff, mem_univ, true_and]
   intro s _
   use s
 
-lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
-    {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.Nonempty := by
+lemma nonempty_helper (f : Fin n → ℝ) (hV : 0 < n) :
+    {i : Fin n | volume F (sweep i) ≤ (volume F univ) / 2}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use ⟨0, hV⟩
   /-
@@ -149,17 +146,13 @@ lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
   -/
   sorry
 
-def r (f : V → ℝ) (hV : 0 < FinEnum.card V) : Fin (FinEnum.card V) :=
-  {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.max' (nonempty_helper G f hV)
+def r (f : Fin n → ℝ) (hV : 0 < n) : Fin n :=
+  {i : Fin n| volume F (sweep i) ≤ (volume F univ) / 2}.toFinset.max' (nonempty_helper F f hV)
 
-def vᵣ (f : V → ℝ) (hV : 0 < FinEnum.card V) : V := V' f (r G f hV)
+def shift (f : Fin n → ℝ) (h : 0 < n) : Fin n → ℝ := fun i ↦ f i - f (r F f h)
 
-def shift (f : V → ℝ) (h : 0 < FinEnum.card V) : V → ℝ := fun v ↦ f v - f (vᵣ G f h)
-
-def shift' (f : V → ℝ) (h : 0 < FinEnum.card V) : ℕ → ℝ := fun i ↦ if hi : i < FinEnum.card V then shift G f h (V' f ⟨i, hi⟩) else 0
-
-theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
-    ∑ v : V, f v ^ 2 * G.degree v ≤ ∑ v : V, (shift G f hV v) ^ 2 * G.degree v := by
+theorem sum_sq_deg_le {f : Fin n → ℝ} (hf : ∑ v, f v * F.degree v = 0) :
+    ∑ v : Fin n, f v ^ 2 * F.degree v ≤ ∑ v : Fin n, (shift F f hV v) ^ 2 * F.degree v := by
   simp only [shift, sub_sq', right_distrib, sub_mul, sum_add_distrib, sum_sub_distrib,
    add_sub_assoc, le_add_iff_nonneg_right, sub_nonneg]
   conv_lhs => arg 2; intro v; rw [mul_comm (2 * f v), mul_assoc, mul_assoc]
@@ -170,34 +163,80 @@ theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
   · apply sq_nonneg
   · apply Nat.cast_nonneg
 
-theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v : V, f v ^ 2 * G.degree v) :
-    min (R G (shift G f hV)⁺) (R G (shift G f hV)⁻) ≤ R G f := by
-  set g := shift G f hV with hg
+theorem part1 {f : Fin n → ℝ} (hf : ∑ v, f v * F.degree v = 0) (_ : 0 < ∑ v : Fin n, f v ^ 2 * F.degree v) :
+    min (R F (shift F f hV)⁺) (R F (shift F f hV)⁻) ≤ R F f := by
+  set g := shift F f hV with hg
 
-  have h1 (u v : V) : (g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2 ≤ (f u - f v) ^ 2 := by
+  have h1 (u v : Fin n) : (g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2 ≤ (f u - f v) ^ 2 := by
     calc
       _ ≤ (g u - g v) ^ 2 := by simp [posPart_sub_sq_add_negPart_sub_sq]
       _ = (f u - f v) ^ 2 := by simp_rw [hg, shift, sub_sub_sub_cancel_right]
-  have h2 : ∑ v, f v ^ 2 * G.degree v ≤ ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v := by
+  have h2 : ∑ v, f v ^ 2 * F.degree v ≤ ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * F.degree v := by
     calc
-      _ ≤ ∑ v, g v ^ 2 * G.degree v := sum_sq_deg_le G hf
-      _ = ∑ v, (g⁺ v - g⁻ v) ^ 2 * G.degree v := by simp_rw [Pi.posPart_apply, Pi.negPart_apply, posPart_sub_negPart]
-      _ ≤ ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v := by
+      _ ≤ ∑ v, g v ^ 2 * F.degree v := sum_sq_deg_le F hf
+      _ = ∑ v, (g⁺ v - g⁻ v) ^ 2 * F.degree v := by simp_rw [Pi.posPart_apply, Pi.negPart_apply, posPart_sub_negPart]
+      _ ≤ ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * F.degree v := by
        gcongr;
        rw [Pi.posPart_apply, Pi.negPart_apply];
        exact sub_sq_le_sq_add_sq (posPart_nonneg g _) (negPart_nonneg g _);
 
   calc
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2) + ∑ (u : V) (v : V) with G.Adj u v, ((g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, g⁺ v ^ 2 * G.degree v + 2 * ∑ v, g⁻ v ^ 2 * G.degree v) := by apply min_le_mediant'; repeat positivity;
-    _ = (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by simp_rw [← mul_add, ← sum_add_distrib, add_mul];
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by gcongr; simp_rw [h1]
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := by gcongr;
-    _ = R G f := rfl
+    _ ≤ (∑ (u : Fin n) (v : Fin n) with F.Adj u v, ((g⁺ u - g⁺ v) ^ 2) + ∑ (u : Fin n) (v : Fin n) with F.Adj u v, ((g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, g⁺ v ^ 2 * F.degree v + 2 * ∑ v, g⁻ v ^ 2 * F.degree v) := by apply min_le_mediant'; repeat positivity;
+    _ = (∑ (u : Fin n) (v : Fin n) with F.Adj u v, ((g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * F.degree v) := by simp_rw [← mul_add, ← sum_add_distrib, add_mul];
+    _ ≤ (∑ (u : Fin n) (v : Fin n) with F.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * F.degree v) := by gcongr; simp_rw [h1]
+    _ ≤ (∑ (u : Fin n) (v : Fin n) with F.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * F.degree v) := by gcongr;
+    _ = R F f := rfl
 
-lemma part2 {f : V → ℝ} (hf : R G f = gap G) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
-  set α := minSweepConductance G f hV
+variable {n : ℕ} (F : SimpleGraph (Fin (n+1))) [DecidableRel F.Adj]
+
+lemma asdf1 (f : Fin (n+1) → ℝ) :
+    ∑ i : Fin (n+1), (f i) ^ 2 * F.degree i =
+    ∑ i ∈ range (n+1), (f i) ^ 2 * F.degree i := by
+  rw [sum_range]
+  congr
+  ext i
+  congr
+  · simp
+  · simp
+  · simp
+
+lemma about_volume (hm : m < n+1) : ∑ i ∈ range (m+1), (F.degree i : ℝ) = volume F (sweep ↑m) := by
+  unfold volume sweep
+  simp [sum_filter]
+  have h : ∑ i ∈ range (m + 1), ↑(F.degree ↑i) = ∑ i ∈ range (n+1), if i ≤ m then (F.degree i : ℝ) else 0 := by
+    sorry
+  rw [h, sum_range]
+  congr
+  ext i
+  by_cases h : i ≤ m <;> rw [Fin.cast_val_eq_self]
+  · simp [h]
+    rw [← val_le_iff_le_cast hm] at h
+    simp [h]
+  · simp [h]
+    rw [← val_le_iff_le_cast hm] at h
+    simp [h]
+
+lemma asdf2 (f : Fin (n+1) → ℝ) :
+    ∑ i ∈ range (n+1), (f i) ^ 2 • (F.degree i : ℝ) =
+    ∑ i ∈ range n, ((f i) ^ 2 - (f i.succ) ^ 2) * volume F (sweep i) := by
+  rw [sum_range_by_parts]
+  simp
+  have h : f (Fin.last n) = 0 := sorry
+  simp [h]
+  conv_lhs => arg 1; arg 2; intro x; arg 2; rw [about_volume F sorry]
+  sorry
+
+
+lemma denom2 (f : Fin (n+1) → ℝ) :
+    (minSweepConductance F hV : ℝ) * ∑ i ∈ range (n+1), (f i) ^ 2 • (F.degree i : ℝ) ≤
+    ∑ i ∈ range n, ((f i) ^ 2 - (f i.succ) ^ 2) * cut F (sweep i) := by
+  sorry
+
+
+lemma part2 {f : Fin (n+1) → ℝ} (hf : R F f = gap F) : minSweepConductance F hV ^ 2 / 2 ≤ gap G := by
+  set α := minSweepConductance F hV
   calc
-    _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 / (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 := by sorry
+    _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (n+1), (f i) ^ 2 • (F.degree i : ℝ)) ^ 2 / (∑ i ∈ range (n+1), (f i) ^ 2 • (F.degree i : ℝ)) ^ 2 := by sorry
     _ ≤ R G ((shift G f hV)⁺) := sorry
     _ ≤ R G f := sorry
     _ = gap G := hf

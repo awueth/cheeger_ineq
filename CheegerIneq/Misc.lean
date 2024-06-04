@@ -99,3 +99,9 @@ theorem min_le_mediant' {a b c d : ℝ} : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 
     · apply min_le_mediant
       · positivity
       · positivity
+
+theorem val_le_iff_le_cast {n : ℕ} {a : Fin (n+1)} {b : ℕ} (h : b < n+1) :
+    a.val ≤ b ↔ a ≤ ↑b := by
+  constructor
+  · sorry
+  · sorry
