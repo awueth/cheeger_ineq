@@ -213,10 +213,15 @@ lemma part2 {f : V → ℝ} (hf : R G f = gap G) (hf0 : ∑ v, f v * G.degree v 
     sorry
 
 theorem cheegerIneq_hard (hV : 0 < FinEnum.card V) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
-  obtain ⟨f, hf⟩ := gap_exists G
-  calc
-    _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
-    _ ≤ gap G := part2 G hf f.2.1
+  by_cases hG : G.Preconnected
+  · obtain ⟨f, hf⟩ := gap_exists G
+    calc
+      _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
+      _ ≤ gap G := part2 G hf f.2.1
+  · unfold SimpleGraph.Preconnected at hG
+    push_neg at hG
+    obtain ⟨u, v, h⟩ := hG
+    sorry -- the cut of the connected component of u is zero. Prove this for disconnected graphs.
 
 
 end hard
