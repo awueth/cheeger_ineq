@@ -2,7 +2,7 @@ import CheegerIneq.Basic
 
 open SimpleGraph
 
-variable {V W : Type*} (G : SimpleGraph V) (G' : SimpleGraph W)
+variable {V W : Type*} {G : SimpleGraph V} {G' : SimpleGraph W}
 
 variable [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel G'.Adj]
 
@@ -40,13 +40,23 @@ theorem asdf' (f : G ≃g G') : gap G' = gap G := by
 
 #check conductance _
 
+variable {α : Type*} [Fintype α] [DecidableEq α] {β : Type*} [Fintype β] [DecidableEq β]
+
+theorem Finset.map_compl_eq_compl_map  (f : α ≃ β) (s : Finset α) :
+    (s.map f)ᶜ = sᶜ.map f.toEmbedding := by
+  apply Finset.coe_injective
+  simp only [coe_compl, coe_map, Equiv.coe_toEmbedding]
+  exact Eq.symm (Equiv.image_compl f ↑s)
+
+
 theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
     conductance G' (Finset.map f s) = conductance G s := by
   unfold conductance
   congr
   · sorry
-  · sorry
-  · sorry
+  · exact Iso.map_volume_eq_volume f s
+  · rw [Finset.map_compl_eq_compl_map]
+    exact Iso.map_volume_eq_volume f sᶜ
 
 theorem asdf'' (f : G ≃g G') : minConductance G = minConductance G' := by
   unfold minConductance
