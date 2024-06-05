@@ -21,9 +21,21 @@ theorem Iso.map_volume_eq_volume (f : G ≃g G') (s : Finset V) : volume G' (s.m
 theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
   unfold gap
   refine Equiv.iInf_congr ?e ?_
-  · exact {
-    toFun := fun g => ⟨(fun v : V => g.1 (f v)), by sorry⟩,
-    invFun := fun g => ⟨(fun w : W => g.1 (f.symm w)), by sorry⟩
+  · have h₁ {g : W → ℝ} (h : ∑ w : W, g w * G'.degree w = 0) :
+        ∑ v : V, (fun v ↦ g (f v)) v * ↑(G.degree v) = 0 := by
+      simp_rw [← Iso.map_degree_eq_degree f]
+      rw [Fintype.sum_equiv (f : V ≃ W) (fun v => g (f v) * G'.degree (f v)) (fun w => g w * G'.degree w)]
+      · exact h
+      · simp
+    have h₂ {g : V → ℝ} (h : ∑ v : V, g v * G.degree v = 0) :
+        ∑ w : W, (fun v ↦ g (f.symm v)) w * ↑(G'.degree w) = 0 := by
+      simp_rw [← Iso.map_degree_eq_degree f.symm]
+      rw [Fintype.sum_equiv (f.symm : W ≃ V) (fun w => g (f.symm w) * G.degree (f.symm w)) (fun w => g w * G.degree w)]
+      · exact h
+      · simp
+    exact {
+    toFun := fun g => ⟨(fun v : V => g.1 (f v)), h₁ g.2⟩,
+    invFun := fun g => ⟨(fun w : W => g.1 (f.symm w)), h₂ g.2⟩
     left_inv := by simp [Function.LeftInverse],
     right_inv := by simp [Function.RightInverse, Function.LeftInverse];
     }
