@@ -48,12 +48,21 @@ theorem Finset.map_compl_eq_compl_map  (f : α ≃ β) (s : Finset α) :
   simp only [coe_compl, coe_map, Equiv.coe_toEmbedding]
   exact Eq.symm (Equiv.image_compl f ↑s)
 
+theorem Finset.map_cut_eq_cut_map (f : G ≃g G') (s : Finset V) :
+    cut G' (s.map f) = cut G s := by
+  rw [eq_comm, cut, cut]
+  apply Finset.card_bijective (Prod.map f f)
+  · apply Function.Bijective.Prod_map <;> exact RelIso.bijective f
+  · simp only [mem_filter, mem_univ, true_and, Prod_map, mem_map_equiv, f.map_adj_iff,
+    EquivLike.coe_symm_apply_apply, implies_true]
+
+
 
 theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
-    conductance G' (Finset.map f s) = conductance G s := by
+    conductance G' (s.map f) = conductance G s := by
   unfold conductance
   congr
-  · sorry
+  · exact Finset.map_cut_eq_cut_map f s
   · exact Iso.map_volume_eq_volume f s
   · rw [Finset.map_compl_eq_compl_map]
     exact Iso.map_volume_eq_volume f sᶜ
