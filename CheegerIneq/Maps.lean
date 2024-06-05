@@ -6,30 +6,58 @@ variable {V W : Type*} (G : SimpleGraph V) (G' : SimpleGraph W)
 
 variable [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel G'.Adj]
 
-theorem asdf (f : G ≃g G') (v : V) : G.degree v = G'.degree (f v) := by
-  unfold degree
+variable [DecidableEq V] [DecidableEq W]
+
+theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.degree v := by
+  rw [degree, eq_comm]
   apply Finset.card_bijective f
   · exact RelIso.bijective f
   · intro w
     simp_rw [mem_neighborFinset, f.map_adj_iff]
 
-theorem asdf' (f : G ≃g G') : gap G = gap G' := by
+theorem Iso.map_volume_eq_volume (f : G ≃g G') (s : Finset V) : volume G' (s.map f) = volume G s := by
+  unfold volume
+  sorry
+  --refine Finset.sum_bijective f
+  --rw [Finset.sum_image]
+
+theorem asdf' (f : G ≃g G') : gap G' = gap G := by
   unfold gap
   refine Equiv.iInf_congr ?e ?_
   ·  exact {
-    toFun := fun g => ⟨(fun v : W => g.1 (f.symm v)), by sorry⟩,
-    invFun := fun g => ⟨(fun v : V => g.1 (f v)), by sorry⟩
+    toFun := fun g => ⟨(fun v : V => g.1 (f v)), by sorry⟩,
+    invFun := fun g => ⟨(fun w : W => g.1 (f.symm w)), by sorry⟩
     left_inv := by simp [Function.LeftInverse],
     right_inv := by simp [Function.RightInverse, Function.LeftInverse];
     }
   · intro g
     simp
-    sorry
+    unfold R
+    simp
+    congr
+    · sorry
+    · sorry
 
-variable [DecidableEq V] [DecidableEq W]
+#check conductance _
+
+theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
+    conductance G' (Finset.map f s) = conductance G s := by
+  unfold conductance
+  congr
+  · sorry
+  · sorry
+  · sorry
 
 theorem asdf'' (f : G ≃g G') : minConductance G = minConductance G' := by
-  sorry
+  unfold minConductance
+  --have h (s : Finset V) : conductance G' (s.map f) = conductance G s := sorry
+  let i : Finset V ↪ Finset W := ⟨fun s : Finset V => (s.map f : Finset W), sorry⟩
+  have h : Finset.univ.powerset = Finset.map i Finset.univ.powerset := sorry
+  simp_rw [h, Finset.inf'_map]
+  congr
+  funext s
+  simp [i, Iso.map_conductance_eq_conductance]
+
 
 variable {n : ℕ} (hc : Fintype.card V = n)
 
