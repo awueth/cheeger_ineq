@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Order.Group.PosPart
-import Mathlib.Algebra.Parity
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import Aesop

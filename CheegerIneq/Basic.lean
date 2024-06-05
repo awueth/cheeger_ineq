@@ -232,7 +232,7 @@ lemma denom2 (f : Fin (n+1) → ℝ) :
     ∑ i ∈ range n, ((f i) ^ 2 - (f i.succ) ^ 2) * cut F (sweep i) := by
   sorry
 
-
+/-
 lemma part2 {f : Fin (n+1) → ℝ} (hf : R F f = gap F) : minSweepConductance F hV ^ 2 / 2 ≤ gap G := by
   set α := minSweepConductance F hV
   calc
@@ -246,6 +246,7 @@ theorem cheegerIneq_hard (hV : 0 < FinEnum.card V) : (minConductance G : ℝ)^2 
   calc
     _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
     _ ≤ gap G := part2 G hf
+-/
 
 
 end hard
