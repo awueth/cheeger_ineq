@@ -16,12 +16,9 @@ theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.d
     simp_rw [mem_neighborFinset, f.map_adj_iff]
 
 theorem Iso.map_volume_eq_volume (f : G ≃g G') (s : Finset V) : volume G' (s.map f) = volume G s := by
-  unfold volume
-  sorry
-  --refine Finset.sum_bijective f
-  --rw [Finset.sum_image]
+  simp [volume, Iso.map_degree_eq_degree]
 
-theorem asdf' (f : G ≃g G') : gap G' = gap G := by
+theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
   unfold gap
   refine Equiv.iInf_congr ?e ?_
   ·  exact {
@@ -35,8 +32,14 @@ theorem asdf' (f : G ≃g G') : gap G' = gap G := by
     unfold R
     simp
     congr
-    · sorry
-    · sorry
+    · apply Finset.sum_bijective (f.prodCongr f)
+      · exact Equiv.bijective (f.prodCongr _)
+      · simp [f.map_adj_iff]
+      · simp
+    · apply Finset.sum_equiv f
+      · simp
+      · intro v _
+        simp_rw [EquivLike.coe_coe, Iso.map_degree_eq_degree f v]
 
 #check conductance _
 
@@ -51,12 +54,9 @@ theorem Finset.map_compl_eq_compl_map  (f : α ≃ β) (s : Finset α) :
 theorem Finset.map_cut_eq_cut_map (f : G ≃g G') (s : Finset V) :
     cut G' (s.map f) = cut G s := by
   rw [eq_comm, cut, cut]
-  apply Finset.card_bijective (Prod.map f f)
-  · apply Function.Bijective.Prod_map <;> exact RelIso.bijective f
-  · simp only [mem_filter, mem_univ, true_and, Prod_map, mem_map_equiv, f.map_adj_iff,
-    EquivLike.coe_symm_apply_apply, implies_true]
-
-
+  apply Finset.card_bijective (f.prodCongr f) -- f.prodCongr
+  · exact Equiv.bijective (f.prodCongr _)
+  · simp [f.map_adj_iff]
 
 theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
     conductance G' (s.map f) = conductance G s := by
@@ -67,7 +67,7 @@ theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
   · rw [Finset.map_compl_eq_compl_map]
     exact Iso.map_volume_eq_volume f sᶜ
 
-theorem asdf'' (f : G ≃g G') : minConductance G = minConductance G' := by
+theorem minConductance_equiv (f : G ≃g G') : minConductance G' = minConductance G := by
   unfold minConductance
   have h : Finset.univ.powerset = Finset.map (f : V ≃ W).finsetCongr.toEmbedding Finset.univ.powerset := by
     simp_rw [Finset.powerset_univ, Finset.map_univ_equiv]
