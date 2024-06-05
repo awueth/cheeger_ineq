@@ -60,16 +60,8 @@ theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
 
 theorem asdf'' (f : G ≃g G') : minConductance G = minConductance G' := by
   unfold minConductance
-  --have h (s : Finset V) : conductance G' (s.map f) = conductance G s := sorry
   have h : Finset.univ.powerset = Finset.map (f : V ≃ W).finsetCongr.toEmbedding Finset.univ.powerset := by
-    sorry
-    /-
-    refine Eq.symm (Finset.map_univ_of_surjective ?hf)
-    unfold Function.Surjective
-    intro t
-    use t.map f.symm
-    -/
-
+    simp_rw [Finset.powerset_univ, Finset.map_univ_equiv]
   simp_rw [h, Finset.inf'_map]
   congr
   funext s
