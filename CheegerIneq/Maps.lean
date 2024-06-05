@@ -21,16 +21,14 @@ theorem Iso.map_volume_eq_volume (f : G ≃g G') (s : Finset V) : volume G' (s.m
 theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
   unfold gap
   refine Equiv.iInf_congr ?e ?_
-  ·  exact {
+  · exact {
     toFun := fun g => ⟨(fun v : V => g.1 (f v)), by sorry⟩,
     invFun := fun g => ⟨(fun w : W => g.1 (f.symm w)), by sorry⟩
     left_inv := by simp [Function.LeftInverse],
     right_inv := by simp [Function.RightInverse, Function.LeftInverse];
     }
   · intro g
-    simp
-    unfold R
-    simp
+    simp_rw [R, Finset.univ_product_univ, Equiv.coe_fn_mk]
     congr
     · apply Finset.sum_bijective (f.prodCongr f)
       · exact Equiv.bijective (f.prodCongr _)
@@ -40,8 +38,6 @@ theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
       · simp
       · intro v _
         simp_rw [EquivLike.coe_coe, Iso.map_degree_eq_degree f v]
-
-#check conductance _
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {β : Type*} [Fintype β] [DecidableEq β]
 
