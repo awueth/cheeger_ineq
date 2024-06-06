@@ -1,6 +1,4 @@
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import CheegerIneq.Conductance
-import CheegerIneq.SpectralGap
+import CheegerIneq.Maps
 import Mathlib.Data.FinEnum
 import Mathlib.Data.Fin.Tuple.Sort
 
