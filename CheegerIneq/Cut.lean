@@ -16,4 +16,6 @@ theorem cut_alt (s : Finset V) :
   · exact Prod.swap_bijective
   · simp [G.adj_comm]
 
-theorem cut_complement (s : Finset V) : cut G s = cut G sᶜ := sorry
+theorem cut_complement (s : Finset V) : cut G s = cut G sᶜ := by
+  rw [cut, cut_alt]
+  simp_rw [mem_compl, Decidable.not_not, And.comm]
