@@ -158,22 +158,24 @@ theorem part1 {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0
 
   calc
     _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2) + ∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, ((g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, g⁺ i ^ 2 * G'.degree i + 2 * ∑ i, g⁻ i ^ 2 * G'.degree i) := by apply min_le_mediant'; repeat positivity;
-    _ = (∑ (u : V) (v : V) with G.Adj u v, ((g⁺ u - g⁺ v) ^ 2 + (g⁻ u - g⁻ v) ^ 2)) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by simp_rw [← mul_add, ← sum_add_distrib, add_mul];
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, (g⁺ v ^ 2 + g⁻ v ^ 2) * G.degree v) := by gcongr; simp_rw [h1]
-    _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := by gcongr;
-    _ = R G f := rfl
+    _ = (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by simp_rw [← mul_add, ← sum_add_distrib, add_mul];
+    _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by gcongr; simp_rw [h1]
+    _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
+    _ = R G' f := rfl
 
-lemma part2 {f : V → ℝ} (hf : R G f = gap G) (hf0 : ∑ v, f v * G.degree v = 0) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
-  set α := minSweepConductance G f hV
-  cases min_le_iff.1 (part1 G hV hf0 sorry)
+lemma part2 {f : Fin (n+1) → ℝ} (hf : R G' f = gap G') (hf0 : ∑ i, f i * G'.degree i = 0) : minSweepConductance G' ^ 2 / 2 ≤ gap G' := by
+  set α := minSweepConductance G'
+  cases min_le_iff.1 (part1 G' hf0 sorry)
   · rename_i h
     calc
-      _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 / (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 := by sorry
-      _ ≤ R G ((shift G f hV)⁺) := sorry
-      _ ≤ R G f := h
-      _ = gap G := hf
+      _ ≤ R G' ((shift G' f)⁺) := sorry
+      _ ≤ R G' f := h
+      _ = gap G' := hf
   · rename_i h
-    sorry
+    calc
+      _ ≤ R G' ((shift G' f)⁻) := sorry
+      _ ≤ R G' f := h
+      _ = gap G' := hf
 
 variable {n : ℕ} (hc : Fintype.card V = n+1)
 
@@ -182,11 +184,11 @@ instance : DecidableRel (G.overFin hc).Adj := sorry
 theorem cheegerIneq_hard : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   by_cases hG : G.Preconnected
   · rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
-
-    obtain ⟨f, hf⟩ := gap_exists G
+    set F := G.overFin hc
+    obtain ⟨f, hf⟩ := gap_exists F
     calc
-      _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
-      _ ≤ gap G := part2 G hf f.2.1
+      _ ≤ minSweepConductance F ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance F;
+      _ ≤ gap F := part2 F hf f.2.1
   · unfold SimpleGraph.Preconnected at hG
     push_neg at hG
     obtain ⟨u, v, h⟩ := hG
