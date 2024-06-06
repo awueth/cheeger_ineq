@@ -136,21 +136,33 @@ theorem minConductance_le_minSweepConductance (f : V → ℝ):
   intro s _
   use s
 
+lemma degree_le_vol_complement (u : V) : G.degree u ≤ volume G {u}ᶜ := by
+  calc
+    _ = ∑ v ∈ G.neighborFinset u, 1 := by simp
+    _ ≤ ∑ v ∈ G.neighborFinset u, G.degree v := by gcongr; rename_i h; rw [Nat.succ_le_iff, SimpleGraph.degree_pos_iff_exists_adj]; use u; rw [SimpleGraph.mem_neighborFinset] at h; exact G.adj_symm h
+    _ ≤ ∑ v ∈ {u}ᶜ, G.degree v := by apply Finset.sum_le_sum_of_subset; simp
+
 lemma nonempty_helper (f : V → ℝ) (hV : 0 < FinEnum.card V) :
-    {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.Nonempty := by
+    {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ volume G (sweep f i)ᶜ}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use ⟨0, hV⟩
-  /-
-  have h : sweep f ⟨0, hV⟩ = ∅ := by simp_rw [sweep, Set.toFinset_eq_empty, Set.setOf_eq_empty_iff,
-   not_exists, not_and, forall_apply_eq_imp_iff₂, imp_false, not_lt, Fin.le_iff_val_le_val, zero_le,
-   implies_true]
-  rw [h, volume_empty]
-  apply zero_le
-  -/
-  sorry
+  have h : sweep f ⟨0, hV⟩ = {V' f ⟨0, hV⟩} := by
+    unfold sweep
+    apply eq_singleton_iff_unique_mem.mpr
+    constructor
+    · simp
+      use ⟨0, hV⟩
+    · simp
+      intro i hi
+      congr
+      rw [Fin.le_def] at hi
+      simp at hi
+      exact Fin.eq_mk_iff_val_eq.mpr hi
+  rw [h, volume_singleton]
+  apply degree_le_vol_complement
 
 def r (f : V → ℝ) (hV : 0 < FinEnum.card V) : Fin (FinEnum.card V) :=
-  {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ (volume G univ) / 2}.toFinset.max' (nonempty_helper G f hV)
+  {i : Fin (FinEnum.card V) | volume G (sweep f i) ≤ volume G (sweep f i)ᶜ}.toFinset.max' (nonempty_helper G f hV)
 
 def vᵣ (f : V → ℝ) (hV : 0 < FinEnum.card V) : V := V' f (r G f hV)
 
@@ -170,7 +182,7 @@ theorem sum_sq_deg_le {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) :
   · apply sq_nonneg
   · apply Nat.cast_nonneg
 
-theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v : V, f v ^ 2 * G.degree v) :
+theorem part1 {f : V → ℝ} (hV : 0 < FinEnum.card V) (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v : V, f v ^ 2 * G.degree v) :
     min (R G (shift G f hV)⁺) (R G (shift G f hV)⁻) ≤ R G f := by
   set g := shift G f hV with hg
 
@@ -194,19 +206,28 @@ theorem part1 {f : V → ℝ} (hf : ∑ v, f v * G.degree v = 0) (_ : 0 < ∑ v 
     _ ≤ (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v) := by gcongr;
     _ = R G f := rfl
 
-lemma part2 {f : V → ℝ} (hf : R G f = gap G) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
+lemma part2 {f : V → ℝ} (hf : R G f = gap G) (hf0 : ∑ v, f v * G.degree v = 0) : minSweepConductance G f hV ^ 2 / 2 ≤ gap G := by
   set α := minSweepConductance G f hV
-  calc
-    _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 / (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 := by sorry
-    _ ≤ R G ((shift G f hV)⁺) := sorry
-    _ ≤ R G f := sorry
-    _ = gap G := hf
+  cases min_le_iff.1 (part1 G hV hf0 sorry)
+  · rename_i h
+    calc
+      _ = (α ^ 2 / 2 : ℝ) * (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 / (∑ i ∈ range (FinEnum.card V), (shift' G f hV)⁺ i • (G.degree (V' f ⟨i, sorry⟩) : ℝ)) ^ 2 := by sorry
+      _ ≤ R G ((shift G f hV)⁺) := sorry
+      _ ≤ R G f := h
+      _ = gap G := hf
+  · rename_i h
+    sorry
 
 theorem cheegerIneq_hard (hV : 0 < FinEnum.card V) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
-  obtain ⟨f, hf⟩ := gap_exists G
-  calc
-    _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
-    _ ≤ gap G := part2 G hf
+  by_cases hG : G.Preconnected
+  · obtain ⟨f, hf⟩ := gap_exists G
+    calc
+      _ ≤ minSweepConductance G f hV ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G f;
+      _ ≤ gap G := part2 G hf f.2.1
+  · unfold SimpleGraph.Preconnected at hG
+    push_neg at hG
+    obtain ⟨u, v, h⟩ := hG
+    sorry -- the cut of the connected component of u is zero. Prove this for disconnected graphs.
 
 
 end hard

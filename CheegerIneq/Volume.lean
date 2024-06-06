@@ -12,6 +12,9 @@ theorem volume_univ (s : Finset V) : volume G univ = volume G s + volume G sᶜ 
   unfold volume
   rw [← sum_add_sum_compl s]
 
+theorem volume_singleton (v : V) : volume G {v} = G.degree v := by
+  simp [volume]
+
 theorem volume_compl (s : Finset V) : volume G sᶜ = volume G univ - volume G s := by
   rw [volume_univ G s, add_tsub_cancel_left]
 
