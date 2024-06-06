@@ -1,6 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.Basic
-import CheegerIneq.Cut
-import CheegerIneq.Volume
+import CheegerIneq.Conductance
+import CheegerIneq.SpectralGap
 import Mathlib.Data.FinEnum
 import Mathlib.Data.Fin.Tuple.Sort
 
@@ -8,29 +8,6 @@ open BigOperators Finset Matrix
 
 variable {V : Type*} [Fintype V] [Nonempty V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
-
-noncomputable section
-
-section preliminaries
-
-abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v^2 * G.degree v)
-
-theorem R_pos (f : V → ℝ) : 0 ≤ R G f := by positivity
-
--- Forgot to impose f ≠ 0
-def gap : ℝ := ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0}, R G f
-
-theorem gap_exists : ∃ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0}, R G f = gap G := by
-  unfold gap
-  sorry
-
-def conductance (s : Finset V) : NNReal := cut G s / min (volume G s) (volume G sᶜ)
-
-def minConductance : NNReal :=
-  (Finset.powerset (Finset.univ : Finset V)).inf' (Finset.powerset_nonempty univ) (conductance G)
-
-end preliminaries
-
 
 noncomputable section easy
 
@@ -112,7 +89,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
 end easy
 
 
-section hard
+noncomputable section hard
 
 variable [FinEnum V]
 
