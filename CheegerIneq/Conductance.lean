@@ -20,22 +20,6 @@ theorem asdf (s : Finset V) : cut G s / min (volume G s) (volume G sᶜ) ≤ 1 :
     simp [h]
   · rw [min_eq_left h]
     unfold cut
-    /-
-    have h (s' : Finset V) : (Finset.univ.filter (fun e : V × V ↦ G.Adj e.1 e.2 ∧ e.1 ∈ s ∧ e.2 ∉ s)).card ≤ (s.filter (fun v ↦ 1 ≤ G.degree v)).card := by
-      apply Finset.card_le_card_of_inj_on (fun x ↦ x.1)
-      · simp only [Finset.mem_filter, Finset.mem_univ, true_and, and_imp, Prod.forall]
-        intro u v ha hu _
-        simp only [hu, true_and]
-        apply Nat.succ_le_of_lt
-        unfold SimpleGraph.degree
-        apply Finset.card_pos.mpr
-        unfold Finset.Nonempty
-        use v
-        simp [SimpleGraph.adj_comm, ha]
-      · simp only [Finset.mem_filter, Finset.mem_univ, true_and, and_imp]
-        intro x _ _ _
-        intro y _ _ _
-      -/
     rw [Finset.card_eq_sum_ones]
     calc
       _ = ∑ (u ∈ s) (v ∈ sᶜ) with G.Adj u v, 1 := by simp

@@ -35,9 +35,12 @@ theorem R_numerator (s : Finset V) :
       = (if (u ∈ s ∧ v ∉ s) ∨ (v ∈ s ∧ u ∉ s) then 1 else 0) := by aesop
   conv_lhs => arg 2; arg 2; intro x; rw [h, ite_or]; rfl; tactic => aesop
   rw [sum_add_distrib]
-  simp only [sum_boole, Finset.filter_filter]
+  simp only [sum_boole] --, Finset.filter_filter]
+  sorry
+  /-
   rw [← cut, ← cut_alt]
   ring
+  -/
 
 theorem R_denominator (s : Finset V) :
     ∑ v, (gLow G s v) ^ (2 : ℕ) * G.degree v = (volume G univ) * (volume G s) * (volume G sᶜ) := by
