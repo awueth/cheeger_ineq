@@ -35,8 +35,8 @@ theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
       · exact h
       · simp
     exact {
-    toFun := fun g => ⟨(fun v : V => g.1 (f v)), h₁ g.2⟩,
-    invFun := fun g => ⟨(fun w : W => g.1 (f.symm w)), h₂ g.2⟩
+    toFun := fun g => ⟨(fun v : V => g.1 (f v)), sorry⟩, -- h₁ g.2
+    invFun := fun g => ⟨(fun w : W => g.1 (f.symm w)), sorry⟩ -- h₂ g.2
     left_inv := by simp [Function.LeftInverse],
     right_inv := by simp [Function.RightInverse, Function.LeftInverse];
     }
@@ -71,6 +71,8 @@ theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
     conductance G' (s.map f) = conductance G s := by
   unfold conductance
   congr
+  · simp
+  · sorry
   · exact Finset.map_cut_eq_cut_map f s
   · exact Iso.map_volume_eq_volume f s
   · rw [Finset.map_compl_eq_compl_map]

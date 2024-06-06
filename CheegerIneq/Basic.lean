@@ -12,6 +12,9 @@ noncomputable section easy
 def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
+-- TODO: add appropiate assumptions
+theorem gLow_ne_zero (s : Finset V) : gLow G s ≠ 0 := sorry
+
 theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
     ∑ v : V, gLow G s v * G.degree v = 0 := by
   simp only [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_mul, sum_sub_distrib]
@@ -59,24 +62,31 @@ theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conducta
       simp_rw [Nat.cast_mul, Nat.cast_ofNat]
       apply calc_helper2
       all_goals positivity
-    _ = 2 * conductance G s := by simp [mul_div_assoc, conductance];
+    _ ≤ 2 * conductance G s := by
+      simp [mul_div_assoc, conductance];
+      split_ifs
+      · simp
+      · sorry
 
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
 
-  have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0} ↦ R G ↑f) := by
+  have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
     simp only [BddBelow, Set.nonempty_def]
     use 0;
-    simp only [lowerBounds, Set.mem_range, Subtype.exists, exists_prop, forall_exists_index,
-      and_imp, forall_apply_eq_imp_iff₂, Set.mem_setOf_eq]
-    intro f _
+    simp only [lowerBounds, ne_eq, Set.mem_range, Subtype.exists, exists_prop, forall_exists_index,
+      and_imp, Set.mem_setOf_eq]
+    intro a f _ _ ha
+    rw [← ha]
     exact R_pos G f
   have hmem :
-      R G (gLow G s) ∈ (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0} ↦ R G ↑f) := by
+      R G (gLow G s) ∈ (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
     simp only [Set.mem_range, Subtype.exists, exists_prop]
     use gLow G s
     constructor
-    · exact sum_gLow_mul_degree_eq_zero G s
+    · constructor
+      · exact sum_gLow_mul_degree_eq_zero G s
+      · exact gLow_ne_zero G s
     · rfl
 
   calc
