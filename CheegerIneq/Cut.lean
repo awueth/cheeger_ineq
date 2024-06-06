@@ -12,8 +12,8 @@ def cut (s : Finset V) : ℕ := (filter (fun e : V × V ↦ G.Adj e.1 e.2 ∧ e.
 theorem cut_alt (s : Finset V) :
     cut G s = (filter (fun e : V × V ↦ G.Adj e.1 e.2 ∧ e.2 ∈ s ∧ e.1 ∉ s) univ).card := by
   unfold cut
-  congr
-  ext e
-  sorry
+  apply Finset.card_bijective Prod.swap
+  · exact Prod.swap_bijective
+  · simp [G.adj_comm]
 
 theorem cut_complement (s : Finset V) : cut G s = cut G sᶜ := sorry
