@@ -8,17 +8,16 @@ noncomputable section
 
 def conductance (s : Finset V) : NNReal := if s.Nonempty ∧ s ⊂ Finset.univ then cut G s / min (volume G s) (volume G sᶜ) else 1
 
-theorem asdf (s : Finset V) : cut G s / min (volume G s) (volume G sᶜ) ≤ 1 := by
-  apply Nat.div_le_of_le_mul
-  rw [mul_one] --, le_min_iff]
+theorem conductance_le_one (s : Finset V) : cut G s / min (volume G s) (volume G sᶜ) ≤ (1 : ℝ) := by
+  apply div_le_one_of_le _ (by positivity)
   wlog h : volume G s ≤ volume G sᶜ
   · rw [cut_compl, min_comm]
-    conv_rhs => arg 2; rw [← compl_compl s]
+    conv_rhs => arg 1; arg 2; rw [← compl_compl s]
     apply this G sᶜ
     push_neg at h
     apply le_of_lt at h
     simp [h]
-  · rw [min_eq_left h]
+  · rw [Nat.cast_le, min_eq_left h]
     unfold cut
     rw [Finset.card_eq_sum_ones]
     calc

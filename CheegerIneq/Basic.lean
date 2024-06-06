@@ -69,7 +69,8 @@ theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conducta
       simp [mul_div_assoc, conductance];
       split_ifs
       · simp
-      · sorry
+      · rw [← Nat.cast_min]
+        exact conductance_le_one G s
 
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
