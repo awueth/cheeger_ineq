@@ -1,8 +1,8 @@
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Order.Group.PosPart
-import Mathlib.Algebra.Parity
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Aesop
 
 theorem ite_or {α : Type u_1} [AddZeroClass α] (P Q : Prop) [Decidable P] [Decidable Q] (h : ¬(P ∧ Q)) (a : α) :

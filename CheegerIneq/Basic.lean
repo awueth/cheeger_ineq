@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.SimpleGraph.LapMatrix
+import Mathlib.Combinatorics.SimpleGraph.Basic
 import CheegerIneq.Cut
 import CheegerIneq.Volume
 import Mathlib.Data.FinEnum
