@@ -47,16 +47,14 @@ theorem R_numerator (s : Finset V) :
   conv_lhs => arg 2; intro x; rw [← mul_sub, mul_pow]
   rw [← mul_sum]
   simp [Set.indicator_apply]
-  have h (u v : V) : ((if u ∈ s then (1 : ℝ) else 0) - if v ∈ s then 1 else 0) ^ 2
-      = (if (u ∈ s ∧ v ∉ s) ∨ (v ∈ s ∧ u ∉ s) then 1 else 0) := by aesop
+  have h (x : V × V) : ((if x.1 ∈ s then (1 : ℝ) else 0) - if x.2 ∈ s then 1 else 0) ^ 2
+      = (if (x ∈ s ×ˢ sᶜ) ∨ (x ∈ sᶜ ×ˢ s) then 1 else 0) := by aesop
   conv_lhs => arg 2; arg 2; intro x; rw [h, ite_or]; rfl; tactic => aesop
-  rw [sum_add_distrib]
-  simp only [sum_boole] --, Finset.filter_filter]
-  sorry
-  /-
-  rw [← cut, ← cut_alt]
+  simp_rw [sum_add_distrib, sum_boole]
+  repeat rw [Finset.filter_comm, filter_univ_mem]
+  conv in sᶜ ×ˢ s => arg 2; rw [← compl_compl s]
+  rw [← cut, ← cut, ← cut_compl]
   ring
-  -/
 
 theorem R_denominator (s : Finset V) :
     ∑ v, (gLow G s v) ^ (2 : ℕ) * G.degree v = (volume G univ) * (volume G s) * (volume G sᶜ) := by
