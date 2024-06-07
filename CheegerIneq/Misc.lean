@@ -4,6 +4,9 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Fintype.Card
+import Mathlib.Combinatorics.SimpleGraph.Finite
+import Mathlib.Combinatorics.SimpleGraph.Connectivity
 import Aesop
 
 theorem ite_or {α : Type u_1} [AddZeroClass α] (P Q : Prop) [Decidable P] [Decidable Q] (h : ¬(P ∧ Q)) (a : α) :
@@ -103,3 +106,29 @@ theorem min_le_mediant' {a b c d : ℝ} : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 
 
 theorem sdiff_univ {α : Type*} [Fintype α] [DecidableEq α] (s₁ : Finset α) : s₁ \ Finset.univ = ∅ := by
   simp only [Finset.sdiff_eq_empty_iff_subset, Finset.subset_univ]
+
+variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
+
+theorem degree_pos_of_connected_one_lt_card (hG : G.Connected) (hc : 1 < Fintype.card V) (v : V) : 0 < G.degree v := by
+  rw [SimpleGraph.degree_pos_iff_exists_adj G v]
+  obtain ⟨u, h⟩ := Fintype.exists_ne_of_one_lt_card hc v
+  obtain ⟨w⟩ := SimpleGraph.Connected.set_univ_walk_nonempty hG u v
+
+  have hw : 0 < w.length := by -- how to do this without tactics? is there a way to obtain the contrapositive of w.eq_of_length_eq_zero?
+    by_contra h
+    rw [not_lt, nonpos_iff_eq_zero] at h
+    apply w.eq_of_length_eq_zero at h
+    contradiction
+
+  use w.getVert (w.length - 1)
+  apply SimpleGraph.Adj.symm
+  simp_rw [← SimpleGraph.Walk.getVert_length w]
+  convert_to G.Adj (w.getVert (w.length - 1)) (w.getVert (w.length - 1 + 1)); congr; exact (Nat.sub_eq_iff_eq_add hw).mp rfl;
+  apply SimpleGraph.Walk.adj_getVert_succ w (i := w.length-1)
+  exact Nat.sub_one_lt_of_le hw (le_refl _)
+
+theorem exists_not_mem_pos_degree {s : Finset V} (h₁ : s.Nonempty) (h₂ : s ⊂ Finset.univ) (hG : G.Connected) :
+    ∃ v ∉ s, 0 < G.degree v := by
+  have hc : 1 < Fintype.card V := sorry
+  simp only [degree_pos_of_connected_one_lt_card hG hc, and_true]
+  sorry
