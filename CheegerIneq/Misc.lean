@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Group.PosPart
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Data.Fintype.Basic
 import Aesop
 
 theorem ite_or {α : Type u_1} [AddZeroClass α] (P Q : Prop) [Decidable P] [Decidable Q] (h : ¬(P ∧ Q)) (a : α) :
@@ -99,3 +100,6 @@ theorem min_le_mediant' {a b c d : ℝ} : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 
     · apply min_le_mediant
       · positivity
       · positivity
+
+theorem sdiff_univ {α : Type*} [Fintype α] [DecidableEq α] (s₁ : Finset α) : s₁ \ Finset.univ = ∅ := by
+  simp only [Finset.sdiff_eq_empty_iff_subset, Finset.subset_univ]

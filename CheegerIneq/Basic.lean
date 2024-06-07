@@ -13,7 +13,23 @@ def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
 -- TODO: add appropiate assumptions
-theorem gLow_ne_zero (s : Finset V) : gLow G s ≠ 0 := sorry
+theorem gLow_ne_zero {s : Finset V} (h₁ : s.Nonempty) (h₂ : ∃ v ∉ s, 0 < G.degree v) : gLow G s ≠ 0 := by
+  unfold gLow
+  apply sub_ne_zero.mpr
+  apply Function.ne_iff.mpr
+  unfold Finset.Nonempty at h₁
+  obtain ⟨v, hv⟩ := h₁
+  use v
+  simp only [Pi.natCast_def, Pi.mul_apply, mem_coe, hv, Set.indicator_of_mem, Pi.one_apply, mul_one,
+    ne_eq, Nat.cast_inj]
+  unfold volume
+  apply sum_sdiff_ne_sum_sdiff_iff.mp
+  simp only [sdiff_univ, sum_empty, ne_eq, sum_eq_zero_iff, mem_sdiff, mem_univ, true_and,
+    not_forall, Classical.not_imp, exists_prop]
+  obtain ⟨v, hv, hv'⟩ := h₂
+  use v
+  exact ⟨hv, Nat.not_eq_zero_of_lt hv'⟩
+
 
 theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
     ∑ v : V, gLow G s v * G.degree v = 0 := by
@@ -90,7 +106,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
     constructor
     · constructor
       · exact sum_gLow_mul_degree_eq_zero G s
-      · exact gLow_ne_zero G s
+      · exact gLow_ne_zero G (s := s) (sorry) (sorry)
     · rfl
 
   calc
