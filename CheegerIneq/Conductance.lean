@@ -19,12 +19,14 @@ theorem conductance_le_one (s : Finset V) : cut G s / min (volume G s) (volume G
     simp [h]
   · rw [Nat.cast_le, min_eq_left h]
     unfold cut
-    rw [Finset.card_eq_sum_ones]
+    rw [Finset.card_eq_sum_card_fiberwise (f := fun x ↦ x.1) (t := s) (by aesop)]
+    simp_rw [Finset.filter_filter]
+    have {v : V} {s : Finset V} (hv : v ∈ s) : Finset.filter (fun a ↦ G.Adj a.1 a.2 ∧ a.1 = v) (s ×ˢ sᶜ) = {v} ×ˢ Finset.filter ( G.Adj v) sᶜ := sorry
+    conv_lhs => arg 2; intro v; rw [this (s := s) sorry, Finset.card_product, Finset.card_singleton, one_mul]
     calc
-      _ = ∑ (u ∈ s) (v ∈ sᶜ) with G.Adj u v, 1 := by simp
-      _ ≤ ∑ v ∈ s with 1 ≤ G.degree v, G.degree v := by sorry
-      _ ≤ ∑ v ∈ s, G.degree v := by sorry
-      _ = volume G s := by rw [volume]
+      _ ≤ ∑ v ∈ s, (Finset.filter (G.Adj v) Finset.univ).card := by gcongr; simp
+      _ = ∑ v ∈ s, G.degree v := by unfold SimpleGraph.degree; simp_rw [SimpleGraph.neighborFinset_eq_filter]
+
 
 def minConductance : NNReal :=
   (Finset.powerset (Finset.univ : Finset V)).inf' (Finset.powerset_nonempty Finset.univ) (conductance G)

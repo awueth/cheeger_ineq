@@ -49,7 +49,7 @@ theorem R_numerator (s : Finset V) :
   simp [Set.indicator_apply]
   have h (x : V × V) : ((if x.1 ∈ s then (1 : ℝ) else 0) - if x.2 ∈ s then 1 else 0) ^ 2
       = (if (x ∈ s ×ˢ sᶜ) ∨ (x ∈ sᶜ ×ˢ s) then 1 else 0) := by aesop
-  conv_lhs => arg 2; arg 2; intro x; rw [h, ite_or]; rfl; tactic => aesop
+  conv in fun _ ↦ (_ - _) ^ 2 => intro x; rw [h, ite_or]; rfl; tactic => aesop
   simp_rw [sum_add_distrib, sum_boole]
   repeat rw [Finset.filter_comm, filter_univ_mem]
   conv in sᶜ ×ˢ s => arg 2; rw [← compl_compl s]
