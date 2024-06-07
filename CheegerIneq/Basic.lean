@@ -90,29 +90,27 @@ theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conducta
 
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
+  rw [minConductance, h]
 
-  have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
-    simp only [BddBelow, Set.nonempty_def]
-    use 0;
-    simp only [lowerBounds, ne_eq, Set.mem_range, Subtype.exists, exists_prop, forall_exists_index,
-      and_imp, Set.mem_setOf_eq]
-    intro a f _ _ ha
-    rw [← ha]
-    exact R_pos G f
-  have hmem :
-      R G (gLow G s) ∈ (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
-    simp only [Set.mem_range, Subtype.exists, exists_prop]
-    use gLow G s
-    constructor
-    · constructor
-      · exact sum_gLow_mul_degree_eq_zero G s
-      · exact gLow_ne_zero G (s := s) (sorry) (sorry)
-    · rfl
-
-  calc
-    gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
-    _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
-    _ = 2 * (minConductance G : ℝ) := by rw [minConductance, h]
+  by_cases hs : s.Nonempty
+  · have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
+      simp only [BddBelow, Set.nonempty_def]
+      use 0;
+      simp only [lowerBounds, ne_eq, Set.mem_range, Subtype.exists, exists_prop, forall_exists_index,
+        and_imp, Set.mem_setOf_eq]
+      intro a f _ _ ha
+      rw [← ha]
+      exact R_pos G f
+    have hmem :
+        R G (gLow G s) ∈ (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
+      simp only [Set.mem_range, Subtype.exists, exists_prop]
+      use gLow G s
+      refine ⟨⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hs ?_⟩, rfl⟩
+      sorry
+    calc
+      gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
+      _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
+  · simp only [conductance, hs, false_and, ↓reduceIte, NNReal.coe_one, mul_one, gap_le_two]
 
 end easy
 
