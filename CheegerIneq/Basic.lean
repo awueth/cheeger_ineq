@@ -101,8 +101,17 @@ theorem R_myFun {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.de
   apply sum_eq_zero
   simp [myFun]
   intro u v ha
-  have hu : u ≠ v₀ := sorry
-  have hv : v ≠ v₀ := sorry
+  -- TODO : write the following without repetition
+  have hu : u ≠ v₀ := by
+    by_contra hc
+    rw [hc] at ha
+    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, SimpleGraph.degree_pos_iff_exists_adj G v₀]; use v
+    contradiction
+  have hv : v ≠ v₀ := by
+    by_contra hc
+    rw [hc] at ha
+    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, SimpleGraph.degree_pos_iff_exists_adj G v₀]; use u; exact SimpleGraph.adj_symm G ha
+    contradiction
   simp [hu, hv]
 
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
