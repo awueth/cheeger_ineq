@@ -138,8 +138,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
         _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
     · suffices h0 : gap G = 0 by rw [h0]; positivity
       push_neg at hd
-      have hs'' : ∃ v : V, v ∉ s := sorry
-      obtain ⟨v0, hv0⟩ := hs''
+      obtain ⟨v0, hv0⟩ := Finset.exists_not_mem_of_lt hs.2
       specialize hd v0 hv0
       simp at hd
       unfold gap

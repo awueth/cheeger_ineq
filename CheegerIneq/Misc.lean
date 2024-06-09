@@ -107,6 +107,20 @@ theorem min_le_mediant' {a b c d : ℝ} : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 
 theorem sdiff_univ {α : Type*} [Fintype α] [DecidableEq α] (s₁ : Finset α) : s₁ \ Finset.univ = ∅ := by
   simp only [Finset.sdiff_eq_empty_iff_subset, Finset.subset_univ]
 
+-- TODO : make this proof nicer
+theorem Set.exists_not_mem_of_lt {α : Type*} {s : Set α} (h : s ⊂ Set.univ) : ∃ v, v ∉ s := by
+  by_contra hc
+  push_neg at hc
+  have : s = Set.univ := by
+    exact Set.eq_univ_of_univ_subset fun ⦃a⦄ a_1 ↦ hc a
+  apply Eq.not_lt at this
+  contradiction
+
+-- TODO : also make this nicer
+theorem Finset.exists_not_mem_of_lt {α : Type*} [Fintype α] {s : Finset α} (h : s ⊂ Finset.univ) : ∃ v, v ∉ s := by
+  refine Set.exists_not_mem_of_lt ?h
+  exact gt_of_ge_of_gt (fun ⦃a⦄ a ↦ trivial) h
+
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
 theorem degree_pos_of_connected_one_lt_card (hG : G.Connected) (hc : 1 < Fintype.card V) (v : V) : 0 < G.degree v := by
