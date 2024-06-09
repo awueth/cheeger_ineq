@@ -4,7 +4,7 @@ import Mathlib.Data.Fin.Tuple.Sort
 
 open BigOperators Finset Matrix
 
-variable {V : Type*} [Fintype V] [Nonempty V] [DecidableEq V]
+variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 noncomputable section easy
@@ -12,7 +12,6 @@ noncomputable section easy
 def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
--- TODO: add appropiate assumptions
 theorem gLow_ne_zero {s : Finset V} (h₁ : s.Nonempty) (h₂ : ∃ v ∉ s, 0 < G.degree v) : gLow G s ≠ 0 := by
   unfold gLow
   apply sub_ne_zero.mpr
@@ -86,12 +85,32 @@ theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conducta
       · rw [← Nat.cast_min]
         exact conductance_le_one G s
 
+def myFun {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} := by
+  fconstructor
+  · use fun v ↦ if v = v₀ then 1 else 0
+  · constructor
+    · simp [h₀]
+    · rw [Function.ne_iff]
+      use v₀
+      simp
+
+theorem R_myFun {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : R G (myFun h₀) = 0 := by
+  unfold R
+  rw [div_eq_zero_iff]
+  apply Or.inl
+  apply sum_eq_zero
+  simp [myFun]
+  intro u v ha
+  have hu : u ≠ v₀ := sorry
+  have hv : v ≠ v₀ := sorry
+  simp [hu, hv]
+
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
   rw [minConductance, h]
 
   by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ
-  · by_cases hG : G.Connected
+  · by_cases hd : ∃ v ∉ s, 0 < G.degree v
     · have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
         simp only [BddBelow, Set.nonempty_def]
         use 0;
@@ -104,12 +123,25 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
           R G (gLow G s) ∈ (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
         simp only [Set.mem_range, Subtype.exists, exists_prop]
         use gLow G s
-        refine ⟨⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hs.1 ?_⟩, rfl⟩
-        exact exists_not_mem_pos_degree hs.1 hs.2 hG
+        refine ⟨⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hs.1 hd⟩, rfl⟩
       calc
         gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
         _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
-    · sorry -- gap = 0 if G is not connected
+    · suffices h0 : gap G = 0 by rw [h0]; positivity
+      push_neg at hd
+      have hs'' : ∃ v : V, v ∉ s := sorry
+      obtain ⟨v0, hv0⟩ := hs''
+      specialize hd v0 hv0
+      simp at hd
+      unfold gap
+      by_cases he : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 }
+      · refine ciInf_eq_of_forall_ge_of_forall_gt_exists_lt (fun f ↦ R_pos G f) ?_
+        intro a _
+        use myFun hd
+        rw [R_myFun]
+        assumption
+      · rw [not_nonempty_iff] at he
+        apply Real.iInf_of_isEmpty
   · simp only [conductance, hs, false_and, ↓reduceIte, NNReal.coe_one, mul_one, gap_le_two]
 
 end easy

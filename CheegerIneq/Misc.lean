@@ -127,8 +127,10 @@ theorem degree_pos_of_connected_one_lt_card (hG : G.Connected) (hc : 1 < Fintype
   apply SimpleGraph.Walk.adj_getVert_succ w (i := w.length-1)
   exact Nat.sub_one_lt_of_le hw (le_refl _)
 
+/- unnecessary
 theorem exists_not_mem_pos_degree {s : Finset V} (h₁ : s.Nonempty) (h₂ : s ⊂ Finset.univ) (hG : G.Connected) :
     ∃ v ∉ s, 0 < G.degree v := by
   have hc : 1 < Fintype.card V := sorry
   simp only [degree_pos_of_connected_one_lt_card hG hc, and_true]
   sorry
+-/
