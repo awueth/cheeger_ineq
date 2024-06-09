@@ -112,14 +112,14 @@ theorem Set.exists_not_mem_of_lt {α : Type*} {s : Set α} (h : s ⊂ Set.univ) 
   by_contra hc
   push_neg at hc
   have : s = Set.univ := by
-    exact Set.eq_univ_of_univ_subset fun ⦃a⦄ a_1 ↦ hc a
+    exact Set.eq_univ_of_univ_subset fun ⦃a⦄ _ ↦ hc a
   apply Eq.not_lt at this
   contradiction
 
 -- TODO : also make this nicer
 theorem Finset.exists_not_mem_of_lt {α : Type*} [Fintype α] {s : Finset α} (h : s ⊂ Finset.univ) : ∃ v, v ∉ s := by
   refine Set.exists_not_mem_of_lt ?h
-  exact gt_of_ge_of_gt (fun ⦃a⦄ a ↦ trivial) h
+  exact gt_of_ge_of_gt (fun ⦃a⦄ _ ↦ trivial) h
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
 

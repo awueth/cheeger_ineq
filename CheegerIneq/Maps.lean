@@ -19,26 +19,27 @@ theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.d
 theorem Iso.map_volume_eq_volume (f : G ≃g G') (s : Finset V) : volume G' (s.map f) = volume G s := by
   simp [volume, Iso.map_degree_eq_degree]
 
+theorem asdf (e : G ≃g G') (g : W → ℝ) : ∑ w : W, g w * G'.degree w = ∑ v : V, g (e v) * G.degree v := by
+  simp_rw [← Iso.map_degree_eq_degree e]
+  rw [Fintype.sum_equiv (e : V ≃ W) (fun v => g (e v) * G'.degree (e v)) (fun w => g w * G'.degree w)]
+  simp
+
+theorem important (f : G ≃g G') : ⇑f ∘ ⇑f.symm = id := by
+  funext w
+  simp
+
+theorem important' (f : G ≃g G') : ⇑f.symm ∘ ⇑f = id := by
+  funext w
+  simp
+
 theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
   unfold gap
   refine Equiv.iInf_congr ?e ?_
-  · have h₁ {g : W → ℝ} (h : ∑ w : W, g w * G'.degree w = 0) :
-        ∑ v : V, (fun v ↦ g (f v)) v * ↑(G.degree v) = 0 := by
-      simp_rw [← Iso.map_degree_eq_degree f]
-      rw [Fintype.sum_equiv (f : V ≃ W) (fun v => g (f v) * G'.degree (f v)) (fun w => g w * G'.degree w)]
-      · exact h
-      · simp
-    have h₂ {g : V → ℝ} (h : ∑ v : V, g v * G.degree v = 0) :
-        ∑ w : W, (fun v ↦ g (f.symm v)) w * ↑(G'.degree w) = 0 := by
-      simp_rw [← Iso.map_degree_eq_degree f.symm]
-      rw [Fintype.sum_equiv (f.symm : W ≃ V) (fun w => g (f.symm w) * G.degree (f.symm w)) (fun w => g w * G.degree w)]
-      · exact h
-      · simp
-    exact {
-    toFun := fun g => ⟨(fun v : V => g.1 (f v)), sorry⟩, -- h₁ g.2
-    invFun := fun g => ⟨(fun w : W => g.1 (f.symm w)), sorry⟩ -- h₂ g.2
-    left_inv := by simp [Function.LeftInverse],
-    right_inv := by simp [Function.RightInverse, Function.LeftInverse];
+  · exact {
+    toFun := fun g => ⟨g.1 ∘ f.toEquiv, ⟨by simp [← asdf f g, g.2.1], by rw [ne_eq, ← f.eq_comp_symm g.1 (0 : V → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩,
+    invFun := fun g => ⟨g.1 ∘ f.symm.toEquiv, ⟨by simp [← asdf f.symm g, g.2.1], by rw [ne_eq, ← f.symm.eq_comp_symm g.1 (0 : W → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩
+    left_inv := by simp [Function.LeftInverse, Function.comp.assoc, important],
+    right_inv := by simp [Function.RightInverse, Function.LeftInverse, Function.comp.assoc, important']
     }
   · intro g
     simp_rw [R, Finset.univ_product_univ, Equiv.coe_fn_mk]
@@ -50,7 +51,7 @@ theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
     · apply Finset.sum_equiv f
       · simp
       · intro v _
-        simp_rw [EquivLike.coe_coe, Iso.map_degree_eq_degree f v]
+        simp [Iso.map_degree_eq_degree f v]
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {β : Type*} [Fintype β] [DecidableEq β]
 
@@ -72,7 +73,7 @@ theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
   unfold conductance
   congr
   · simp
-  · sorry
+  · sorry -- (Finset.map (↑f).toEmbedding s ⊂ Finset.univ) = (s ⊂ Finset.univ). Finset.map_subset_map could be usegul
   · exact Finset.map_cut_eq_cut_map f s
   · exact Iso.map_volume_eq_volume f s
   · rw [Finset.map_compl_eq_compl_map]
