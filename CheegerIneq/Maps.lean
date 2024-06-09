@@ -1,5 +1,6 @@
 import CheegerIneq.Conductance
 import CheegerIneq.SpectralGap
+import Mathlib.Data.Finset.Image
 
 open SimpleGraph
 
@@ -73,7 +74,8 @@ theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
   unfold conductance
   congr
   · simp
-  · sorry -- (Finset.map (↑f).toEmbedding s ⊂ Finset.univ) = (s ⊂ Finset.univ). Finset.map_subset_map could be usegul
+  · rw [eq_iff_iff, ← Finset.map_univ_equiv (f : V ≃ W)]
+    exact s.map_ssubset_map (f := (f : V ↪ W)) (t := Finset.univ)
   · exact Finset.map_cut_eq_cut_map f s
   · exact Iso.map_volume_eq_volume f s
   · rw [Finset.map_compl_eq_compl_map]
