@@ -103,9 +103,11 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
 
 \chapter{Upper bound of spectral gap}
 
-This chapter is dedicated to the proof of the inequality \( \lambda_G \leq 2 h_G \). The idea is to define a function \( g \) with \( \sum g(v)d_v = 0 \) such that \( \lambda_G \leq R_G(g) \leq h_G \).
-We will show that the following function \( g_S \) satisfies the desired properties for a subset \( S \subset V \)
-with \( \varphi(S) = h_G \).
+This chapter is dedicated to the proof of the inequality \( \lambda_G \leq 2 h_G \). We will outline the proof briefly:
+Let \( S \) be an arbitrary subset of \( V \). 
+Find a nonzero function \( g \) depending on \( S \) with \( \sum_v g(v) d_v = 0 \), such that \( \lambda_G \leq R_G(g) \leq 2\varphi(S) \).
+Since \( S \) was arbitrary, this also holds for the set with minimal conductance and therefore \( \lambda_G \leq 2 h_G \).
+We will need two kind of functions depending on the nature of the subset \( S \). 
 
 \begin{definition}
   \label{def:gLow}
@@ -121,6 +123,9 @@ with \( \varphi(S) = h_G \).
   If \( S \subset V \) is nonempty and there exists a vertex \( v \) not in \( S \) with positive degree,
   then \( g_S \) is nonzero.
 \end{lemma}
+
+In case theses assumptions are not fulfilled we will need a different function, but first we 
+prove the remining required properties of \( g_S \).
 
 \begin{lemma}
   \label{lem:sum_gLow_mul_degree_eq_zero}
@@ -181,12 +186,19 @@ Now we can put all together to prove the main theorem.
   \]
 \end{theorem}
 \begin{proof}
-  Let $S$ be a such that $\varphi(S) = h_G$, then
-  \begin{align*}
-    \lambda_G &\leq R_G(g_S) \\
-              &\leq 2 \varphi(S) \\
-              &= 2 h_G
-  \end{align*}
+  Let \( S \) be a such that \( \varphi(S) = h_G \). If \( S = \varnothing \) or \( S = V\) we have
+  \( h_G = 1 \) and the theorem follows immeadiately by REMARK TODO.
+  We can therefore assume from now on that \( S \) is a nonempty proper subset of \( V \).
+  If furthermore there exists a vertex not in \( S \) with positive degree, the function
+  \( g_S \) is nonzero and hence
+  \[
+    \lambda_G \leq R_G(g_S)
+              \leq 2 \varphi(S)
+              = 2 h_G.
+  \]
+  Finally we consider the case where \( S \) is a nonempty proper subset of \( V \) but
+  every vertex not in \( S \) is of degree zero. Let \( v_0 \in S \), consider the function
+  \( 1_{v_0} : V \to \mathbb R \) which is one for the argument \( v_0 \) and zero otherwise.
 \end{proof}
 
 
