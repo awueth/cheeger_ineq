@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999993 (TeX Live 2022/dev/Debian) (preloaded format=xelatex 2024.5.6)  10 JUN 2024 16:49
+This is XeTeX, Version 3.141592653-2.6-0.999993 (TeX Live 2022/dev/Debian) (preloaded format=xelatex 2024.5.6)  10 JUN 2024 17:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -743,11 +743,11 @@ Package rerunfilecheck Info: File `print.out' has not changed.
 (rerunfilecheck)             Checksum: 1C9C5CDC3E41B16455340783135E25E8;488.
  ) 
 Here is how much of TeX's memory you used:
- 16571 strings out of 478158
- 308078 string characters out of 5853403
+ 16576 strings out of 478158
+ 308209 string characters out of 5853403
  822995 words of memory out of 5000000
- 36979 multiletter control sequences out of 15000+600000
- 474614 words of font info for 75 fonts, out of 8000000 for 9000
+ 36981 multiletter control sequences out of 15000+600000
+ 474630 words of font info for 77 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  86i,10n,115p,332b,470s stack positions out of 5000i,500n,10000p,200000b,80000s
 
