@@ -13,10 +13,18 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
 \begin{definition}
   \label{def:volume}
   \lean{volume}
+  The volume of a subset \( S \subseteq V \) is
   \[
-    \vol(S) = \sum_{v \in S} d_v  
+    \vol(S) = \sum_{v \in S} d_v.
   \]
 \end{definition}
+
+\begin{lemma}
+  \label{lem:volume_univ_le_max}
+  \lean{volume_univ_le_max}
+  \uses{def:volume}
+  \( \vol(G) \leq 2 \max\{ \vol(S), \vol(S^c) \} \)
+\end{lemma}
 
 \begin{definition}
   \label{def:cut}
@@ -24,15 +32,17 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
   Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of edges with one vertex in $S$ and the other in $S^c$.
 \end{definition}
 
-\begin{remark}
-  \label{rem:cut_compl}
+\begin{proposition}
+  \label{prop:cut_compl}
   \lean{cut_compl}
+  \uses{def:cut}
   Clearly \( |\partial S^c| = |\partial S| \).
-\end{remark}
+\end{proposition}
 
 \begin{definition}
   \label{def:conductance}
   \lean{conductance}
+  \uses{def:cut, def:volume}
   The conductance \( \varphi(S) \) of a proper subset \( \varnothing \subset S \subset V \) is defined to be
   \[
     \varphi(S) = \frac{|\partial S|}{\min\{ \vol(S), \vol(S^c) \}}.
@@ -41,13 +51,14 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
   Finally we let the conductance of \( \varnothing \) and \( V \) be one. 
 \end{definition}
 
-\begin{remark}
+\begin{proposition}
   \label{rem:conductance_le_one}
   \lean{conductance_le_one}
+  \uses{def:conductance, prop:cut_compl}
   \[
     \varphi(S) \leq 1
   \]
-\end{remark}
+\end{proposition}
 \begin{proof}
   We show that \( |\partial S| \leq \min\{ \vol(S), \vol(S^c) \} \) 
   Assume without loss of generality that \( \vol(S) \leq \vol(S^c) \). 
@@ -58,7 +69,8 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
 
 \begin{definition}
   \label{def:cheeger_constant}
-  \lean{minConductance}
+  \lean{def:minConductance}
+  \uses{def:conductance}
   The cheeger constant \( h_G \) of the graph \( G \) is defined as
   \[
     h_G = \inf_{S \subseteq V} \varphi(S).
@@ -112,6 +124,7 @@ We will need two kind of functions depending on the nature of the subset \( S \)
 \begin{definition}
   \label{def:gLow}
   \lean{gLow}
+  \uses{def:volume}
   For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb{R} \) by
   \[
     g_S := \vol(G) \cdot 1_S - \vol(S),
@@ -120,6 +133,9 @@ We will need two kind of functions depending on the nature of the subset \( S \)
 \end{definition}
 
 \begin{lemma}
+  \label{lem:gLow_ne_zero}
+  \lean{gLow_ne_zero}
+  \uses{def:gLow}
   If \( S \subset V \) is nonempty and there exists a vertex \( v \) not in \( S \) with positive degree,
   then \( g_S \) is nonzero.
 \end{lemma}
@@ -141,6 +157,7 @@ The next two lemmas are used to compute the numerator and the denominator of the
 \begin{lemma}
   \label{lem:numerator}
   \lean{R_numerator}
+  \uses{def:gLow, def:cut, def:volume}
   \[
     \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(G)^2 \cdot | \partial S |
   \]
@@ -149,6 +166,7 @@ The next two lemmas are used to compute the numerator and the denominator of the
 \begin{lemma}
   \label{lem:denominator}
   \lean{R_denominator}
+  \uses{def:gLow, def:cut, def:volume}
   \[
     \sum_{v} g_S(v)^2 d_v = \vol(G) \cdot \vol(S) \cdot \vol(S^c)  
   \]
@@ -159,6 +177,7 @@ Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the 
 \begin{lemma}
   \label{lem:rayleigh_of_g}
   \lean{R_gLow_le_conductance}
+  \uses{def:gLow, def:conductance, lem:numerator, lem:denominator, lem:volume_univ_le_max}
   For any subset \( S \) of \( V \) it holds that
   \[
     R_G (g_S) \leq 2 \varphi(S).
@@ -179,6 +198,8 @@ In case \( S \) is a nonempty proper subset of \( V \) but all vertices not in \
 we can define the following function.
 
 \begin{definition}
+  \label{def:fun_of_deg_zero}
+  \lean{fun_of_deg_zero}
   Let \(v_0 \in V \) be a vertex of degree zero. The function
   \[
     1_{v_0} (v) =
@@ -191,6 +212,9 @@ we can define the following function.
 \end{definition}
 
 \begin{lemma}
+  \label{lem:R_fun_of_deg_zero}
+  \lean{fun_of_deg_zero}
+  \uses{def:fun_of_deg_zero}
   Let \( v_0 \in V \) be a vertex of degree zero then \( R_G (1_{v_0}) = 0 \).
 \end{lemma}
 \begin{proof}
@@ -204,7 +228,7 @@ We are now ready to prove the main theorem.
 \begin{theorem}
   \label{thm:cheeger_easy}
   \lean{cheegerEasy}
-  \uses{def:cheeger_constant, def:gap, lem:sum_gLow_mul_degree_eq_zero, lem:rayleigh_of_g}
+  \uses{def:cheeger_constant, def:gap, lem:sum_gLow_mul_degree_eq_zero, lem:rayleigh_of_g, lem:R_fun_of_deg_zero}
   \[
     \lambda_G \leq 2 h_G
   \]

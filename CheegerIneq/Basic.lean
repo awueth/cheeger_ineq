@@ -85,7 +85,7 @@ theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conducta
       · rw [← Nat.cast_min]
         exact conductance_le_one G s
 
-def myFun {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} := by
+def fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} := by
   fconstructor
   · use fun v ↦ if v = v₀ then 1 else 0
   · constructor
@@ -94,12 +94,12 @@ def myFun {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v
       use v₀
       simp
 
-theorem R_myFun {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : R G (myFun h₀) = 0 := by
+theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : R G (fun_of_deg_zero h₀) = 0 := by
   unfold R
   rw [div_eq_zero_iff]
   apply Or.inl
   apply sum_eq_zero
-  simp [myFun]
+  simp [fun_of_deg_zero]
   intro u v ha
   -- TODO : write the following without repetition
   have hu : u ≠ v₀ := by
@@ -145,8 +145,8 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
       by_cases he : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 }
       · refine ciInf_eq_of_forall_ge_of_forall_gt_exists_lt (fun f ↦ R_pos G f) ?_
         intro a _
-        use myFun hd
-        rw [R_myFun]
+        use fun_of_deg_zero hd
+        rw [R_fun_of_deg_zero]
         assumption
       · rw [not_nonempty_iff] at he
         apply Real.iInf_of_isEmpty
