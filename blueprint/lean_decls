@@ -4,8 +4,9 @@ cut
 cut_compl
 conductance
 conductance_le_one
-def:minConductance
+minConductance
 gap
+gap_le_two
 gLow
 gLow_ne_zero
 sum_gLow_mul_degree_eq_zero
