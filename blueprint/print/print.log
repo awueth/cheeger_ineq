@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999993 (TeX Live 2022/dev/Debian) (preloaded format=xelatex 2024.5.6)  23 MAY 2024 13:45
+This is XeTeX, Version 3.141592653-2.6-0.999993 (TeX Live 2022/dev/Debian) (preloaded format=xelatex 2024.5.6)  10 JUN 2024 13:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -722,6 +722,12 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 6.99925pt on input line 11.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 4.99947pt on input line 11.
+
+Overfull \hbox (1.54822pt too wide) in paragraph at lines 52--57
+[]\TU/lmr/m/n/10 We show that $[][][][] [] [][][][][][][] [][][][][][]$ Assume 
+without loss of generality that $[][][][] []
+ []
+
 [1
 
 ] [2]
@@ -737,10 +743,10 @@ Package rerunfilecheck Info: File `print.out' has not changed.
 (rerunfilecheck)             Checksum: 1C9C5CDC3E41B16455340783135E25E8;488.
  ) 
 Here is how much of TeX's memory you used:
- 16569 strings out of 478158
- 308039 string characters out of 5853403
+ 16571 strings out of 478158
+ 308078 string characters out of 5853403
  822995 words of memory out of 5000000
- 36977 multiletter control sequences out of 15000+600000
+ 36979 multiletter control sequences out of 15000+600000
  474614 words of font info for 75 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  86i,10n,115p,332b,470s stack positions out of 5000i,500n,10000p,200000b,80000s

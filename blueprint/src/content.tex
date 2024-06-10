@@ -21,23 +21,50 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
 \begin{definition}
   \label{def:cut}
   \lean{cut}
-  We denote by $|\partial S|$ the number of edges with one vertex in $S$ and the other in $S^c$.
+  Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of edges with one vertex in $S$ and the other in $S^c$.
 \end{definition}
+
+\begin{remark}
+  \label{rem:cut_compl}
+  \lean{cut_compl}
+  Clearly \( |\partial S^c| = |\partial S| \).
+\end{remark}
 
 \begin{definition}
   \label{def:conductance}
   \lean{conductance}
+  The conductance \( \varphi(S) \) of a proper subset \( \varnothing \subset S \subset V \) is defined to be
   \[
-    \varphi(S) = \frac{|\partial S|}{\min\{ \vol(S), \vol(S^c)  \}}
+    \varphi(S) = \frac{|\partial S|}{\min\{ \vol(S), \vol(S^c) \}}.
   \]
+  If \( \vol(S) = 0 \) or \( \vol(S^c) = 0 \) also \( |\partial S| = 0 \) and we define \( \varphi(S) = 0 \).
+  Finally we let the conductance of \( \varnothing \) and \( V \) be one. 
 \end{definition}
+
+\begin{remark}
+  \label{rem:conductance_le_one}
+  \lean{conductance_le_one}
+  \[
+    \varphi(S) \leq 1
+  \]
+\end{remark}
+\begin{proof}
+  We show that \( |\partial S| \leq \min\{ \vol(S), \vol(S^c) \} \) 
+  Assume without loss of generality that \( \vol(S) \leq \vol(S^c) \). 
+  Otherwise replace \( S \) by \( S^c \) and use the fact that \( |\partial S^c| = |\partial S| \).
+  We observe that every edge in \( \partial S \) increases the degree of one vertex in \( S \) by one
+  and therefore contributes to the volume of \( S \), hence \( |\partial S| \leq \vol(S) \).
+\end{proof}
 
 \begin{definition}
   \label{def:cheeger_constant}
   \lean{minConductance}
+  The cheeger constant \( h_G \) of the graph \( G \) is defined as
   \[
-    h_G = \inf_{S} \varphi(S)  
+    h_G = \inf_{S \subseteq V} \varphi(S).
   \]
+  We remark that by defining the conductance of \( \varnothing \) and \( V \) as one, 
+  we get the property that \( h_G = 0 \) if and only if \( G \) is disconnected.
 \end{definition}
 
 \begin{definition}
@@ -76,19 +103,24 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
 
 \chapter{Upper bound of spectral gap}
 
-The idea is to define a function \( g \) with \( \sum g(v)d_v = 0 \) such that \( \lambda_G \leq R_G(g) \leq h_G \).
+This chapter is dedicated to the proof of the inequality \( \lambda_G \leq 2 h_G \). The idea is to define a function \( g \) with \( \sum g(v)d_v = 0 \) such that \( \lambda_G \leq R_G(g) \leq h_G \).
 We will show that the following function \( g_S \) satisfies the desired properties for a subset \( S \subset V \)
 with \( \varphi(S) = h_G \).
 
 \begin{definition}
   \label{def:gLow}
   \lean{gLow}
-  For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb{R} \) as
+  For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb{R} \) by
   \[
     g_S := \vol(G) \cdot 1_S - \vol(S),
   \]
   where \( 1_S \) is the indicator function of \( S \).
 \end{definition}
+
+\begin{lemma}
+  If \( S \subset V \) is nonempty and there exists a vertex \( v \) not in \( S \) with positive degree,
+  then \( g_S \) is nonzero.
+\end{lemma}
 
 \begin{lemma}
   \label{lem:sum_gLow_mul_degree_eq_zero}

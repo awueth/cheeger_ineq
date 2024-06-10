@@ -1,8 +1,8 @@
 # Fdb version 3
-["pdflatex"] 1716464750 "print.tex" "/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.pdf" "print" 1716464751
+["pdflatex"] 1718019152 "print.tex" "/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.pdf" "print" 1718019153
   "/etc/texmf/web2c/texmf.cnf" 1714981637 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.aux" 1716464751 1904 fc54fb7a02ba1a3cdbfdab82463af323 "pdflatex"
-  "/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.out" 1716464751 488 1c9c5cdc3e41b16455340783135e25e8 "pdflatex"
+  "/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.aux" 1718019153 2017 953ca3ccc3c428a476c52d9a3620be32 "pdflatex"
+  "/home/adrianwu/documents/cheeger_ineq/blueprint/print/print.out" 1718019153 488 1c9c5cdc3e41b16455340783135e25e8 "pdflatex"
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -87,7 +87,7 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1644012257 39432 7155514e09a3d69036fac785183a21c2 ""
   "/usr/share/texmf/web2c/texmf.cnf" 1644012257 39432 7155514e09a3d69036fac785183a21c2 ""
   "/var/lib/texmf/web2c/xetex/xelatex.fmt" 1715001445 3643790 63666e984507492ca4d51597efbd4bfe ""
-  "content.tex" 1716464746 9682 55a10ea51fefc478d2ebac0a5f1d070b ""
+  "content.tex" 1718019148 11209 8c8ca095661ed6fa4e1b777a50a7e60f ""
   "macros/common.tex" 1715031485 503 8def3244c6031ed810f09aa00c79aaa0 ""
   "macros/print.tex" 1714997342 1076 b3ab24c86b26748df4531fb4d89b1a83 ""
   "print.tex" 1714997342 1136 a55020de533ba315ebecb31d2795e6a6 ""
