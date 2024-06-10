@@ -89,8 +89,3 @@ theorem minConductance_equiv (f : G ≃g G') : minConductance G' = minConductanc
   congr
   funext s
   simp [Iso.map_conductance_eq_conductance f s]
-
-
-variable {n : ℕ} (hc : Fintype.card V = n)
-
-#check G.overFinIso hc

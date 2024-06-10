@@ -180,13 +180,12 @@ lemma nonempty_helper :
     {i : Fin (n+1) | volume G' (sweep i) ≤ volume G' (sweep i)ᶜ}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use 0
-  have h : sweep 0 = {0} := by
+  have h : sweep (0 : Fin (n+1)) = {0} := by
     unfold sweep
     apply eq_singleton_iff_unique_mem.mpr
     constructor
     · simp
     · simp
-    · exact n
   rw [h, volume_singleton]
   apply degree_le_vol_complement
 
