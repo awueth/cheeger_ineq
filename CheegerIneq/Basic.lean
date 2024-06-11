@@ -206,7 +206,7 @@ theorem sum_sq_deg_le {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0
   · apply sq_nonneg
   · apply Nat.cast_nonneg
 
-theorem part1 {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0 < ∑ i, f i ^ 2 * G'.degree i) :
+theorem min_pose_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0 < ∑ i, f i ^ 2 * G'.degree i) :
     min (R G' (shift G' f)⁺) (R G' (shift G' f)⁻) ≤ R G' f := by
   set g := shift G' f with hg
 
@@ -232,7 +232,7 @@ theorem part1 {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0
 
 lemma part2 {f : Fin (n+1) → ℝ} (hf : R G' f = gap G') (hf0 : ∑ i, f i * G'.degree i = 0) : minSweepConductance G' ^ 2 / 2 ≤ gap G' := by
   set α := minSweepConductance G'
-  cases min_le_iff.1 (part1 G' hf0 sorry)
+  cases min_le_iff.1 (min_pose_neg_le_gap G' hf0 sorry)
   · rename_i h
     calc
       _ ≤ R G' ((shift G' f)⁺) := sorry
