@@ -93,38 +93,6 @@
 
 
     
-    <div class="dep-modal-container" id="a0000000035_modal">
-      <div class="dep-modal-content">
-          <button class="dep-closebtn">
-<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        
-  <div class="thm" id="a0000000035" style="display: none">
-    <div class="thm_thmheading">
-      <span class="theorem_thmcaption">
-      Theorem
-      </span>
-      <span class="theorem_thmlabel">3.1</span></div>
-    <div class="thm_thmcontent"><div class="displaymath" id="a0000000037">
-  \[  h_G^2 / 2 \leq \lambda _G  \]
-</div>
-</div>
-
-    <a class="latex_link" href="sect0003.html#a0000000035">LaTeX</a>
-    
-    
-  
-    
-    
-  
-    
-  </div>
-    
-      </div>
-    </div>
-
-
-    
     <div class="dep-modal-container" id="a0000000040_modal">
       <div class="dep-modal-content">
           <button class="dep-closebtn">
@@ -1125,6 +1093,39 @@
     
       </div>
     </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:cheeger_hard_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:cheeger_hard" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3.1</span></div>
+    <div class="thm_thmcontent">
+<div class="displaymath" id="a0000000036">
+  \[  \frac{h_G^2}{2} \leq \lambda _G  \]
+</div>
+</div>
+
+    <a class="latex_link" href="sect0003.html#thm:cheeger_hard">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/cheegerIneq_hard">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
 </div>
 </div> <!-- content -->
 </div> <!-- wrapper -->
@@ -1144,7 +1145,7 @@ graphContainer.graphviz({useWorker: true})
     .width(width)
     .height(height)
     .fit(true)
-    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	a0000000040	[color=blue,		fillcolor="#A3D6FF",		label=a0000000040,		shape=box,		style=filled];	a0000000041	[color=blue,		fillcolor="#A3D6FF",		label=a0000000041,		shape=box,		style=filled];	"lem:denominator"	[color=green,		fillcolor="#1CAC78",		label=denominator,		shape=ellipse,		style=filled];	"lem:rayleigh_of_g"	[color=green,		fillcolor="#1CAC78",		label=rayleigh_of_g,		shape=ellipse,		style=filled];	"lem:denominator" -> "lem:rayleigh_of_g";	"thm:cheeger_easy"	[color=green,		fillcolor="#9CEC8B",		label=cheeger_easy,		shape=ellipse,		style=filled];	"lem:rayleigh_of_g" -> "thm:cheeger_easy";	"prop:cut_compl"	[color=green,		fillcolor="#1CAC78",		label=cut_compl,		shape=ellipse,		style=filled];	"prop:conductance_le_one"	[color=green,		fillcolor="#1CAC78",		label=conductance_le_one,		shape=ellipse,		style=filled];	"prop:cut_compl" -> "prop:conductance_le_one";	"prop:conductance_le_one" -> "thm:cheeger_easy";	"def:gLow"	[color=green,		fillcolor="#B0ECA3",		label=gLow,		shape=box,		style=filled];	"def:gLow" -> "lem:denominator"	[style=dashed];	"lem:gLow_ne_zero"	[color=green,		fillcolor="#1CAC78",		label=gLow_ne_zero,		shape=ellipse,		style=filled];	"def:gLow" -> "lem:gLow_ne_zero"	[style=dashed];	"lem:numerator"	[color=green,		fillcolor="#1CAC78",		label=numerator,		shape=ellipse,		style=filled];	"def:gLow" -> "lem:numerator"	[style=dashed];	"lem:sum_gLow_mul_degree_eq_zero"	[color=green,		fillcolor="#1CAC78",		label=sum_gLow_mul_degree_eq_zero,		shape=ellipse,		style=filled];	"def:gLow" -> "lem:sum_gLow_mul_degree_eq_zero"	[style=dashed];	"lem:gLow_ne_zero" -> "thm:cheeger_easy";	"lem:numerator" -> "lem:rayleigh_of_g";	"lem:sum_gLow_mul_degree_eq_zero" -> "thm:cheeger_easy";	"def:sweep"	[color=green,		fillcolor="#B0ECA3",		label=sweep,		shape=box,		style=filled];	"def:minSweepConductance"	[color=green,		fillcolor="#B0ECA3",		label=minSweepConductance,		shape=box,		style=filled];	"def:sweep" -> "def:minSweepConductance"	[style=dashed];	a0000000057	[color=blue,		fillcolor="#A3D6FF",		label=a0000000057,		shape=ellipse,		style=filled];	a0000000063	[color=blue,		fillcolor="#A3D6FF",		label=a0000000063,		shape=ellipse,		style=filled];	"lem:volume_univ_le_max"	[color=green,		fillcolor="#1CAC78",		label=volume_univ_le_max,		shape=ellipse,		style=filled];	"lem:volume_univ_le_max" -> "lem:rayleigh_of_g";	"def:cut"	[color=green,		fillcolor="#B0ECA3",		label=cut,		shape=box,		style=filled];	"def:cut" -> "lem:denominator"	[style=dashed];	"def:cut" -> "prop:cut_compl"	[style=dashed];	"def:cut" -> "lem:numerator"	[style=dashed];	"def:conductance"	[color=green,		fillcolor="#B0ECA3",		label=conductance,		shape=box,		style=filled];	"def:cut" -> "def:conductance"	[style=dashed];	"def:conductance" -> "lem:rayleigh_of_g"	[style=dashed];	"def:conductance" -> "prop:conductance_le_one"	[style=dashed];	"def:cheeger_constant"	[color=green,		fillcolor="#B0ECA3",		label=cheeger_constant,		shape=box,		style=filled];	"def:conductance" -> "def:cheeger_constant"	[style=dashed];	"def:cheeger_constant" -> "thm:cheeger_easy"	[style=dashed];	a0000000035	[color=blue,		fillcolor="#A3D6FF",		label=a0000000035,		shape=ellipse,		style=filled];	a0000000045	[color=blue,		fillcolor="#A3D6FF",		label=a0000000045,		shape=ellipse,		style=filled];	"def:volume"	[color=green,		fillcolor="#B0ECA3",		label=volume,		shape=box,		style=filled];	"def:volume" -> "def:gLow"	[style=dashed];	"def:volume" -> "lem:volume_univ_le_max"	[style=dashed];	"def:volume" -> "def:conductance"	[style=dashed];	a0000000013	[color=blue,		fillcolor="#A3D6FF",		label=a0000000013,		shape=box,		style=filled];	"lem:sum_by_parts_neg"	[color=blue,		label=sum_by_parts_neg,		shape=ellipse];	a0000000053	[color=blue,		label=a0000000053,		shape=ellipse];	"prop:gap_le_two"	[color=blue,		fillcolor="#A3D6FF",		label=gap_le_two,		shape=ellipse,		style=filled];	"prop:gap_le_two" -> "thm:cheeger_easy";	a0000000055	[color=blue,		label=a0000000055,		shape=ellipse];	"def:gap"	[color=green,		fillcolor="#B0ECA3",		label=gap,		shape=box,		style=filled];	"def:gap" -> "thm:cheeger_easy"	[style=dashed];	"def:fun_of_deg_zero"	[color=green,		fillcolor="#B0ECA3",		label=fun_of_deg_zero,		shape=box,		style=filled];	"lem:R_fun_of_deg_zero"	[color=green,		fillcolor="#1CAC78",		label=R_fun_of_deg_zero,		shape=ellipse,		style=filled];	"def:fun_of_deg_zero" -> "lem:R_fun_of_deg_zero"	[style=dashed];	"lem:R_fun_of_deg_zero" -> "thm:cheeger_easy";	a0000000043	[color=blue,		label=a0000000043,		shape=ellipse];	"lem:sum_by_parts_pos"	[color=blue,		fillcolor="#A3D6FF",		label=sum_by_parts_pos,		shape=ellipse,		style=filled];	a0000000061	[color=blue,		label=a0000000061,		shape=ellipse];}`)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"lem:denominator"	[color=green,		fillcolor="#1CAC78",		label=denominator,		shape=ellipse,		style=filled];	"lem:rayleigh_of_g"	[color=green,		fillcolor="#1CAC78",		label=rayleigh_of_g,		shape=ellipse,		style=filled];	"lem:denominator" -> "lem:rayleigh_of_g";	"thm:cheeger_easy"	[color=green,		fillcolor="#9CEC8B",		label=cheeger_easy,		shape=ellipse,		style=filled];	"lem:rayleigh_of_g" -> "thm:cheeger_easy";	a0000000043	[color=blue,		label=a0000000043,		shape=ellipse];	a0000000055	[color=blue,		label=a0000000055,		shape=ellipse];	"prop:gap_le_two"	[color=blue,		fillcolor="#A3D6FF",		label=gap_le_two,		shape=ellipse,		style=filled];	"prop:gap_le_two" -> "thm:cheeger_easy";	"def:gLow"	[color=green,		fillcolor="#B0ECA3",		label=gLow,		shape=box,		style=filled];	"def:gLow" -> "lem:denominator"	[style=dashed];	"lem:sum_gLow_mul_degree_eq_zero"	[color=green,		fillcolor="#1CAC78",		label=sum_gLow_mul_degree_eq_zero,		shape=ellipse,		style=filled];	"def:gLow" -> "lem:sum_gLow_mul_degree_eq_zero"	[style=dashed];	"lem:gLow_ne_zero"	[color=green,		fillcolor="#1CAC78",		label=gLow_ne_zero,		shape=ellipse,		style=filled];	"def:gLow" -> "lem:gLow_ne_zero"	[style=dashed];	"lem:numerator"	[color=green,		fillcolor="#1CAC78",		label=numerator,		shape=ellipse,		style=filled];	"def:gLow" -> "lem:numerator"	[style=dashed];	"lem:sum_gLow_mul_degree_eq_zero" -> "thm:cheeger_easy";	"lem:gLow_ne_zero" -> "thm:cheeger_easy";	"lem:numerator" -> "lem:rayleigh_of_g";	"def:fun_of_deg_zero"	[color=green,		fillcolor="#B0ECA3",		label=fun_of_deg_zero,		shape=box,		style=filled];	"lem:R_fun_of_deg_zero"	[color=green,		fillcolor="#1CAC78",		label=R_fun_of_deg_zero,		shape=ellipse,		style=filled];	"def:fun_of_deg_zero" -> "lem:R_fun_of_deg_zero"	[style=dashed];	"lem:R_fun_of_deg_zero" -> "thm:cheeger_easy";	"def:sweep"	[color=green,		fillcolor="#B0ECA3",		label=sweep,		shape=box,		style=filled];	"def:minSweepConductance"	[color=green,		fillcolor="#B0ECA3",		label=minSweepConductance,		shape=box,		style=filled];	"def:sweep" -> "def:minSweepConductance"	[style=dashed];	a0000000040	[color=blue,		fillcolor="#A3D6FF",		label=a0000000040,		shape=box,		style=filled];	"lem:sum_by_parts_pos"	[color=blue,		fillcolor="#A3D6FF",		label=sum_by_parts_pos,		shape=ellipse,		style=filled];	a0000000057	[color=blue,		fillcolor="#A3D6FF",		label=a0000000057,		shape=ellipse,		style=filled];	"prop:cut_compl"	[color=green,		fillcolor="#1CAC78",		label=cut_compl,		shape=ellipse,		style=filled];	"prop:conductance_le_one"	[color=green,		fillcolor="#1CAC78",		label=conductance_le_one,		shape=ellipse,		style=filled];	"prop:cut_compl" -> "prop:conductance_le_one";	"prop:conductance_le_one" -> "thm:cheeger_easy";	a0000000045	[color=blue,		fillcolor="#A3D6FF",		label=a0000000045,		shape=ellipse,		style=filled];	a0000000013	[color=blue,		fillcolor="#A3D6FF",		label=a0000000013,		shape=box,		style=filled];	"def:gap"	[color=green,		fillcolor="#B0ECA3",		label=gap,		shape=box,		style=filled];	"def:gap" -> "thm:cheeger_easy"	[style=dashed];	"thm:cheeger_hard"	[color=green,		fillcolor="#A3D6FF",		label=cheeger_hard,		shape=ellipse,		style=filled];	"def:gap" -> "thm:cheeger_hard"	[style=dashed];	a0000000063	[color=blue,		fillcolor="#A3D6FF",		label=a0000000063,		shape=ellipse,		style=filled];	"def:volume"	[color=green,		fillcolor="#B0ECA3",		label=volume,		shape=box,		style=filled];	"def:volume" -> "def:gLow"	[style=dashed];	"lem:volume_univ_le_max"	[color=green,		fillcolor="#1CAC78",		label=volume_univ_le_max,		shape=ellipse,		style=filled];	"def:volume" -> "lem:volume_univ_le_max"	[style=dashed];	"def:conductance"	[color=green,		fillcolor="#B0ECA3",		label=conductance,		shape=box,		style=filled];	"def:volume" -> "def:conductance"	[style=dashed];	"lem:volume_univ_le_max" -> "lem:rayleigh_of_g";	"def:conductance" -> "lem:rayleigh_of_g"	[style=dashed];	"def:conductance" -> "prop:conductance_le_one"	[style=dashed];	"def:cheeger_constant"	[color=green,		fillcolor="#B0ECA3",		label=cheeger_constant,		shape=box,		style=filled];	"def:conductance" -> "def:cheeger_constant"	[style=dashed];	"def:cheeger_constant" -> "thm:cheeger_easy"	[style=dashed];	"def:cheeger_constant" -> "thm:cheeger_hard"	[style=dashed];	"def:cut"	[color=green,		fillcolor="#B0ECA3",		label=cut,		shape=box,		style=filled];	"def:cut" -> "lem:denominator"	[style=dashed];	"def:cut" -> "lem:numerator"	[style=dashed];	"def:cut" -> "prop:cut_compl"	[style=dashed];	"def:cut" -> "def:conductance"	[style=dashed];	"lem:sum_by_parts_neg"	[color=blue,		label=sum_by_parts_neg,		shape=ellipse];	a0000000053	[color=blue,		label=a0000000053,		shape=ellipse];	a0000000041	[color=blue,		fillcolor="#A3D6FF",		label=a0000000041,		shape=box,		style=filled];	a0000000061	[color=blue,		label=a0000000061,		shape=ellipse];}`)
     .on("end", interactive);
 
 latexLabelEscaper = function(label) {

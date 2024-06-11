@@ -311,25 +311,26 @@ We are now ready to prove the main theorem.
 In this chapter we will prove what is often refered to as the hard part of Cheeger's inequality, that is the following theorem:
 
 \begin{theorem}
+  \label{thm:cheeger_hard}
+  \lean{cheegerIneq_hard}
+  \leanok
+  \uses{def:cheeger_constant, def:gap}
   \[
-    h_G^2 / 2 \leq \lambda_G 
+    \frac{h_G^2}{2} \leq \lambda_G 
   \]
 \end{theorem}
 \begin{proof}
-  TODO
+  Consider the following algorithm to construct a set with small conductance:
+  \begin{enumerate}
+    \item Let \( g : V \to \mathbb R \) be a function with \( R_G(f) = \lambda_G \).
+    \item Enumerate the vertices of \( G \) such that \( g(v_0) \leq g(v_1) \leq ... \leq g(v_{n-1}) \).
+    \item Let \( S_i := \{v_0,...,v_i\} \). and find the set \( S_i \) with smallest conductance, denoted by \( \alpha_G \).
+  \end{enumerate}
+  We claim that
+  \[
+    \frac{h_G^2}{2} \leq \frac{\alpha_G^2}{2} \leq \lambda_G.
+  \]
 \end{proof}
-
-Consider the following algorithm to construct a set with small conductance:
-
-\begin{enumerate}
-  \item Let \( g : V \to \mathbb R \) be a function with \( R_G(f) = \lambda_G \).
-  \item Enumerate the vertices of \( G \) such that \( g(v_0) \leq g(v_1) \leq ... \leq g(v_{n-1}) \).
-  \item Let \( S_i := \{v_0,...,v_i\} \). and find the set \( S_i \) with smallest conductance, denoted by \( \alpha_G \).
-\end{enumerate}
-
-We will show that \( \alpha_G^2 / 2 \leq \lambda_G \) from which the theorem follows.
-The proof will require a lot of manipulation of sums, it is therefore easier to work with graphs over \( \{0,...,n\} \).
-
 
 \begin{definition}
   \label{def:sweep}
@@ -379,7 +380,7 @@ The proof will require a lot of manipulation of sums, it is therefore easier to 
   \begin{align*}
     \frac{\alpha_G^2}{2} 
     & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} & \ref{lem:sum_by_parts} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} & \ref{lem:sum_by_parts_pos} \\
     & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \min \{\vol S_i, \vol S_i^c\}\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
     & \leq \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
     & = \frac{\left(\sum_{i \sim j} f_\pm(i)^2-f_\pm(j)^2\right)^2}{2 \left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\

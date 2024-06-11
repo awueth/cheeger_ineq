@@ -33,26 +33,30 @@ theorem important' (f : G ≃g G') : ⇑f.symm ∘ ⇑f = id := by
   funext w
   simp
 
-theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
-  unfold gap
-  refine Equiv.iInf_congr ?e ?_
-  · exact {
-    toFun := fun g => ⟨g.1 ∘ f.toEquiv, ⟨by simp [← asdf f g, g.2.1], by rw [ne_eq, ← f.eq_comp_symm g.1 (0 : V → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩,
-    invFun := fun g => ⟨g.1 ∘ f.symm.toEquiv, ⟨by simp [← asdf f.symm g, g.2.1], by rw [ne_eq, ← f.symm.eq_comp_symm g.1 (0 : W → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩
+def myEquiv (e : G ≃g G') : { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 } ≃ { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } :=
+  {
+    toFun := fun g => ⟨g.1 ∘ e.toEquiv, ⟨by simp [← asdf e g, g.2.1], by rw [ne_eq, ← e.eq_comp_symm g.1 (0 : V → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩,
+    invFun := fun g => ⟨g.1 ∘ e.symm.toEquiv, ⟨by simp [← asdf e.symm g, g.2.1], by rw [ne_eq, ← e.symm.eq_comp_symm g.1 (0 : W → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩
     left_inv := by simp [Function.LeftInverse, Function.comp.assoc, important],
     right_inv := by simp [Function.RightInverse, Function.LeftInverse, Function.comp.assoc, important']
-    }
-  · intro g
-    simp_rw [R, Finset.univ_product_univ, Equiv.coe_fn_mk]
-    congr
-    · apply Finset.sum_bijective (f.prodCongr f)
-      · exact Equiv.bijective (f.prodCongr _)
-      · simp [f.map_adj_iff]
-      · simp
-    · apply Finset.sum_equiv f
-      · simp
-      · intro v _
-        simp [Iso.map_degree_eq_degree f v]
+  }
+theorem extracted (f : G ≃g G') (x : { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 }) :
+    R G ((myEquiv f) x) = R G' x := by
+  simp_rw [R, Finset.univ_product_univ]
+  congr
+  · apply Finset.sum_bijective (f.prodCongr f)
+    · exact Equiv.bijective (f.prodCongr _)
+    · simp [f.map_adj_iff]
+    · simp [myEquiv]
+  · apply Finset.sum_equiv f
+    · simp
+    · intro v _
+      simp [myEquiv, Iso.map_degree_eq_degree f v]
+
+theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
+  unfold gap
+  refine Equiv.iInf_congr (myEquiv f) ?_
+  exact fun x ↦ extracted f x
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {β : Type*} [Fintype β] [DecidableEq β]
 

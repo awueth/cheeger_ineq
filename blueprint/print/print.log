@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022) (preloaded format=xelatex 2022.11.28)  11 JUN 2024 21:25
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022) (preloaded format=xelatex 2022.11.28)  12 JUN 2024 00:27
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -732,31 +732,20 @@ Chapter 2.
 
 ] [4]
 Chapter 3.
-
-LaTeX Warning: Reference `lem:sum_by_parts' on page 5 undefined on input line 3
-90.
-
-
-LaTeX Warning: Reference `lem:sum_by_parts' on page 5 undefined on input line 3
-90.
-
 [5
 
 ] [6]) [7]
 (/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux
 )
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `print.out' has not changed.
 (rerunfilecheck)             Checksum: 1C9C5CDC3E41B16455340783135E25E8;488.
  ) 
 Here is how much of TeX's memory you used:
- 16633 strings out of 475644
- 310890 string characters out of 5796302
- 870595 words of memory out of 5000000
- 37706 multiletter control sequences out of 15000+600000
- 474646 words of font info for 79 fonts, out of 8000000 for 9000
+ 16627 strings out of 475644
+ 310732 string characters out of 5796302
+ 869595 words of memory out of 5000000
+ 37704 multiletter control sequences out of 15000+600000
+ 474630 words of font info for 77 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  86i,10n,115p,332b,475s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
