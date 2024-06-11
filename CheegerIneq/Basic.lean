@@ -12,22 +12,19 @@ noncomputable section easy
 def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
-theorem gLow_ne_zero {s : Finset V} (h₁ : s.Nonempty) (h₂ : ∃ v ∉ s, 0 < G.degree v) : gLow G s ≠ 0 := by
+theorem gLow_ne_zero {s : Finset V} {u v : V} (h₁ : u ∈ s) (h₂ : v ∉ s) (h₃ : 0 < G.degree v) : gLow G s ≠ 0 := by
   unfold gLow
   apply sub_ne_zero.mpr
   apply Function.ne_iff.mpr
-  unfold Finset.Nonempty at h₁
-  obtain ⟨v, hv⟩ := h₁
-  use v
-  simp only [Pi.natCast_def, Pi.mul_apply, mem_coe, hv, Set.indicator_of_mem, Pi.one_apply, mul_one,
+  use u
+  simp only [Pi.natCast_def, Pi.mul_apply, mem_coe, h₁, Set.indicator_of_mem, Pi.one_apply, mul_one,
     ne_eq, Nat.cast_inj]
   unfold volume
   apply sum_sdiff_ne_sum_sdiff_iff.mp
   simp only [sdiff_univ, sum_empty, ne_eq, sum_eq_zero_iff, mem_sdiff, mem_univ, true_and,
     not_forall, Classical.not_imp, exists_prop]
-  obtain ⟨v, hv, hv'⟩ := h₂
   use v
-  exact ⟨hv, Nat.not_eq_zero_of_lt hv'⟩
+  exact ⟨h₂, Nat.not_eq_zero_of_lt h₃⟩
 
 
 theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
@@ -119,7 +116,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   rw [minConductance, h]
 
   by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ
-  · by_cases hd : ∃ v ∉ s, 0 < G.degree v
+  · by_cases hd : ∀ v, 0 < G.degree v
     · have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
         simp only [BddBelow, Set.nonempty_def]
         use 0;
@@ -132,20 +129,21 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
           R G (gLow G s) ∈ (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
         simp only [Set.mem_range, Subtype.exists, exists_prop]
         use gLow G s
-        refine ⟨⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hs.1 hd⟩, rfl⟩
+        obtain ⟨u, hu⟩ := hs.1
+        obtain ⟨v, hv⟩ := Finset.exists_not_mem_of_lt hs.2
+        specialize hd v
+        refine ⟨⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hu hv hd⟩, rfl⟩
       calc
         gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
         _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
     · suffices h0 : gap G = 0 by rw [h0]; positivity
-      push_neg at hd
-      obtain ⟨v0, hv0⟩ := Finset.exists_not_mem_of_lt hs.2
-      specialize hd v0 hv0
-      simp at hd
+      simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
+      obtain ⟨v0, hv0⟩ := hd
       unfold gap
       by_cases he : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 }
       · refine ciInf_eq_of_forall_ge_of_forall_gt_exists_lt (fun f ↦ R_pos G f) ?_
         intro a _
-        use fun_of_deg_zero hd
+        use fun_of_deg_zero hv0
         rw [R_fun_of_deg_zero]
         assumption
       · rw [not_nonempty_iff] at he

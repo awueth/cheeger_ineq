@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022) (preloaded format=xelatex 2022.11.28)  11 JUN 2024 20:48
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022) (preloaded format=xelatex 2022.11.28)  11 JUN 2024 21:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -734,11 +734,11 @@ Chapter 2.
 Chapter 3.
 
 LaTeX Warning: Reference `lem:sum_by_parts' on page 5 undefined on input line 3
-92.
+90.
 
 
 LaTeX Warning: Reference `lem:sum_by_parts' on page 5 undefined on input line 3
-92.
+90.
 
 [5
 
