@@ -36,6 +36,9 @@ theorem gap_eq_zero_of_not_preconnected (h : ¬G.Preconnected) : gap G = 0 := by
     exact Real.iInf_of_isEmpty fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G f
 -/
 
+theorem gap_nonneg : 0 ≤ gap G :=
+  Real.iInf_nonneg (fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} => R_pos G f)
+
 theorem gap_le_two : gap G ≤ 2 := by
   unfold gap
   sorry

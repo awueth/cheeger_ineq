@@ -117,6 +117,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
 
   by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ
   · by_cases hd : ∀ v, 0 < G.degree v
+    -- probably hBdd can be golfed using gap_nonneg
     · have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
         simp only [BddBelow, Set.nonempty_def]
         use 0;
@@ -206,7 +207,7 @@ theorem sum_sq_deg_le {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0
   · apply sq_nonneg
   · apply Nat.cast_nonneg
 
-theorem min_pose_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0 < ∑ i, f i ^ 2 * G'.degree i) :
+theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0 < ∑ i, f i ^ 2 * G'.degree i) :
     min (R G' (shift G' f)⁺) (R G' (shift G' f)⁻) ≤ R G' f := by
   set g := shift G' f with hg
 
@@ -230,9 +231,11 @@ theorem min_pose_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree
     _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
-lemma part2 {f : Fin (n+1) → ℝ} (hf : R G' f = gap G') (hf0 : ∑ i, f i * G'.degree i = 0) : minSweepConductance G' ^ 2 / 2 ≤ gap G' := by
+lemma minSweepConductance_sq_div_two_leq_gap {f : Fin (n+1) → ℝ} (hf : R G' f = gap G')
+  (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
+    minSweepConductance G' ^ 2 / 2 ≤ gap G' := by
   set α := minSweepConductance G'
-  cases min_le_iff.1 (min_pose_neg_le_gap G' hf0 sorry)
+  cases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos)
   · rename_i h
     calc
       _ ≤ R G' ((shift G' f)⁺) := sorry
@@ -246,26 +249,26 @@ lemma part2 {f : Fin (n+1) → ℝ} (hf : R G' f = gap G') (hf0 : ∑ i, f i * G
 
 end
 
-instance : DecidableRel (G.overFin hc).Adj := sorry
+instance : DecidableRel (G.overFin hc).Adj := by
+  unfold SimpleGraph.overFin
+  infer_instance
 
-theorem cheegerIneq_hard : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
+
+/-
+If n = 0, then minConductance = 1 and gap = 0.
+-/
+theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
-
-  /- instead of have ... exact, i'd like to use generalize:
-
-  generalize (G.overFin hc) = G'
-
+  /- instead of have ... exact, i'd like to use generalize: generalize (G.overFin hc) = G'
   this fails with
-
   tactic 'generalize' failed, result is not type correct
   ∀ (G' : SimpleGraph (Fin (n + 1))), ↑(minConductance G') ^ 2 / 2 ≤ gap G' -/
-
   have cheegerIneq_hard_fin (G' : SimpleGraph (Fin (n + 1))) [DecidableRel G'.Adj] : (minConductance G' : ℝ)^2 / 2 ≤ gap G' := by
     obtain ⟨f, hf⟩ := gap_exists G'
     wlog h : Monotone f.1 with H
     · let s  := Tuple.sort f.1
       let e := SimpleGraph.Iso.map s.symm G'
-      let H := H G hc (G'.map s.symm.toEmbedding)
+      let H := H G hc hn (G'.map s.symm.toEmbedding)
       specialize H (myEquiv e.symm f)
       rw [minConductance_equiv e.symm, gap_equiv e.symm]
       apply H
@@ -276,9 +279,26 @@ theorem cheegerIneq_hard : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
           simp
         rw [hsymm]
         exact Tuple.monotone_sort f.1
-    · calc
+    · by_cases hd : ∀ v, 0 < G'.degree v
+      · have hpos : 0 < ∑ i : Fin (n + 1), f.1 i ^ 2 * ↑(G'.degree i) := by
+          apply sum_pos'
+          · intros; positivity
+          · simp only [mem_univ, ne_eq, gt_iff_lt, Nat.cast_pos, hd, mul_pos_iff_of_pos_right,
+            true_and, sq_pos_iff]
+            let hf0 := f.2.2
+            simp_rw [@Function.ne_iff, Pi.zero_apply] at hf0
+            exact hf0
+        calc
           _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
-          _ ≤ gap G' := part2 G' hf f.2.1
+          _ ≤ gap G' := minSweepConductance_sq_div_two_leq_gap G' hf f.2.1 hpos
+      · convert_to 0 ≤ gap G'
+        · simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
+          obtain ⟨v0, hv0⟩ := hd
+          simp only [div_eq_zero_iff, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+            pow_eq_zero_iff, NNReal.coe_eq_zero, or_false]
+          apply minConductance_eq_zero_from_degree_zero hv0
+          simp [hn]
+        · exact gap_nonneg G'
   exact cheegerIneq_hard_fin (G.overFin hc)
 
 end hard

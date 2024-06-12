@@ -31,4 +31,19 @@ theorem conductance_le_one (s : Finset V) : cut G s / min (volume G s) (volume G
 def minConductance : NNReal :=
   (Finset.powerset (Finset.univ : Finset V)).inf' (Finset.powerset_nonempty Finset.univ) (conductance G)
 
+variable {G : SimpleGraph V} [DecidableRel G.Adj]
+
+theorem minConductance_eq_zero_from_degree_zero {v : V} (hd : G.degree v = 0) (hc : 1 < Fintype.card V) :
+    minConductance G = 0 := by
+  unfold minConductance
+  simp
+  refine nonpos_iff_eq_zero.mp ?_
+  refine Finset.inf'_le_of_le (conductance G) (Finset.mem_univ {v}) ?_
+  have h : {v} ⊂ Finset.univ := by
+    refine (Finset.ssubset_iff_of_subset (Finset.subset_univ {v})).mpr ?_
+    simp_rw [Finset.mem_singleton, ← ne_eq, Finset.mem_univ, true_and]
+    exact Fintype.exists_ne_of_one_lt_card hc v
+  simp [conductance, volume, h]
+  aesop
+
 end section
