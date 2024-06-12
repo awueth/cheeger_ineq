@@ -1,8 +1,12 @@
 \chapter{Lower bound of spectral gap}
 
-In this chapter we will prove what is often refered to as the hard part of Cheeger's inequality, that is the following theorem:
+The proof of the hard inequality involves a lot of manipulation of sums.
+It is therefore helpful to assume that \( G \) is a graph over \( \{0,1,...,n+1\} \).
+Let \( g : V \to \mathbb R \) be an eigenvector corresponding to \( \lambda_G \), i.e. \( R_G (g) = \lamdba_G \).
+We can assume without loss of generality that \( g(0) \leq g(1) \geq ... \geq g(n) \), otherwise
+we relabel the vertices acoringly.
 
-\begin{theorem}
+\begin{theorem}[Hard Cheeger inequality]
   \label{thm:cheeger_hard}
   \lean{cheegerIneq_hard}
   \leanok
@@ -12,13 +16,6 @@ In this chapter we will prove what is often refered to as the hard part of Cheeg
   \]
 \end{theorem}
 \begin{proof}
-  Consider the following algorithm to construct a set with small conductance:
-  \begin{enumerate}
-    \item Let \( g : V \to \mathbb R \) be a function with \( R_G(f) = \lambda_G \).
-    \item Enumerate the vertices of \( G \) such that \( g(v_0) \leq g(v_1) \leq ... \leq g(v_{n-1}) \).
-    \item Let \( S_i := \{v_0,...,v_i\} \). and find the set \( S_i \) with smallest conductance, denoted by \( \alpha_G \).
-  \end{enumerate}
-  We claim that
   \[
     \frac{h_G^2}{2} \leq \frac{\alpha_G^2}{2} \leq \lambda_G.
   \]
@@ -43,18 +40,23 @@ In this chapter we will prove what is often refered to as the hard part of Cheeg
   \]
 \end{definition}
 
-\begin{definition}
-  Let \( r \) be the largest integer such that \( \vol(S_r) \leq \vol(S_r^c) \). 
-  Such an integer always exists for graphs with at least two vertices. 
-\end{definition}
+TODO: explain why centering g is necessary.
 
 \begin{definition}
+  \label{def:centered}
+  \lean{shift}
+  \uses{def:sweep, def:volume}
+  Let \( r \) be the largest integer such that \( \vol(S_r) \leq \vol(S_r^c) \). 
+  Notice how such an integer always exists. 
   Define \( f : \{0,...,n\} \to \mathbb R\) by
   \[
     f(i) := g(i) - g(r),
   \]
   and denote by \( f_+ \) and \( f_- \) the positive and negative part respectively.
 \end{definition}
+
+In the end we will show that both \( \alpha_G^2 / 2 \leq R_G(f_-) \) and \( \alpha_G^2 / 2 \leq R_G(f_+) \).
+The following lemma shows that this is sufficient to prove \( \alpha_G^2 / 2 \leq \lambda_G \).
 
 \begin{lemma}
   \lean{min_pos_neg_le_gap}

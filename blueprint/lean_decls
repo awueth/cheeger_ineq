@@ -19,4 +19,5 @@ cheegerEasy
 cheegerIneq_hard
 sweep
 minSweepConductance
+shift
 min_pos_neg_le_gap

@@ -35,4 +35,12 @@ We divide the proof of Cheeger's inequality into two parts:
 TODO
 
 \section{Hard Inequality}
-TODO
+
+Suppose \( G \) is a graph on \( n \) vertices. Using an eigenvector \( f : V \to \mathbb R \) corresponding to \( \lambda_G \),
+we order the vertices of \( G \) such that \( f(v_1) \leq f(v_1) \geq ... \geq f(v_{n}) \).
+Our goal is to find a set \( S \) with conductance \( \varphi(S) \leq \sqrt{2 \lambda_G} \). 
+The trick is to restrict the search space to the sets of the form \( S_i = \{v_1, ..., v_i\} \), the so called sweep sets.
+It turns out that 
+\[ 
+    \alpha_G := \min_i \varphi(S_i) \leq \sqrt{2 \lambda_G}. 
+\] 
