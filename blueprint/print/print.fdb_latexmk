@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1718144840 "print.tex" "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.pdf" "print" 1718144841 0
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux" 1718144841 2405 5e176e8b734ff29b786cc5c99cc2e032 "pdflatex"
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.out" 1718144841 488 1c9c5cdc3e41b16455340783135e25e8 "pdflatex"
+["pdflatex"] 1718203078 "print.tex" "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.pdf" "print" 1718203079 0
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux" 1718203079 2405 5e176e8b734ff29b786cc5c99cc2e032 "pdflatex"
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.out" 1718203079 488 1c9c5cdc3e41b16455340783135e25e8 "pdflatex"
   "/usr/local/texlive/2022/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2022/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2022/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -86,9 +86,10 @@
   "/usr/local/texlive/2022/texmf-dist/web2c/texmf.cnf" 1646502317 40171 cdab547de63d26590bebb3baff566530 ""
   "/usr/local/texlive/2022/texmf-var/web2c/xetex/xelatex.fmt" 1669625992 5575763 20196b211acb675e096a2f34e3d3536d ""
   "/usr/local/texlive/2022/texmf.cnf" 1647878952 577 209b46be99c9075fd74d4c0369380e8c ""
-  "content.tex" 1718144836 15458 d290dc185e48a96dd9e49e285f736f93 ""
+  "content.tex" 1718203040 11209 5edfb1303bc680ba331d6a4270caee11 ""
   "macros/common.tex" 1715292200 503 8def3244c6031ed810f09aa00c79aaa0 ""
   "macros/print.tex" 1715292200 1076 b3ab24c86b26748df4531fb4d89b1a83 ""
+  "preliminaries.tex" 1718203038 4129 03fb963795d498c3ccf0cd7584072e76 ""
   "print.tex" 1715292200 1136 a55020de533ba315ebecb31d2795e6a6 ""
   (generated)
   "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux"

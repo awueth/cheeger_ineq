@@ -1,0 +1,163 @@
+\chapter{Upper bound of spectral gap}
+
+This chapter is dedicated to the proof of the inequality \( \lambda_G \leq 2 h_G \). We will outline the proof briefly:
+Let \( S \) be an arbitrary subset of \( V \). 
+Find a nonzero function \( g \) depending on \( S \) with \( \sum_v g(v) d_v = 0 \), such that \( \lambda_G \leq R_G(g) \leq 2\varphi(S) \).
+Since \( S \) was arbitrary, this also holds for the set with minimal conductance and therefore \( \lambda_G \leq 2 h_G \).
+We will need two kind of functions depending on the nature of the subset \( S \). 
+
+\begin{definition}
+  \label{def:gLow}
+  \lean{gLow}
+  \leanok
+  \uses{def:volume}
+  For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb{R} \) by
+  \[
+    g_S := \vol(G) \cdot 1_S - \vol(S),
+  \]
+  where \( 1_S \) is the indicator function of \( S \).
+\end{definition}
+
+\begin{lemma}
+  \label{lem:gLow_ne_zero}
+  \lean{gLow_ne_zero}
+  \leanok
+  \uses{def:gLow}
+  If \( S \subset V \) is nonempty and there exists a vertex \( v \) not in \( S \) with positive degree,
+  then \( g_S \) is nonzero.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Is there a way to omit the proof environment and still getting the dark green colour in
+  the dependency graph?
+\end{proof}
+
+In case theses assumptions are not fulfilled we will need a different function, but first we 
+prove the remining required properties of \( g_S \).
+
+\begin{lemma}
+  \label{lem:sum_gLow_mul_degree_eq_zero}
+  \lean{sum_gLow_mul_degree_eq_zero}
+  \leanok
+  \uses{def:gLow}
+  \[
+    \sum_v g_S(v) d_v = 0  
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  TODO (Only LaTeX)
+\end{proof}
+
+The next two lemmas are used to compute the numerator and the denominator of the Rayleigh quotient of \( g_S \).
+
+\begin{lemma}
+  \label{lem:numerator}
+  \lean{R_numerator}
+  \leanok
+  \uses{def:gLow, def:cut, def:volume}
+  \[
+    \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(G)^2 \cdot | \partial S |
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  TODO (Only LaTeX)
+\end{proof}
+
+\begin{lemma}
+  \label{lem:denominator}
+  \lean{R_denominator}
+  \leanok
+  \uses{def:gLow, def:cut, def:volume}
+  \[
+    \sum_{v} g_S(v)^2 d_v = \vol(G) \cdot \vol(S) \cdot \vol(S^c)  
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  TODO (Only LaTeX)
+\end{proof}
+
+Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the following upper bound.
+
+\begin{lemma}
+  \label{lem:rayleigh_of_g}
+  \lean{R_gLow_le_conductance}
+  \leanok
+  \uses{def:gLow, def:conductance}
+  For any subset \( S \) of \( V \) it holds that
+  \[
+    R_G (g_S) \leq 2 \varphi(S).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:numerator, lem:denominator, lem:volume_univ_le_max}
+  \begin{align*}
+    R_G(g_S) &= \frac{\sum_{u \sim v} (g_S(u) - g_S(v))^2}{2 \sum_{v} g_S(v) d_v} \\
+             &= \frac{2 \cdot \vol(G)^2 \cdot | \partial S |}{2 \vol(G) \cdot \vol(S) \cdot \vol(S^c)} \\
+             &= \frac{\vol(G) \cdot | \partial S |}{\vol(S) \cdot \vol(S^c)} \\
+             &\leq \frac{\max\{ \vol(S), \vol(S^c) \} | \partial S |}{2 \min\{ \vol(S), \vol(S^c) \} \max\{ \vol(S), \vol(S^c) \}} \\
+             &= \varphi(S),
+  \end{align*}
+  where we used the fact that \( \vol(G) \leq 2 \max\{ \vol(S), \vol(S^c) \} \).
+\end{proof}
+
+In case \( S \) is a nonempty proper subset of \( V \) but all vertices not in \( S \) are of degree zero,
+we can define the following function.
+
+\begin{definition}
+  \label{def:fun_of_deg_zero}
+  \lean{fun_of_deg_zero}
+  \leanok
+  Let \(v_0 \in V \) be a vertex of degree zero. The function
+  \[
+    1_{v_0} (v) =
+    \begin{cases}
+      1, &\text{ if } v = v_0, \\
+      0, &\text{ otherwise}
+    \end{cases}
+  \]
+  is nonzero and such that \( \sum_v f(v) d_v = d_v = 0 \).
+\end{definition}
+
+\begin{lemma}
+  \label{lem:R_fun_of_deg_zero}
+  \lean{fun_of_deg_zero}
+  \leanok
+  \uses{def:fun_of_deg_zero}
+  Let \( v_0 \in V \) be a vertex of degree zero then \( R_G (1_{v_0}) = 0 \).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let \( u, v \in V \) be adjacent vertices. Since \( v_0 \) is of degree zero, both \( u \) and \( v \) have
+  to be different from \( v_0 \).
+  Hence \( \sum_{u \sim v} (1_{v_0}(u) - 1_{v_0}(v))^2 = 0 \).
+\end{proof}
+
+We are now ready to prove the main theorem.
+
+\begin{theorem}
+  \label{thm:cheeger_easy}
+  \lean{cheegerEasy}
+  \leanok
+  \uses{def:cheeger_constant, def:gap}
+  \[
+    \lambda_G \leq 2 h_G
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:sum_gLow_mul_degree_eq_zero, lem:rayleigh_of_g, lem:R_fun_of_deg_zero, prop:gap_le_two, prop:conductance_le_one, lem:gLow_ne_zero}
+  Let \( S \) be a such that \( \varphi(S) = h_G \). If \( S = \varnothing \) or \( S = V\) we have
+  \( h_G = 1 \) and the theorem follows immeadiately by proposition \ref{prop:conductance_le_one}.
+  We can therefore assume from now on that \( S \) is a nonempty proper subset of \( V \).
+  If furthermore all vertices have positive degree, the function \( g_S \) is nonzero and hence
+  \[
+    \lambda_G \leq R_G(g_S)
+              \leq 2 \varphi(S)
+              = 2 h_G.
+  \]
+  Finally if there exists a vertex \( v_0 \notin V \) of degree zero. The theorem follows by lemma \ref{lem:R_fun_of_deg_zero}.
+\end{proof}
