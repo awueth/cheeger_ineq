@@ -12,10 +12,9 @@ variable [DecidableEq V] [DecidableEq W]
 
 theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.degree v := by
   rw [degree, eq_comm]
-  apply Finset.card_bijective f
-  · exact RelIso.bijective f
-  · intro w
-    simp_rw [mem_neighborFinset, f.map_adj_iff]
+  apply Finset.card_bijective f (RelIso.bijective f)
+  intro w
+  simp_rw [mem_neighborFinset, f.map_adj_iff]
 
 theorem Iso.map_volume_eq_volume (f : G ≃g G') (s : Finset V) : volume G' (s.map f) = volume G s := by
   simp [volume, Iso.map_degree_eq_degree]

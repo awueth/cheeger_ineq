@@ -244,23 +244,9 @@ lemma part2 {f : Fin (n+1) → ℝ} (hf : R G' f = gap G') (hf0 : ∑ i, f i * G
       _ ≤ R G' f := h
       _ = gap G' := hf
 
-instance : DecidableRel (G.overFin hc).Adj := sorry
-
-theorem cheegerIneq_hard_fin : (minConductance G' : ℝ)^2 / 2 ≤ gap G' := by
-  obtain ⟨f, hf⟩ := gap_exists G'
-  wlog h : Monotone f.1 with H
-  · set s := Tuple.sort f.1
-    let e := SimpleGraph.Iso.map s G'
-    rw [← minConductance_equiv e, ← gap_equiv e]
-    apply H G hc (SimpleGraph.map (Equiv.toEmbedding (Tuple.sort f.1)) G') ⟨f.1 ∘ s, sorry⟩
-    · rw [gap_equiv e]
-      sorry
-    · exact Tuple.monotone_sort f.1
-  · calc
-        _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
-        _ ≤ gap G' := part2 G' hf f.2.1
-
 end
+
+instance : DecidableRel (G.overFin hc).Adj := sorry
 
 theorem cheegerIneq_hard : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
@@ -274,18 +260,25 @@ theorem cheegerIneq_hard : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   tactic 'generalize' failed, result is not type correct
   ∀ (G' : SimpleGraph (Fin (n + 1))), ↑(minConductance G') ^ 2 / 2 ≤ gap G' -/
 
-  have cheegerIneq_hard_fin' (G' : SimpleGraph (Fin (n + 1))) [DecidableRel G'.Adj] : (minConductance G' : ℝ)^2 / 2 ≤ gap G' := by
+  have cheegerIneq_hard_fin (G' : SimpleGraph (Fin (n + 1))) [DecidableRel G'.Adj] : (minConductance G' : ℝ)^2 / 2 ≤ gap G' := by
     obtain ⟨f, hf⟩ := gap_exists G'
     wlog h : Monotone f.1 with H
-    · let e := SimpleGraph.Iso.map (Tuple.sort f.1) G'
-      rw [← minConductance_equiv e, ← gap_equiv e]
-      apply H G hc (SimpleGraph.map (Equiv.toEmbedding (Tuple.sort f.1)) G') ⟨f.1 ∘ e, sorry⟩
-      · rw [gap_equiv e]
-        sorry
-      · exact Tuple.monotone_sort f.1
+    · let s  := Tuple.sort f.1
+      let e := SimpleGraph.Iso.map s.symm G'
+      let H := H G hc (G'.map s.symm.toEmbedding)
+      specialize H (myEquiv e.symm f)
+      rw [minConductance_equiv e.symm, gap_equiv e.symm]
+      apply H
+      · rw [gap_equiv e, extracted, hf]
+      · simp [myEquiv, e]
+        have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
+          funext i
+          simp
+        rw [hsymm]
+        exact Tuple.monotone_sort f.1
     · calc
           _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
           _ ≤ gap G' := part2 G' hf f.2.1
-  exact cheegerIneq_hard_fin' (G.overFin hc)
+  exact cheegerIneq_hard_fin (G.overFin hc)
 
 end hard
