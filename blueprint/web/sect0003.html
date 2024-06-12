@@ -12,8 +12,9 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Lower bound of spectral gap</title>
-<link rel="prev" href="sect0002.html" title="Upper bound of spectral gap" />
+<title>Upper bound of spectral gap</title>
+<link rel="next" href="sect0004.html" title="Lower bound of spectral gap" />
+<link rel="prev" href="sect0002.html" title="Preliminaries" />
 <link rel="up" href="index.html" title="Formalising Cheeger’s inequality" />
 <link rel="stylesheet" href="styles/theme-white.css" />
 <link rel="stylesheet" href="styles/amsthm.css" />
@@ -32,13 +33,26 @@
 <nav class="toc">
 <ul class="sub-toc-0">
 <li class="">
-  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Preliminaries</span></a>
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0001.html#a0000000008"><span class="toc_ref">1.1</span> <span class="toc_entry">Easy Inequality</span></a>
  </li>
 <li class="">
-  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
+  <a href="sect0001.html#a0000000009"><span class="toc_ref">1.2</span> <span class="toc_entry">Hard Inequality</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Preliminaries</span></a>
  </li>
 <li class=" active current">
-  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Lower bound of spectral gap</span></a>
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Lower bound of spectral gap</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -49,22 +63,91 @@
 
 
 <div class="main-text">
-<h1 id="a0000000004">3 Lower bound of spectral gap</h1>
-<p>In this chapter we will prove what is often refered to as the hard part of Cheeger’s inequality, that is the following theorem: </p>
-<div class="theorem_thmwrapper theorem-style-plain" id="thm:cheeger_hard">
-  <div class="theorem_thmheading">
-    <span class="theorem_thmcaption">
-    Theorem
+<h1 id="a0000000004">3 Upper bound of spectral gap</h1>
+<p>This chapter is dedicated to the proof of the inequality \( \lambda _G \leq 2 h_G \). We will outline the proof briefly: Let \( S \) be an arbitrary subset of \( V \). Find a nonzero function \( g \) depending on \( S \) with \( \sum _v g(v) d_v = 0 \), such that \( \lambda _G \leq R_G(g) \leq 2\varphi (S) \). Since \( S \) was arbitrary, this also holds for the set with minimal conductance and therefore \( \lambda _G \leq 2 h_G \). We will need two kind of functions depending on the nature of the subset \( S \). </p>
+<div class="definition_thmwrapper theorem-style-plain" id="def:gLow">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
     </span>
-    <span class="theorem_thmlabel">3.1</span>
+    <span class="definition_thmlabel">3.1</span>
     <div class="thm_header_extras">
 
+    
+    ✓
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0003.html#thm:cheeger_hard">#</a>
+    <a class="icon proof" href="sect0003.html#def:gLow">#</a>
     
-    <a class="icon proof" href="sect0003.html#a0000000035"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:volume">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/gLow" class="lean_decl">gLow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb {R} \) by </p>
+<div class="displaymath" id="a0000000024">
+  \[  g_S := \operatorname{vol}(G) \cdot 1_S - \operatorname{vol}(S),  \]
+</div>
+<p> where \( 1_S \) is the indicator function of \( S \). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:gLow_ne_zero">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.2</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:gLow_ne_zero">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000025"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -80,9 +163,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0001.html#def:cheeger_constant">Definition 1.7</a></li>
-          
-          <li><a href="sect0001.html#def:gap">Definition 1.9</a></li>
+          <li><a href="sect0003.html#def:gLow">Definition 3.1</a></li>
           
         </ul>
     
@@ -102,7 +183,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/cheegerIneq_hard" class="lean_decl">cheegerIneq_hard</a></li>
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/gLow_ne_zero" class="lean_decl">gLow_ne_zero</a></li>
           
         </ul>
     
@@ -112,15 +193,12 @@
     
         </div>
   </div>
-  <div class="theorem_thmcontent">
-  
-<div class="displaymath" id="a0000000036">
-  \[  \frac{h_G^2}{2} \leq \lambda _G  \]
-</div>
+  <div class="lemma_thmcontent">
+  <p>   If \( S \subset V \) is nonempty and there exists a vertex \( v \) not in \( S \) with positive degree, then \( g_S \) is nonzero. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000035">
+<div class="proof_wrapper" id="a0000000025">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -128,28 +206,17 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Consider the following algorithm to construct a set with small conductance: </p>
-<ol class="enumerate">
-  <li><p>Let \( g : V \to \mathbb R \) be a function with \( R_G(f) = \lambda _G \). </p>
-</li>
-  <li><p>Enumerate the vertices of \( G \) such that \( g(v_0) \leq g(v_1) \leq ... \leq g(v_{n-1}) \). </p>
-</li>
-  <li><p>Let \( S_i := \{ v_0,...,v_i\}  \). and find the set \( S_i \) with smallest conductance, denoted by \( \alpha _G \). </p>
-</li>
-</ol>
-<p> We claim that </p>
-<div class="displaymath" id="a0000000037">
-  \[  \frac{h_G^2}{2} \leq \frac{\alpha _G^2}{2} \leq \lambda _G.  \]
-</div>
+  <p>Is there a way to omit the proof environment and still getting the dark green colour in the dependency graph? </p>
 
   </div>
 </div>
-<div class="definition_thmwrapper theorem-style-plain" id="def:sweep">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
+<p>In case theses assumptions are not fulfilled we will need a different function, but first we prove the remining required properties of \( g_S \). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:sum_gLow_mul_degree_eq_zero">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
     </span>
-    <span class="definition_thmlabel">3.2</span>
+    <span class="lemma_thmlabel">3.3</span>
     <div class="thm_header_extras">
 
     
@@ -157,53 +224,10 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0003.html#def:sweep">#</a>
+    <a class="icon proof" href="sect0003.html#lem:sum_gLow_mul_degree_eq_zero">#</a>
     
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/sweep" class="lean_decl">sweep</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="definition_thmcontent">
-  
-<div class="displaymath" id="a0000000038">
-  \[  S_i := \{ 0,...,i\}   \]
-</div>
-
-  </div>
-</div>
-<div class="definition_thmwrapper theorem-style-plain" id="def:minSweepConductance">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
-    </span>
-    <span class="definition_thmlabel">3.3</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#def:minSweepConductance">#</a>
+    <a class="icon proof" href="sect0003.html#a0000000026"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
     
     
     <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
@@ -218,7 +242,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0003.html#def:sweep">Definition 3.2</a></li>
+          <li><a href="sect0003.html#def:gLow">Definition 3.1</a></li>
           
         </ul>
     
@@ -238,7 +262,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/minSweepConductance" class="lean_decl">minSweepConductance</a></li>
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/sum_gLow_mul_degree_eq_zero" class="lean_decl">sum_gLow_mul_degree_eq_zero</a></li>
           
         </ul>
     
@@ -248,63 +272,199 @@
     
         </div>
   </div>
-  <div class="definition_thmcontent">
+  <div class="lemma_thmcontent">
   
-<div class="displaymath" id="a0000000039">
-  \[  \alpha _G := \min _i \varphi (S_i)  \]
+<div class="displaymath" id="a0000000027">
+  \[  \sum _v g_S(v) d_v = 0  \]
 </div>
 
   </div>
 </div>
-<div class="definition_thmwrapper theorem-style-plain" id="a0000000040">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
+<div class="proof_wrapper" id="a0000000026">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
     </span>
-    <span class="definition_thmlabel">3.4</span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>TODO (Only LaTeX) </p>
+
+  </div>
+</div>
+<p>The next two lemmas are used to compute the numerator and the denominator of the Rayleigh quotient of \( g_S \). </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:numerator">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.4</span>
     <div class="thm_header_extras">
 
+    
+    ✓
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0003.html#a0000000040">#</a>
+    <a class="icon proof" href="sect0003.html#lem:numerator">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000028"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
     
     
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:gLow">Definition 3.1</a></li>
+          
+          <li><a href="sect0002.html#def:cut">Definition 2.3</a></li>
+          
+          <li><a href="sect0002.html#def:volume">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/R_numerator" class="lean_decl">R_numerator</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
     
         </div>
   </div>
-  <div class="definition_thmcontent">
-  <p>Let \( r \) be the largest integer such that \( \operatorname{vol}(S_r) \leq \operatorname{vol}(S_r^c) \). Such an integer always exists for graphs with at least two vertices. </p>
+  <div class="lemma_thmcontent">
+  
+<div class="displaymath" id="a0000000029">
+  \[  \sum _{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \operatorname{vol}(G)^2 \cdot | \partial S |  \]
+</div>
 
   </div>
 </div>
-<div class="definition_thmwrapper theorem-style-plain" id="a0000000041">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
+<div class="proof_wrapper" id="a0000000028">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
     </span>
-    <span class="definition_thmlabel">3.5</span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>TODO (Only LaTeX) </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:denominator">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.5</span>
     <div class="thm_header_extras">
 
+    
+    ✓
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0003.html#a0000000041">#</a>
+    <a class="icon proof" href="sect0003.html#lem:denominator">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000030"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
     
     
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:gLow">Definition 3.1</a></li>
+          
+          <li><a href="sect0002.html#def:cut">Definition 2.3</a></li>
+          
+          <li><a href="sect0002.html#def:volume">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/R_denominator" class="lean_decl">R_denominator</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
     
         </div>
   </div>
-  <div class="definition_thmcontent">
-  <p>Define \( f : \{ 0,...,n\}  \to \mathbb R\) by </p>
-<div class="displaymath" id="a0000000042">
-  \[  f(i) := g(i) - g(r),  \]
+  <div class="lemma_thmcontent">
+  
+<div class="displaymath" id="a0000000031">
+  \[  \sum _{v} g_S(v)^2 d_v = \operatorname{vol}(G) \cdot \operatorname{vol}(S) \cdot \operatorname{vol}(S^c)  \]
 </div>
-<p> and denote by \( f_+ \) and \( f_- \) the positive and negative part respectively. </p>
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000043">
+<div class="proof_wrapper" id="a0000000030">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>TODO (Only LaTeX) </p>
+
+  </div>
+</div>
+<p>Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the following upper bound. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:rayleigh_of_g">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -312,10 +472,106 @@
     <span class="lemma_thmlabel">3.6</span>
     <div class="thm_header_extras">
 
+    
+    ✓
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0003.html#a0000000043">#</a>
+    <a class="icon proof" href="sect0003.html#lem:rayleigh_of_g">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000032"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:gLow">Definition 3.1</a></li>
+          
+          <li><a href="sect0002.html#def:conductance">Definition 2.5</a></li>
+          
+          <li><a href="sect0003.html#lem:numerator">Lemma 3.4</a></li>
+          
+          <li><a href="sect0003.html#lem:denominator">Lemma 3.5</a></li>
+          
+          <li><a href="sect0002.html#lem:volume_univ_le_max">Lemma 2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/R_gLow_le_conductance" class="lean_decl">R_gLow_le_conductance</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For any subset \( S \) of \( V \) it holds that </p>
+<div class="displaymath" id="a0000000033">
+  \[  R_G (g_S) \leq 2 \varphi (S).  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000032">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+<div class="displaymath" id="a0000000034">
+  \begin{align*}  R_G(g_S) & = \frac{\sum _{u \sim v} (g_S(u) - g_S(v))^2}{2 \sum _{v} g_S(v) d_v} \\ & = \frac{2 \cdot \operatorname{vol}(G)^2 \cdot | \partial S |}{2 \operatorname{vol}(G) \cdot \operatorname{vol}(S) \cdot \operatorname{vol}(S^c)} \\ & = \frac{\operatorname{vol}(G) \cdot | \partial S |}{\operatorname{vol}(S) \cdot \operatorname{vol}(S^c)} \\ & \leq \frac{\max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  | \partial S |}{2 \min \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  \max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \} } \\ & = \varphi (S), \end{align*}
+</div>
+<p> where we used the fact that \( \operatorname{vol}(G) \leq 2 \max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  \). </p>
+
+  </div>
+</div>
+<p>In case \( S \) is a nonempty proper subset of \( V \) but all vertices not in \( S \) are of degree zero, we can define the following function. </p>
+<div class="definition_thmwrapper theorem-style-plain" id="def:fun_of_deg_zero">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">3.7</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:fun_of_deg_zero">#</a>
     
     
     
@@ -330,7 +586,77 @@
         
         <ul class="uses">
           
-          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/min_pose_neg_le_gap" class="lean_decl">min_pose_neg_le_gap</a></li>
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/fun_of_deg_zero" class="lean_decl">fun_of_deg_zero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  Let \(v_0 \in V \) be a vertex of degree zero. The function </p>
+<div class="displaymath" id="a0000000035">
+  \[  1_{v_0} (v) = \begin{cases}  1, & \text{ if } v = v_0, \\ 0, & \text{ otherwise} \end{cases}  \]
+</div>
+<p> is nonzero and such that \( \sum _v f(v) d_v = d_v = 0 \). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:R_fun_of_deg_zero">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">3.8</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#lem:R_fun_of_deg_zero">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000036"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:fun_of_deg_zero">Definition 3.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/fun_of_deg_zero" class="lean_decl">fun_of_deg_zero</a></li>
           
         </ul>
     
@@ -341,83 +667,107 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  
-<div class="displaymath" id="a0000000044">
-  \[  \min \{  R_G(f_-), R_G(f_+) \}  \leq \lambda _G .  \]
-</div>
+  <p>   Let \( v_0 \in V \) be a vertex of degree zero then \( R_G (1_{v_0}) = 0 \). </p>
 
   </div>
 </div>
-<div class="theorem_thmwrapper theorem-style-plain" id="a0000000045">
+<div class="proof_wrapper" id="a0000000036">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Let \( u, v \in V \) be adjacent vertices. Since \( v_0 \) is of degree zero, both \( u \) and \( v \) have to be different from \( v_0 \). Hence \( \sum _{u \sim v} (1_{v_0}(u) - 1_{v_0}(v))^2 = 0 \). </p>
+
+  </div>
+</div>
+<p>We are now ready to prove the main theorem. </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:cheeger_easy">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">3.7</span>
+    <span class="theorem_thmlabel">3.9</span>
     <div class="thm_header_extras">
 
+    
+    ✓
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0003.html#a0000000045">#</a>
+    <a class="icon proof" href="sect0003.html#thm:cheeger_easy">#</a>
     
-    <a class="icon proof" href="sect0003.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0003.html#a0000000037"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:cheeger_constant">Definition 2.7</a></li>
+          
+          <li><a href="sect0002.html#def:gap">Definition 2.9</a></li>
+          
+          <li><a href="sect0003.html#lem:sum_gLow_mul_degree_eq_zero">Lemma 3.3</a></li>
+          
+          <li><a href="sect0003.html#lem:rayleigh_of_g">Lemma 3.6</a></li>
+          
+          <li><a href="sect0003.html#lem:R_fun_of_deg_zero">Lemma 3.8</a></li>
+          
+          <li><a href="sect0002.html#prop:gap_le_two">Proposition 2.10</a></li>
+          
+          <li><a href="sect0002.html#prop:conductance_le_one">Proposition 2.6</a></li>
+          
+          <li><a href="sect0003.html#lem:gLow_ne_zero">Lemma 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/cheegerEasy" class="lean_decl">cheegerEasy</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
     
         </div>
   </div>
   <div class="theorem_thmcontent">
-  <div class="displaymath" id="a0000000047">
-  \[  \frac{\alpha ^2}{2} \leq R(f_\pm )  \]
-</div>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000046">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▶</span>
-  </div>
-  <div class="proof_content">
-  <div class="displaymath" id="a0000000048">
-  \begin{align*}  \frac{\alpha _G^2}{2} &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)^2}{\left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)^2} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i \leq n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \operatorname{vol}(S_i^\pm )\right)^2}{\left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)^2} &  \ref{lem:sum_by_parts_pos} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i \leq n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \min \{ \operatorname{vol}S_i, \operatorname{vol}S_i^c\} \right)^2}{\left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{0 \leq i \leq n-2}(f_\pm (i)^2-f_\pm (i+1)^2)|\partial (S_i)|\right)^2}{2\left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)^2} \\ &  = \frac{\left(\sum _{i \sim j} f_\pm (i)^2-f_\pm (j)^2\right)^2}{2 \left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i\right)\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)} \\ &  =\frac{\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2}{\sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i} \\ &  =R(f_\pm ) . \end{align*}
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:sum_by_parts_pos">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">3.8</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#lem:sum_by_parts_pos">#</a>
-    
-    <a class="icon proof" href="sect0003.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
   
-<div class="displaymath" id="a0000000050">
-  \[  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum _{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i)  \]
+<div class="displaymath" id="a0000000038">
+  \[  \lambda _G \leq 2 h_G  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000049">
+<div class="proof_wrapper" id="a0000000037">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -425,189 +775,11 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <div class="displaymath" id="a0000000051">
-  \begin{align*}  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i & = f_+(n-1)^2 \sum _{0 \leq i \leq n-1} d_i - \sum _{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum _{0 \leq j \leq i} d_i \\ & = \sum _{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i) \end{align*}
+  <p> Let \( S \) be a such that \( \varphi (S) = h_G \). If \( S = \varnothing \) or \( S = V\) we have \( h_G = 1 \) and the theorem follows immeadiately by proposition <a href="sect0002.html#prop:conductance_le_one">2.6</a>. We can therefore assume from now on that \( S \) is a nonempty proper subset of \( V \). If furthermore all vertices have positive degree, the function \( g_S \) is nonzero and hence </p>
+<div class="displaymath" id="a0000000039">
+  \[  \lambda _G \leq R_G(g_S) \leq 2 \varphi (S) = 2 h_G.  \]
 </div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:sum_by_parts_neg">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">3.9</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#lem:sum_by_parts_neg">#</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  
-<div class="displaymath" id="a0000000052">
-  \[  \sum _{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum _{0 \leq i \leq n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \operatorname{vol}(S_i^c)  \]
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000053">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">3.10</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#a0000000053">#</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000054">
-  \begin{align*}  \operatorname{vol}(S_i) \leq \operatorname{vol}(S_i^c) \implies i \leq r \implies g(i) - g(r) \geq 0 \implies f_-(i) = 0 \\ \operatorname{vol}(S_i^c) {\lt} \operatorname{vol}(S_i) \implies i \geq r \implies g(i) - g(r) \leq 0 \implies f_+(i) = 0 \end{align*}
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000055">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">3.11</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#a0000000055">#</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000056">
-  \[  \alpha _G \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  \leq |\partial (S_i)|  \]
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000057">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">3.12</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#a0000000057">#</a>
-    
-    <a class="icon proof" href="sect0003.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <p>For any \( f : V \to \mathbb {R} \), </p>
-<div class="displaymath" id="a0000000059">
-  \begin{align*}  \sum _{0 \leq i \leq n-2}(f(i)^2-f(i+1)^2)|\partial (S_i)| = \sum _{i \sim j} f(i)^2-f(j)^2 \end{align*}
-</div>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000058">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▶</span>
-  </div>
-  <div class="proof_content">
-  <div class="displaymath" id="a0000000060">
-  \begin{align*}  \sum _{0 \leq i \leq n-2}(f(i)-f(i+1))|\partial (S_i)| & = \sum _{0 \leq i \leq n-2}(f(i)-f(i+1)) \sum _{0 \leq j \leq i} \sum _{i {\lt} k \leq n-1} 1_{j \sim k} \\ & = \sum _{0 \leq j \leq n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} \sum _{j \leq i {\lt} k} (f(i)-f(i+1)) \\ & = \sum _{0 \leq j \leq n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\ & = \sum _{i \sim j} (f(i)-f(j)) \end{align*}
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000061">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">3.13</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#a0000000061">#</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000062">
-  \[  \left(\sum _{i \sim j} f_\pm (i)^2-f_\pm (j)^2\right)^2 \leq 2 \left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)  \]
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000063">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">3.14</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0003.html#a0000000063">#</a>
-    
-    <a class="icon proof" href="sect0003.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
-</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000065">
-  \[  \sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2 \leq \sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i  \]
-</div>
-
-  </div>
-</div>
-<div class="proof_wrapper" id="a0000000064">
-  <div class="proof_heading">
-    <span class="proof_caption">
-    Proof
-    </span>
-    <span class="expand-proof">▶</span>
-  </div>
-  <div class="proof_content">
-  <div class="displaymath" id="a0000000066">
-  \begin{align*}  \sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2 & \leq \sum _{i \sim j}(2 f_\pm (i)^2 + 2 f_\pm (j)^2) \\ & = 2 \sum _{i=0}^{n-1} \sum _{j=i}^{n-1} 1_{i \sim j} (f_\pm (i)^2 + f_\pm (j)^2) \\ & = \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} (f_\pm (i)^2 + f_\pm (j)^2) \\ & = \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} f_\pm (i)^2 + \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} f_\pm (j)^2 \\ & = 2\sum _{i=0}^{n-1} f_\pm (i)^2 d_i \end{align*}
-</div>
+<p> Finally if there exists a vertex \( v_0 \notin V \) of degree zero. The theorem follows by lemma <a href="sect0003.html#lem:R_fun_of_deg_zero">3.8</a>. </p>
 
   </div>
 </div>
@@ -622,9 +794,11 @@
 
   <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
 
-  <a href="sect0002.html" title="Upper bound of spectral gap"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+  <a href="sect0002.html" title="Preliminaries"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
 </a>
   <a href="index.html" title="Formalising Cheeger’s inequality"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0004.html" title="Lower bound of spectral gap"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

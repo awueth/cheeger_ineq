@@ -1,0 +1,38 @@
+\chapter{Introduction}
+
+This introduction will cover the mathematical background of the project, 
+provide the essential definitions and theorems, 
+and give an overview of the proof approach. 
+The details of the proof as they are needed for the formalisation,
+will be discussed in the following chapters.
+
+We follow F. Chung's proof of the Cheeger inequality \cite{TODO}.
+
+Throughout this document, let \( G \) be a simple graph on a finite vertex type \( V \).
+The problem we are intereseted in, is to partition the graph \( G \) into two sets \( S \) and \( S^c \)
+of roughly equal volume, with few edges between them. 
+By volume we mean the sum of the degrees of the vertices in the set, i.e. \( \vol(S) = \sum_{v \in S} d_v \).
+Cheeger's constant \( h_G \) is a measure of how well a graph can be partitioned in this way.
+It is defined as 
+\[ 
+    h_G = \min_{S \subseteq V} \frac{|\partial S|}{\min\{\vol(S), \vol(S^c)\}} = \min_{S \subseteq V} \varphi(S), 
+\]
+where \( |\partial S| \) is the number of edges between \( S \) and \( S^c \). The quantity \( \varphi \) is called the conductance of \( S \).
+
+Cheegers inequality relates the Cheeger constant \( h_G \) to the second smallest eigenvalue \( \lambda_G \) of the normalised graph Laplacian.
+It states that
+\[
+    \lambda_G / 2 \leq h_G \leq \sqrt{2 \lambda_G}.
+\]
+
+We divide the proof of Cheeger's inequality into two parts: 
+\begin{enumerate}
+    \item \( \lambda_G \leq 2 h_G \), which is often referred to as the easy inequality, and
+    \item \( h_G^2 / 2 \leq \lambda_G \), which is known as the hard inequality and requires significantly more effort.
+\end{enumerate}
+
+\section{Easy Inequality}
+TODO
+
+\section{Hard Inequality}
+TODO
