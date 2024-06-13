@@ -12,11 +12,9 @@ theorem conductance_le_one (s : Finset V) : cut G s / min (volume G s) (volume G
   apply div_le_one_of_le _ (by positivity)
   wlog h : volume G s ≤ volume G sᶜ
   · rw [cut_compl, min_comm]
-    conv_rhs => arg 1; arg 2; rw [← compl_compl s]
-    apply this G sᶜ
-    push_neg at h
-    apply le_of_lt at h
-    simp [h]
+    conv in volume G s => rw [← compl_compl s]
+    conv at h in volume G s => rw [← compl_compl s]
+    exact this G sᶜ (le_of_lt (lt_of_not_le h))
   · rw [Nat.cast_le, min_eq_left h]
     unfold cut volume SimpleGraph.degree
     rw [Finset.card_eq_sum_card_fiberwise (f := fun x ↦ x.1) (t := s) (by aesop)]

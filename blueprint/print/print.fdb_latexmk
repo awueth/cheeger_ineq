@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1718286664 "print.tex" "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.pdf" "print" 1718286665 0
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduction.aux" 1718286665 1106 35674e73c8f33d77515159c4885c0df0 "pdflatex"
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux" 1718286665 2705 bf617790e99344d368e0fdd00a5a5311 "pdflatex"
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.out" 1718286665 855 cd20732fb130813da3e015412d392bd0 "pdflatex"
+["pdflatex"] 1718321037 "print.tex" "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.pdf" "print" 1718321039 0
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduction.aux" 1718321038 1106 7b47f8f6e0a03ca625d1cdb80584e115 "pdflatex"
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux" 1718321039 2705 bf617790e99344d368e0fdd00a5a5311 "pdflatex"
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.out" 1718321039 855 cd20732fb130813da3e015412d392bd0 "pdflatex"
   "/usr/local/texlive/2022/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2022/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2022/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -89,11 +89,11 @@
   "/usr/local/texlive/2022/texmf.cnf" 1647878952 577 209b46be99c9075fd74d4c0369380e8c ""
   "content.tex" 1718209375 452 8f421ef686596ac4e1a54a2bd331a19b ""
   "easy.tex" 1718203228 5161 558813e0edaf75e73ce31ae918d07f78 ""
-  "hard.tex" 1718286393 6624 f35ba98c7ffbea1013afec1ec946c7cf ""
-  "introduction.tex" 1718278728 2230 efdd5dc4a0ff10926c25a256d27289bc ""
+  "hard.tex" 1718320940 6654 86cbc7083705097f42cd9be60dba0abd ""
+  "introduction.tex" 1718320693 4069 9684932ba25f9a0494f91a05677aa01e ""
   "macros/common.tex" 1715292200 503 8def3244c6031ed810f09aa00c79aaa0 ""
   "macros/print.tex" 1715292200 1076 b3ab24c86b26748df4531fb4d89b1a83 ""
-  "preliminaries.tex" 1718203038 4129 03fb963795d498c3ccf0cd7584072e76 ""
+  "preliminaries.tex" 1718316122 4248 6419031a38ec4ac26d43ecddb41eaf73 ""
   "print.tex" 1715292200 1136 a55020de533ba315ebecb31d2795e6a6 ""
   (generated)
   "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduction.aux"

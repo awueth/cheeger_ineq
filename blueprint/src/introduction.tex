@@ -25,6 +25,37 @@ It states that
     \lambda_G / 2 \leq h_G \leq \sqrt{2 \lambda_G}.
 \]
 
+At the time of writing, mathlib does not feature ordered eigenvalues nor the Courant-Fischer theorem.
+We therefore use the following equivalent definition of the spectral gap \( \lambda_G \), which is more practical for our purposes:
+
+\[
+  \lambda_G := \min_{f \neq 0, \sum_f f(v)d_v = 0} \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v}.
+\]
+
+Whenever we frite \( \sum_{u \sim v } F(u, v) \) we mean \( \sum_{u, v \in V} 1_{u \sim v} F(u, v) \),
+where \( 1_{u \sim v} \) is one if \( u \) and \( v \) are adjacent and zero otherwise. 
+Therefore every pair of adjacent vertices appears twice in the sum, 
+that is the reason for the factor two in the denominator of the definition of the spectral gap.
+TODO: Mention that this is different from the way Chung does it.
+
+The succeding remark justifies our choice of the definition of the spectral gap.
+
+\begin{remark}
+  Let $D$ denote the degree matrix and $L_G$ the Laplacian matrix of $G$. 
+  Define the normalised Laplacian matrix to be \( \mathcal{L} = D^{-1/2} L_G D^{-1/2} \).
+  Then the spectral gap \( \lambda_G \) is the second least eigenvalue of the normalised Laplacian matrix of \( G \).
+  Indeed,
+  \begin{align*}
+    \lambda_G 
+    &= \inf_{f \neq 0, \sum_v f(v) d_v = 0} \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v} \\
+    &= \inf_{f \neq 0, Df \perp 1} \frac{f^T L_G f}{(D^{1/2}f)^T (D^{1/2}f)} \\
+    % &= \inf_{f, f \perp D1} \frac{(D^{1/2}f)^T D^{-1/2} L_G D^{-1/2} D^{1/2}f}{(D^{1/2}f)^T D^{1/2}f} \\
+    &= \inf_{f \neq 0, f \perp D1} \frac{(D^{1/2}f)^T \mathcal{L}_G (D^{1/2}f)}{(D^{1/2}f)^T (D^{1/2}f)} \\
+    &= \inf_{f \neq 0, f \perp D^{1/2}1} \frac{f^T \mathcal{L}_G f}{f^T f},
+  \end{align*}
+  the claim follows from the fact that \( D^{1/2}1 \) is an eigenvector to the eigenvalue zero and from the Courant-Fischer theorem.
+\end{remark}
+
 We divide the proof of Cheeger's inequality into two parts: 
 \begin{enumerate}
     \item \( \lambda_G \leq 2 h_G \), which is often referred to as the easy inequality, and

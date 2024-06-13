@@ -112,22 +112,8 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
   \( \lambda_G \leq 2 \)
 \end{proposition}
 \begin{proof}
-  TODO
+  TODO, main ingredient:
+  \[
+    \sum_{u \sim v} (f(u) \pm f(v))^2 = 2 \sum_{v} f(v)^2 \pm 2 \sum_{u \sim v} f(u) f(v).
+  \]
 \end{proof}
-
-\begin{remark}
-  Let $D$ denote the degree matrix and $L_G$ the Laplacian matrix of $G$. 
-  Define the normalised Laplacian matrix to be \( \mathcal{L} = D^{-1/2} L_G D^{-1/2} \).
-  Then the spectral gap \( \lambda_G \) is the second least eigenvalue of the normalised Laplacian matrix of \( G \).
-  Indeed,
-  \begin{align*}
-    \lambda_G 
-    &= \inf_{f \neq 0, \sum_v f(v) d_v = 0} \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v} \\
-    &= \inf_{f \neq 0, Df \perp 1} \frac{f^T L_G f}{(D^{1/2}f)^T (D^{1/2}f)} \\
-    % &= \inf_{f, f \perp D1} \frac{(D^{1/2}f)^T D^{-1/2} L_G D^{-1/2} D^{1/2}f}{(D^{1/2}f)^T D^{1/2}f} \\
-    &= \inf_{f \neq 0, f \perp D1} \frac{(D^{1/2}f)^T \mathcal{L}_G (D^{1/2}f)}{(D^{1/2}f)^T (D^{1/2}f)} \\
-    &= \inf_{f \neq 0, f \perp D^{1/2}1} \frac{f^T \mathcal{L}_G f}{f^T f},
-  \end{align*}
-  the claim follows from the fact that \( D^{1/2}1 \) is an eigenvector to the eigenvalue zero and from the Courant-Fischer theorem.
-  
-\end{remark}
