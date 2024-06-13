@@ -13,19 +13,15 @@ def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
 theorem gLow_ne_zero {s : Finset V} {u v : V} (h₁ : u ∈ s) (h₂ : v ∉ s) (h₃ : 0 < G.degree v) : gLow G s ≠ 0 := by
-  unfold gLow
-  apply sub_ne_zero.mpr
-  apply Function.ne_iff.mpr
+  simp_rw [gLow, volume, sub_ne_zero, Function.ne_iff]
   use u
   simp only [Pi.natCast_def, Pi.mul_apply, mem_coe, h₁, Set.indicator_of_mem, Pi.one_apply, mul_one,
     ne_eq, Nat.cast_inj]
-  unfold volume
   apply sum_sdiff_ne_sum_sdiff_iff.mp
   simp only [sdiff_univ, sum_empty, ne_eq, sum_eq_zero_iff, mem_sdiff, mem_univ, true_and,
     not_forall, Classical.not_imp, exists_prop]
   use v
   exact ⟨h₂, Nat.not_eq_zero_of_lt h₃⟩
-
 
 theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
     ∑ v : V, gLow G s v * G.degree v = 0 := by
@@ -82,14 +78,8 @@ theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conducta
       · rw [← Nat.cast_min]
         exact conductance_le_one G s
 
-def fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} := by
-  fconstructor
-  · use fun v ↦ if v = v₀ then 1 else 0
-  · constructor
-    · simp [h₀]
-    · rw [Function.ne_iff]
-      use v₀
-      simp
+def fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} :=
+  ⟨fun v ↦ if v = v₀ then 1 else 0, ⟨by simp [h₀], by rw [Function.ne_iff]; use v₀; simp⟩⟩
 
 theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : R G (fun_of_deg_zero h₀) = 0 := by
   unfold R
@@ -117,25 +107,19 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
 
   by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ
   · by_cases hd : ∀ v, 0 < G.degree v
-    -- probably hBdd can be golfed using gap_nonneg
-    · have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
-        simp only [BddBelow, Set.nonempty_def]
-        use 0;
-        simp only [lowerBounds, ne_eq, Set.mem_range, Subtype.exists, exists_prop, forall_exists_index,
-          and_imp, Set.mem_setOf_eq]
-        intro a f _ _ ha
-        rw [← ha]
-        exact R_pos G f
-      have hmem :
-          R G (gLow G s) ∈ (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
-        simp only [Set.mem_range, Subtype.exists, exists_prop]
-        use gLow G s
+    · have hg : ∑ v : V, gLow G s v * ↑(G.degree v) = 0 ∧ gLow G s ≠ 0 := by
         obtain ⟨u, hu⟩ := hs.1
         obtain ⟨v, hv⟩ := Finset.exists_not_mem_of_lt hs.2
         specialize hd v
-        refine ⟨⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hu hv hd⟩, rfl⟩
+        exact ⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hu hv hd⟩
+      have : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } := by
+        rw [nonempty_subtype]
+        use gLow G s
+      have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
+        apply BddBelow.range_mono (fun _ ↦ 0) (fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} => R_pos G ↑f)
+        simp_rw [Set.range_const, bddBelow_singleton]
       calc
-        gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd hmem;
+        gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd (Set.mem_range_self ⟨gLow G s, hg⟩);
         _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
     · suffices h0 : gap G = 0 by rw [h0]; positivity
       simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
@@ -182,11 +166,8 @@ lemma nonempty_helper :
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use 0
   have h : sweep (0 : Fin (n+1)) = {0} := by
-    unfold sweep
     apply eq_singleton_iff_unique_mem.mpr
-    constructor
-    · simp
-    · simp
+    all_goals simp [sweep]
   rw [h, volume_singleton]
   apply degree_le_vol_complement
 
@@ -249,14 +230,9 @@ lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : R G' f
 
 end
 
-instance : DecidableRel (G.overFin hc).Adj := by
-  unfold SimpleGraph.overFin
-  infer_instance
+instance : DecidableRel (G.overFin hc).Adj := by unfold SimpleGraph.overFin; infer_instance
 
-
-/-
-If n = 0, then minConductance = 1 and gap = 0.
--/
+-- If n = 0, then minConductance = 1 and gap = 0.
 theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
   /- instead of have ... exact, i'd like to use generalize: generalize (G.overFin hc) = G'
