@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022) (preloaded format=xelatex 2022.11.28)  12 JUN 2024 16:37
+This is XeTeX, Version 3.141592653-2.6-0.999994 (TeX Live 2022) (preloaded format=xelatex 2022.11.28)  13 JUN 2024 13:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -378,7 +378,9 @@ ex))) (./macros/common.tex
 \c@theorem=\count306
 ) (./macros/print.tex)
 (/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux
-)
+
+(/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduct
+ion.aux))
 \openout1 = `print.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
@@ -704,50 +706,62 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 ]
-(./content.tex (./preliminaries.tex
+(./content.tex
+\openout2 = `introduction.aux'.
+
+ (./introduction.tex
 Chapter 1.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 3.
+(Font)              scaled to size 10.00107pt on input line 11.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 3.
+(Font)              scaled to size 7.00075pt on input line 11.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 3.
+(Font)              scaled to size 5.00053pt on input line 11.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 3.
+(Font)              scaled to size 9.99893pt on input line 11.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 3.
+(Font)              scaled to size 6.99925pt on input line 11.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 3.
+(Font)              scaled to size 4.99947pt on input line 11.
+[1
+
+
+]) [2] (./preliminaries.tex
+Chapter 2.
 
 Overfull \hbox (1.54822pt too wide) in paragraph at lines 70--77
 [][]\TU/lmr/m/n/10 We show that $[][][][] [] [][][][][][][] [][][][][][]$ Assum
 e without loss of generality that $[][][][] []
  []
 
-[1
-
-]) [2]
-Chapter 2.
 [3
 
-] [4]
+
+
+]) (./easy.tex [4]
 Chapter 3.
 [5
 
-] [6]) [7]
+]) (./hard.tex [6]
+Chapter 4.
+[7
+
+] [8])) [9]
 (/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux
-)
+
+(/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduct
+ion.aux))
 Package rerunfilecheck Info: File `print.out' has not changed.
-(rerunfilecheck)             Checksum: 1C9C5CDC3E41B16455340783135E25E8;488.
+(rerunfilecheck)             Checksum: CD20732FB130813DA3E015412D392BD0;855.
  ) 
 Here is how much of TeX's memory you used:
- 16632 strings out of 475644
- 310827 string characters out of 5796302
- 869595 words of memory out of 5000000
- 37706 multiletter control sequences out of 15000+600000
- 474630 words of font info for 77 fonts, out of 8000000 for 9000
+ 16680 strings out of 475644
+ 312268 string characters out of 5796302
+ 870595 words of memory out of 5000000
+ 37739 multiletter control sequences out of 15000+600000
+ 474646 words of font info for 79 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 86i,10n,115p,332b,477s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 86i,10n,115p,332b,475s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on /Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprin
-t/print/print.pdf (8 pages).
+t/print/print.pdf (10 pages).

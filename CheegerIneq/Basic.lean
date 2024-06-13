@@ -231,7 +231,7 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
     _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
-lemma minSweepConductance_sq_div_two_leq_gap {f : Fin (n+1) → ℝ} (hf : R G' f = gap G')
+lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : R G' f = gap G')
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
     minSweepConductance G' ^ 2 / 2 ≤ gap G' := by
   set α := minSweepConductance G'
@@ -290,7 +290,7 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
             exact hf0
         calc
           _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
-          _ ≤ gap G' := minSweepConductance_sq_div_two_leq_gap G' hf f.2.1 hpos
+          _ ≤ gap G' := minSweepConductance_sq_div_two_le_gap G' hf f.2.1 hpos
       · convert_to 0 ≤ gap G'
         · simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
           obtain ⟨v0, hv0⟩ := hd

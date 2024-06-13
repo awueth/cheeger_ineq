@@ -2,7 +2,7 @@
 
 The proof of the hard inequality involves a lot of manipulation of sums.
 It is therefore helpful to assume that \( G \) is a graph over \( \{0,1,...,n+1\} \).
-Let \( g : V \to \mathbb R \) be an eigenvector corresponding to \( \lambda_G \), i.e. \( R_G (g) = \lamdba_G \).
+Let \( g : V \to \mathbb R \) be an eigenvector corresponding to \( \lambda_G \), i.e. \( R_G (g) = \lambda_G \).
 We can assume without loss of generality that \( g(0) \leq g(1) \geq ... \geq g(n) \), otherwise
 we relabel the vertices acoringly.
 
@@ -16,6 +16,7 @@ we relabel the vertices acoringly.
   \]
 \end{theorem}
 \begin{proof}
+  \uses{thm:alpha_squared_div_2_le_gap}
   \[
     \frac{h_G^2}{2} \leq \frac{\alpha_G^2}{2} \leq \lambda_G.
   \]
@@ -55,32 +56,41 @@ TODO: explain why centering g is necessary.
   and denote by \( f_+ \) and \( f_- \) the positive and negative part respectively.
 \end{definition}
 
-In the end we will show that both \( \alpha_G^2 / 2 \leq R_G(f_-) \) and \( \alpha_G^2 / 2 \leq R_G(f_+) \).
+We will show that both \( \alpha_G^2 / 2 \leq R_G(f_-) \) and \( \alpha_G^2 / 2 \leq R_G(f_+) \).
 The following lemma shows that this is sufficient to prove \( \alpha_G^2 / 2 \leq \lambda_G \).
 
 \begin{lemma}
+  \label{lem:min_Rfp_Rfn_le_gap}
   \lean{min_pos_neg_le_gap}
   \[
     \min\{ R_G(f_-), R_G(f_+) \} \leq \lambda_G .
   \]
 \end{lemma}
 
+Now let us turn to the theorem that does the heavy lifting.
+Its proof consists of a chain of (in)equalities, 
+each of which is justified by its own lemma.
+
 \begin{theorem}
+  \label{thm:alpha_squared_div_2_le_gap}
+  \lean{minSweepConductance_sq_div_two_le_gap}
+  \uses{def:minSweepConductance, def:gap}
   \[
-    \frac{\alpha^2}{2} \leq R(f_\pm)
+    \frac{\alpha^2}{2} \leq \lambda_G
   \]
 \end{theorem}
 \begin{proof}
+  \uses{lem:sum_by_parts_pos, lem:sum_by_parts_neg, lem:alpha_mul_min_vol_le_cut, lem:min_Rfp_Rfn_le_gap}
   \begin{align*}
     \frac{\alpha_G^2}{2} 
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} & \ref{lem:sum_by_parts_pos} \\
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \min \{\vol S_i, \vol S_i^c\}\right)^2}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & \leq \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & = \frac{\left(\sum_{i \sim j} f_\pm(i)^2-f_\pm(j)^2\right)^2}{2 \left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i\right)\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)} \\
-    & =\frac{\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2}{\sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} & \ref{lem:sum_by_parts_pos} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \min \{\vol S_i, \vol S_i^c\}\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & \leq \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & = \frac{\left(\sum_{i \sim j} f_\pm(i)^2-f_\pm(j)^2\right)^2}{2 \left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{i=0}^{n-1}f_\pm(i)^2 d_i\right)\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)} \\
+    & =\frac{\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2}{\sum_{i=0}^{n-1} f_\pm(i)^2 d_i} \\
     & =R(f_\pm) .
   \end{align*}
 \end{proof}
@@ -114,6 +124,7 @@ The following lemma shows that this is sufficient to prove \( \alpha_G^2 / 2 \le
 \end{lemma}
 
 \begin{lemma}
+  \label{lem:alpha_mul_min_vol_le_cut}
   \[
     \alpha_G \min\{ \vol(S_i), \vol(S_i^c) \} \leq |\partial(S_i)| 
   \]

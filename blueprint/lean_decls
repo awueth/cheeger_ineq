@@ -21,3 +21,4 @@ sweep
 minSweepConductance
 shift
 min_pos_neg_le_gap
+minSweepConductance_sq_div_two_le_gap
