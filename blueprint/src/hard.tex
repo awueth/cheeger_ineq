@@ -81,12 +81,13 @@ each of which is justified by its own lemma.
 \end{theorem}
 \begin{proof}
   \uses{lem:sum_by_parts_pos, lem:sum_by_parts_neg, lem:alpha_mul_min_vol_le_cut, lem:min_Rfp_Rfn_le_gap}
+  \ref{lem:sum_by_parts_pos}
   \begin{align*}
     \frac{\alpha_G^2}{2} 
     & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} & \ref{lem:sum_by_parts_pos} \\
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \min \{\vol S_i, \vol S_i^c\}\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & \leq \frac{\left(\sum_{0 \leq i \leq n-2}(f_\pm(i)^2-f_\pm(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} & \ref{lem:sum_by_parts_pos} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \min \{\vol S_i, \vol S_i^c\}\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
+    & \leq \frac{\left(\sum_{i=0}^{n-2}(f_\pm(i)^2-f_\pm(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
     & = \frac{\left(\sum_{i \sim j} f_\pm(i)^2-f_\pm(j)^2\right)^2}{2 \left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
     & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
     & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{i=0}^{n-1}f_\pm(i)^2 d_i\right)\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)} \\
@@ -98,30 +99,37 @@ each of which is justified by its own lemma.
 \begin{lemma}
   \label{lem:sum_by_parts_pos}
   \[
-    \sum_{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum_{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
+    \sum_{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum_{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
   \]
 \end{lemma}
 \begin{proof}
   \begin{align*}
     \sum_{0 \leq i \leq n-1} f_{+}(i)^2 d_i
-    &= f_+(n-1)^2 \sum_{0 \leq i \leq n-1} d_i - \sum_{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum_{0 \leq j \leq i} d_i \\
-    &= \sum_{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
+    &= f_+(n-1)^2 \sum_{0 \leq i \leq n-1} d_i - \sum_{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum_{0 \leq j \leq i} d_i \\
+    &= \sum_{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
   \end{align*}
 \end{proof}
 
 \begin{lemma}
   \label{lem:sum_by_parts_neg}
   \[
-    \sum_{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum_{0 \leq i \leq n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \vol(S_i^c)
+    \sum_{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum_{i=0}^{n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \vol(S_i^c)
   \]
 \end{lemma}
 
 \begin{lemma}
   \begin{align*}
-    \vol(S_i) \leq \vol(S_i^c) \implies i \leq r \implies g(i) - g(r) \geq 0 \implies f_-(i) = 0 \\
-    \vol(S_i^c) < \vol(S_i) \implies i \geq r \implies g(i) - g(r) \leq 0 \implies f_+(i) = 0
+    f_+(i) \vol(S_i) = f_+(i) \min\{ \vol(S_i), \vol(S_i)^c \} \\
+    f_-(i) \vol(S_i^c) = f_-(i) \min\{ \vol(S_i), \vol(S_i)^c \}
   \end{align*}
 \end{lemma}
+\begin{proof}
+  Using the monotonicity of \( g \),
+  \begin{align*}
+    \vol(S_i^c) < \vol(S_i) \implies i \geq r \implies g(i) - g(r) \leq 0 \implies f_+(i) = 0 \\
+    \vol(S_i) \leq \vol(S_i^c) \implies i \leq r \implies g(i) - g(r) \geq 0 \implies f_-(i) = 0.
+  \end{align*}
+\end{proof}
 
 \begin{lemma}
   \label{lem:alpha_mul_min_vol_le_cut}
@@ -129,19 +137,26 @@ each of which is justified by its own lemma.
     \alpha_G \min\{ \vol(S_i), \vol(S_i^c) \} \leq |\partial(S_i)| 
   \]
 \end{lemma}
+\begin{proof}
+  \begin{align*}
+    \alpha_G \min\{ \vol(S_i), \vol(S_i^c) \}
+    &= \min_j \frac{|\partial S_j|}{\min\{ \vol(S_j), \vol(S_j^c) \}} \min\{ \vol(S_i), \vol(S_i^c) \} \\
+    &\leq \frac{|\partial S_i|}{\min\{ \vol(S_i), \vol(S_i^c) \}} \min\{ \vol(S_i), \vol(S_i^c) \}.
+  \end{align*}
+\end{proof}
 
 \begin{lemma}
   For any \( f : V \to \mathbb{R} \),
   \begin{align*}
-    \sum_{0 \leq i \leq n-2}(f(i)^2-f(i+1)^2)|\partial(S_i)| = \sum_{i \sim j} f(i)^2-f(j)^2
+    \sum_{i=0}^{n-2}(f(i)^2-f(i+1)^2)|\partial(S_i)| = \sum_{i \sim j} f(i)^2-f(j)^2
   \end{align*}
 \end{lemma}
 \begin{proof}
   \begin{align*}
-    \sum_{0 \leq i \leq n-2}(f(i)-f(i+1))|\partial(S_i)|
-    &= \sum_{0 \leq i \leq n-2}(f(i)-f(i+1)) \sum_{0 \leq j \leq i} \sum_{i < k \leq n-1} 1_{j \sim k} \\
-    &= \sum_{0 \leq j \leq n-2} \sum_{j < k \leq n-1} 1_{j \sim k} \sum_{j \leq i < k} (f(i)-f(i+1)) \\
-    &= \sum_{0 \leq j \leq n-2} \sum_{j < k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\
+    \sum_{i=0}^{n-2}(f(i)-f(i+1))|\partial(S_i)|
+    &= \sum_{i=0}^{n-2}(f(i)-f(i+1)) \sum_{0 \leq j \leq i} \sum_{i < k \leq n-1} 1_{j \sim k} \\
+    &= \sum_{j=0}^{n-2} \sum_{j < k \leq n-1} 1_{j \sim k} \sum_{j \leq i < k} (f(i)-f(i+1)) \\
+    &= \sum_{j=0}^{n-2} \sum_{j < k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\
     &= \sum_{i \sim j} (f(i)-f(j))
   \end{align*}
 \end{proof}

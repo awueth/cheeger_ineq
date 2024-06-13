@@ -462,9 +462,9 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  
+  <p> <a href="sect0004.html#lem:sum_by_parts_pos">4.7</a> </p>
 <div class="displaymath" id="a0000000050">
-  \begin{align*}  \frac{\alpha _G^2}{2} &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i \leq n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \operatorname{vol}(S_i^\pm )\right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} &  \ref{lem:sum_by_parts_pos} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{0 \leq i \leq n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \min \{ \operatorname{vol}S_i, \operatorname{vol}S_i^c\} \right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{0 \leq i \leq n-2}(f_\pm (i)^2-f_\pm (i+1)^2)|\partial (S_i)|\right)^2}{2\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  = \frac{\left(\sum _{i \sim j} f_\pm (i)^2-f_\pm (j)^2\right)^2}{2 \left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{i=0}^{n-1}f_\pm (i)^2 d_i\right)\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)} \\ &  =\frac{\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2}{\sum _{i=0}^{n-1} f_\pm (i)^2 d_i} \\ &  =R(f_\pm ) . \end{align*}
+  \begin{align*}  \frac{\alpha _G^2}{2} &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \operatorname{vol}(S_i^\pm )\right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} &  \ref{lem:sum_by_parts_pos} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \min \{ \operatorname{vol}S_i, \operatorname{vol}S_i^c\} \right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i=0}^{n-2}(f_\pm (i)^2-f_\pm (i+1)^2)|\partial (S_i)|\right)^2}{2\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  = \frac{\left(\sum _{i \sim j} f_\pm (i)^2-f_\pm (j)^2\right)^2}{2 \left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{i=0}^{n-1}f_\pm (i)^2 d_i\right)\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)} \\ &  =\frac{\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2}{\sum _{i=0}^{n-1} f_\pm (i)^2 d_i} \\ &  =R(f_\pm ) . \end{align*}
 </div>
 
   </div>
@@ -492,7 +492,7 @@
   <div class="lemma_thmcontent">
   
 <div class="displaymath" id="a0000000052">
-  \[  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum _{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i)  \]
+  \[  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum _{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i)  \]
 </div>
 
   </div>
@@ -506,7 +506,7 @@
   </div>
   <div class="proof_content">
   <div class="displaymath" id="a0000000053">
-  \begin{align*}  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i & = f_+(n-1)^2 \sum _{0 \leq i \leq n-1} d_i - \sum _{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum _{0 \leq j \leq i} d_i \\ & = \sum _{0 \leq i \leq n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i) \end{align*}
+  \begin{align*}  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i & = f_+(n-1)^2 \sum _{0 \leq i \leq n-1} d_i - \sum _{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum _{0 \leq j \leq i} d_i \\ & = \sum _{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i) \end{align*}
 </div>
 
   </div>
@@ -531,7 +531,7 @@
   <div class="lemma_thmcontent">
   
 <div class="displaymath" id="a0000000054">
-  \[  \sum _{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum _{0 \leq i \leq n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \operatorname{vol}(S_i^c)  \]
+  \[  \sum _{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum _{i=0}^{n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \operatorname{vol}(S_i^c)  \]
 </div>
 
   </div>
@@ -549,13 +549,31 @@
 
     <a class="icon proof" href="sect0004.html#a0000000055">#</a>
     
+    <a class="icon proof" href="sect0004.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
     
     
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000056">
-  \begin{align*}  \operatorname{vol}(S_i) \leq \operatorname{vol}(S_i^c) \implies i \leq r \implies g(i) - g(r) \geq 0 \implies f_-(i) = 0 \\ \operatorname{vol}(S_i^c) {\lt} \operatorname{vol}(S_i) \implies i \geq r \implies g(i) - g(r) \leq 0 \implies f_+(i) = 0 \end{align*}
+  <div class="displaymath" id="a0000000057">
+  \begin{align*}  f_+(i) \operatorname{vol}(S_i) = f_+(i) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \}  \\ f_-(i) \operatorname{vol}(S_i^c) = f_-(i) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \}  \end{align*}
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000056">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Using the monotonicity of \( g \), </p>
+<div class="displaymath" id="a0000000058">
+  \begin{align*}  \operatorname{vol}(S_i^c) {\lt} \operatorname{vol}(S_i) \implies i \geq r \implies g(i) - g(r) \leq 0 \implies f_+(i) = 0 \\ \operatorname{vol}(S_i) \leq \operatorname{vol}(S_i^c) \implies i \leq r \implies g(i) - g(r) \geq 0 \implies f_-(i) = 0. \end{align*}
 </div>
 
   </div>
@@ -573,31 +591,6 @@
 
     <a class="icon proof" href="sect0004.html#lem:alpha_mul_min_vol_le_cut">#</a>
     
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  
-<div class="displaymath" id="a0000000057">
-  \[  \alpha _G \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  \leq |\partial (S_i)|  \]
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000058">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">4.11</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0004.html#a0000000058">#</a>
-    
     <a class="icon proof" href="sect0004.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
@@ -606,9 +599,9 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>For any \( f : V \to \mathbb {R} \), </p>
+  
 <div class="displaymath" id="a0000000060">
-  \begin{align*}  \sum _{0 \leq i \leq n-2}(f(i)^2-f(i+1)^2)|\partial (S_i)| = \sum _{i \sim j} f(i)^2-f(j)^2 \end{align*}
+  \[  \alpha _G \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  \leq |\partial (S_i)|  \]
 </div>
 
   </div>
@@ -622,12 +615,54 @@
   </div>
   <div class="proof_content">
   <div class="displaymath" id="a0000000061">
-  \begin{align*}  \sum _{0 \leq i \leq n-2}(f(i)-f(i+1))|\partial (S_i)| & = \sum _{0 \leq i \leq n-2}(f(i)-f(i+1)) \sum _{0 \leq j \leq i} \sum _{i {\lt} k \leq n-1} 1_{j \sim k} \\ & = \sum _{0 \leq j \leq n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} \sum _{j \leq i {\lt} k} (f(i)-f(i+1)) \\ & = \sum _{0 \leq j \leq n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\ & = \sum _{i \sim j} (f(i)-f(j)) \end{align*}
+  \begin{align*}  \alpha _G \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  & = \min _j \frac{|\partial S_j|}{\min \{  \operatorname{vol}(S_j), \operatorname{vol}(S_j^c) \} } \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  \\ & \leq \frac{|\partial S_i|}{\min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \} } \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \} . \end{align*}
 </div>
 
   </div>
 </div>
 <div class="lemma_thmwrapper theorem-style-plain" id="a0000000062">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">4.11</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#a0000000062">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>For any \( f : V \to \mathbb {R} \), </p>
+<div class="displaymath" id="a0000000064">
+  \begin{align*}  \sum _{i=0}^{n-2}(f(i)^2-f(i+1)^2)|\partial (S_i)| = \sum _{i \sim j} f(i)^2-f(j)^2 \end{align*}
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <div class="displaymath" id="a0000000065">
+  \begin{align*}  \sum _{i=0}^{n-2}(f(i)-f(i+1))|\partial (S_i)| & = \sum _{i=0}^{n-2}(f(i)-f(i+1)) \sum _{0 \leq j \leq i} \sum _{i {\lt} k \leq n-1} 1_{j \sim k} \\ & = \sum _{j=0}^{n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} \sum _{j \leq i {\lt} k} (f(i)-f(i+1)) \\ & = \sum _{j=0}^{n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\ & = \sum _{i \sim j} (f(i)-f(j)) \end{align*}
+</div>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="a0000000066">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -638,20 +673,20 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0004.html#a0000000062">#</a>
+    <a class="icon proof" href="sect0004.html#a0000000066">#</a>
     
     
     
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000063">
+  <div class="displaymath" id="a0000000067">
   \[  \left(\sum _{i \sim j} f_\pm (i)^2-f_\pm (j)^2\right)^2 \leq 2 \left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)  \]
 </div>
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000064">
+<div class="lemma_thmwrapper theorem-style-plain" id="a0000000068">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -662,9 +697,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0004.html#a0000000064">#</a>
+    <a class="icon proof" href="sect0004.html#a0000000068">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -672,13 +707,13 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000066">
+  <div class="displaymath" id="a0000000070">
   \[  \sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2 \leq \sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000065">
+<div class="proof_wrapper" id="a0000000069">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -686,7 +721,7 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <div class="displaymath" id="a0000000067">
+  <div class="displaymath" id="a0000000071">
   \begin{align*}  \sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2 & \leq \sum _{i \sim j}(2 f_\pm (i)^2 + 2 f_\pm (j)^2) \\ & = 2 \sum _{i=0}^{n-1} \sum _{j=i}^{n-1} 1_{i \sim j} (f_\pm (i)^2 + f_\pm (j)^2) \\ & = \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} (f_\pm (i)^2 + f_\pm (j)^2) \\ & = \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} f_\pm (i)^2 + \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} f_\pm (j)^2 \\ & = 2\sum _{i=0}^{n-1} f_\pm (i)^2 d_i \end{align*}
 </div>
 
