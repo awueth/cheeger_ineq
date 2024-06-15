@@ -230,7 +230,9 @@ lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : R G' f
 
 end
 
-instance : DecidableRel (G.overFin hc).Adj := by unfold SimpleGraph.overFin; infer_instance
+-- this instance shoul probably be in mathlib
+instance instDecidableRelFinAdj : DecidableRel (G.overFin hc).Adj := by
+  unfold SimpleGraph.overFin; infer_instance
 
 -- If n = 0, then minConductance = 1 and gap = 0.
 theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
@@ -239,42 +241,42 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
   this fails with
   tactic 'generalize' failed, result is not type correct
   ∀ (G' : SimpleGraph (Fin (n + 1))), ↑(minConductance G') ^ 2 / 2 ≤ gap G' -/
-  have cheegerIneq_hard_fin (G' : SimpleGraph (Fin (n + 1))) [DecidableRel G'.Adj] : (minConductance G' : ℝ)^2 / 2 ≤ gap G' := by
-    obtain ⟨f, hf⟩ := gap_exists G'
-    wlog h : Monotone f.1 with H
-    · let s  := Tuple.sort f.1
-      let e := SimpleGraph.Iso.map s.symm G'
-      let H := H G hc hn (G'.map s.symm.toEmbedding)
-      specialize H (myEquiv e.symm f)
-      rw [minConductance_equiv e.symm, gap_equiv e.symm]
-      apply H
-      · rw [gap_equiv e, extracted, hf]
-      · simp [myEquiv, e]
-        have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
-          funext i
-          simp
-        rw [hsymm]
-        exact Tuple.monotone_sort f.1
-    · by_cases hd : ∀ v, 0 < G'.degree v
-      · have hpos : 0 < ∑ i : Fin (n + 1), f.1 i ^ 2 * ↑(G'.degree i) := by
-          apply sum_pos'
-          · intros; positivity
-          · simp only [mem_univ, ne_eq, gt_iff_lt, Nat.cast_pos, hd, mul_pos_iff_of_pos_right,
-            true_and, sq_pos_iff]
-            let hf0 := f.2.2
-            simp_rw [@Function.ne_iff, Pi.zero_apply] at hf0
-            exact hf0
-        calc
-          _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
-          _ ≤ gap G' := minSweepConductance_sq_div_two_le_gap G' hf f.2.1 hpos
-      · convert_to 0 ≤ gap G'
-        · simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
-          obtain ⟨v0, hv0⟩ := hd
-          simp only [div_eq_zero_iff, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-            pow_eq_zero_iff, NNReal.coe_eq_zero, or_false]
-          apply minConductance_eq_zero_from_degree_zero hv0
-          simp [hn]
-        · exact gap_nonneg G'
-  exact cheegerIneq_hard_fin (G.overFin hc)
+  suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' from
+    this (G.overFin hc) (instDecidableRelFinAdj G hc)
+  intro G' _
+  obtain ⟨f, hf⟩ := gap_exists G'
+  wlog h : Monotone f.1 with H
+  · let s := Tuple.sort f.1
+    let e := SimpleGraph.Iso.map s.symm G'
+    let I : DecidableRel (SimpleGraph.map (Equiv.symm s).toEmbedding G').Adj := by infer_instance
+    rw [minConductance_equiv e.symm, gap_equiv e.symm]
+    apply H G hc hn (G'.map s.symm.toEmbedding) I (myEquiv e.symm f)
+    · rw [gap_equiv e, extracted, hf]
+    · simp [myEquiv, e]
+      have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
+        funext i
+        simp
+      rw [hsymm]
+      exact Tuple.monotone_sort f.1
+  · by_cases hd : ∀ v, 0 < G'.degree v
+    · have hpos : 0 < ∑ i : Fin (n + 1), f.1 i ^ 2 * ↑(G'.degree i) := by
+        apply sum_pos'
+        · intros; positivity
+        · simp only [mem_univ, ne_eq, gt_iff_lt, Nat.cast_pos, hd, mul_pos_iff_of_pos_right,
+          true_and, sq_pos_iff]
+          let hf0 := f.2.2
+          simp_rw [@Function.ne_iff, Pi.zero_apply] at hf0
+          exact hf0
+      calc
+        _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
+        _ ≤ gap G' := minSweepConductance_sq_div_two_le_gap G' hf f.2.1 hpos
+    · convert_to 0 ≤ gap G'
+      · simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
+        obtain ⟨v0, hv0⟩ := hd
+        simp only [div_eq_zero_iff, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+          pow_eq_zero_iff, NNReal.coe_eq_zero, or_false]
+        apply minConductance_eq_zero_from_degree_zero hv0
+        simp [hn]
+      · exact gap_nonneg G'
 
 end hard
