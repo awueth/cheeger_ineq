@@ -232,13 +232,11 @@ lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ}
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
     minSweepConductance G' ^ 2 / 2 ≤ R G' f := by
   set α := minSweepConductance G'
-  cases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos)
-  · rename_i h
-    calc
+  rcases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos) with h | h
+  · calc
       _ ≤ R G' ((shift G' f)⁺) := sorry
       _ ≤ R G' f := h
-  · rename_i h
-    calc
+  · calc
       _ ≤ R G' ((shift G' f)⁻) := sorry
       _ ≤ R G' f := h
 
@@ -249,6 +247,7 @@ instance instDecidableRelFinAdj : DecidableRel (G.overFin hc).Adj := by
   unfold SimpleGraph.overFin; infer_instance
 
 -- If n = 0, then minConductance = 1 and gap = 0.
+-- maybe replace hn by Nontrivial V
 theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
   /- instead of have ... exact, i'd like to use generalize: generalize (G.overFin hc) = G'
@@ -258,15 +257,14 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
   suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' from
     this (G.overFin hc) (instDecidableRelFinAdj G hc)
   intro G' _
-  unfold gap
   apply le_ciInf
   intro f
-  wlog h : Monotone f.1 with H
+  wlog h : Monotone f.1 generalizing G' with H
   · let s := Tuple.sort f.1
     let e := SimpleGraph.Iso.map s.symm G'
     let I : DecidableRel (SimpleGraph.map (Equiv.symm s).toEmbedding G').Adj := by infer_instance
     rw [minConductance_equiv e.symm, ← extracted e.symm]
-    apply H G hc hn (G'.map s.symm.toEmbedding) I (myEquiv e.symm f)
+    apply H (G'.map s.symm.toEmbedding) I (myEquiv e.symm f)
     · simp [myEquiv, e]
       have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
         funext i
