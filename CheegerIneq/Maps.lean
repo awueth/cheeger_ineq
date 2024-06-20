@@ -70,7 +70,7 @@ theorem Finset.map_cut_eq_cut_map (f : G ≃g G') (s : Finset V) :
   rw [eq_comm, cut, cut]
   apply Finset.card_bijective (f.prodCongr f)
   · exact Equiv.bijective (f.prodCongr _)
-  · simp [f.map_adj_iff]
+  · simp [Rel.interedges, f.map_adj_iff]
 
 theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
     conductance G' (s.map f) = conductance G s := by

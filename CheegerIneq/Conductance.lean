@@ -16,7 +16,7 @@ theorem conductance_le_one (s : Finset V) : cut G s / min (volume G s) (volume G
     conv at h in volume G s => rw [← compl_compl s]
     exact this G sᶜ (le_of_lt (lt_of_not_le h))
   · rw [Nat.cast_le, min_eq_left h]
-    unfold cut volume SimpleGraph.degree
+    unfold cut Rel.interedges volume SimpleGraph.degree
     rw [Finset.card_eq_sum_card_fiberwise (f := fun x ↦ x.1) (t := s) (by aesop)]
     apply Finset.sum_le_sum
     intro v hv

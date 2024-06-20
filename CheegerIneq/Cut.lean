@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Combinatorics.SimpleGraph.Density
 import Mathlib.Data.Set.Card
 import CheegerIneq.Misc
 
@@ -7,15 +7,7 @@ open BigOperators Finset Matrix
 variable {V : Type*}  [DecidableEq V] [Fintype V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
-def cut (s : Finset V) : ℕ := ((s ×ˢ sᶜ).filter (fun e : V × V ↦ G.Adj e.1 e.2)).card
-
-theorem cut_alt (s : Finset V) :
-    cut G s = ((sᶜ ×ˢ s).filter (fun e : V × V ↦ G.Adj e.1 e.2)).card := by
-  unfold cut
-  apply Finset.card_bijective Prod.swap
-  · exact Prod.swap_bijective
-  · simp_rw [mem_filter, mem_product, mem_compl, Prod.fst_swap, Prod.snd_swap, And.comm,
-    G.adj_comm, implies_true]
+abbrev cut (s : Finset V) : ℕ := (Rel.interedges G.Adj s sᶜ).card
 
 theorem cut_compl (s : Finset V) : cut G s = cut G sᶜ := by
-  rw [cut, cut_alt, compl_compl]
+  simp [cut, Rel.card_interedges_comm (G.symm) s sᶜ]

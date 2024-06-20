@@ -45,8 +45,7 @@ theorem R_numerator (s : Finset V) :
   conv in fun _ ↦ (_ - _) ^ 2 => intro x; rw [h, ite_or]; rfl; tactic => aesop
   simp_rw [sum_add_distrib, sum_boole]
   repeat rw [Finset.filter_comm, filter_univ_mem]
-  conv in sᶜ ×ˢ s => arg 2; rw [← compl_compl s]
-  rw [← cut, ← cut, ← cut_compl]
+  rw [← Rel.interedges, ← Rel.interedges, Rel.card_interedges_comm (G.symm) sᶜ s, ← cut]
   ring
 
 theorem R_denominator (s : Finset V) :
