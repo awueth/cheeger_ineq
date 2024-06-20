@@ -102,7 +102,7 @@ theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h
     contradiction
   simp [hu, hv]
 
-instance [Nonempty V] : Nonempty { f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0 } := by
+instance fNonempty [Nonempty V] : Nonempty { f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0 } := by
   rcases Nat.eq_one_or_one_lt_of_pos (Fintype.card_pos (α := V)) with h | h
   · obtain ⟨v, hv⟩ := Fintype.card_eq_one_iff.mp h
     have hd : G.degree v = 0 := by
@@ -229,21 +229,19 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
     _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
-lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : R G' f = gap G')
+lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ}
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
-    minSweepConductance G' ^ 2 / 2 ≤ gap G' := by
+    minSweepConductance G' ^ 2 / 2 ≤ R G' f := by
   set α := minSweepConductance G'
   cases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos)
   · rename_i h
     calc
       _ ≤ R G' ((shift G' f)⁺) := sorry
       _ ≤ R G' f := h
-      _ = gap G' := hf
   · rename_i h
     calc
       _ ≤ R G' ((shift G' f)⁻) := sorry
       _ ≤ R G' f := h
-      _ = gap G' := hf
 
 end
 
@@ -261,14 +259,15 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
   suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' from
     this (G.overFin hc) (instDecidableRelFinAdj G hc)
   intro G' _
-  obtain ⟨f, hf⟩ := gap_exists G'
+  unfold gap
+  apply le_ciInf
+  intro f
   wlog h : Monotone f.1 with H
   · let s := Tuple.sort f.1
     let e := SimpleGraph.Iso.map s.symm G'
     let I : DecidableRel (SimpleGraph.map (Equiv.symm s).toEmbedding G').Adj := by infer_instance
-    rw [minConductance_equiv e.symm, gap_equiv e.symm]
+    rw [minConductance_equiv e.symm, ← extracted e.symm]
     apply H G hc hn (G'.map s.symm.toEmbedding) I (myEquiv e.symm f)
-    · rw [gap_equiv e, extracted, hf]
     · simp [myEquiv, e]
       have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
         funext i
@@ -286,14 +285,14 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
           exact hf0
       calc
         _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
-        _ ≤ gap G' := minSweepConductance_sq_div_two_le_gap G' hf f.2.1 hpos
-    · convert_to 0 ≤ gap G'
+        _ ≤ R G' f := minSweepConductance_sq_div_two_le_gap G' f.2.1 hpos
+    · convert_to 0 ≤ R G' f
       · simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
         obtain ⟨v0, hv0⟩ := hd
         simp only [div_eq_zero_iff, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
           pow_eq_zero_iff, NNReal.coe_eq_zero, or_false]
         apply minConductance_eq_zero_from_degree_zero hv0
         simp [hn]
-      · exact gap_nonneg G'
+      · exact R_pos G' ↑f
 
 end hard

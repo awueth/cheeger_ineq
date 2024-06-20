@@ -53,8 +53,4 @@ theorem gap_le_two : gap G ≤ 2 := by
   · rw [not_nonempty_iff] at h
     simp [Real.iInf_of_isEmpty]
 
-theorem gap_exists : ∃ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0}, R G f = gap G := by
-  unfold gap
-  sorry
-
 end section
