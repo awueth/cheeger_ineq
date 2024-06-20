@@ -1,8 +1,4 @@
 import Mathlib.Combinatorics.SimpleGraph.Density
-import Mathlib.Data.Set.Card
-import CheegerIneq.Misc
-
-open BigOperators Finset Matrix
 
 variable {V : Type*}  [DecidableEq V] [Fintype V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]

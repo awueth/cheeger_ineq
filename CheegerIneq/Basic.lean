@@ -1,4 +1,5 @@
 import CheegerIneq.Maps
+import CheegerIneq.Misc
 import Mathlib.Data.FinEnum
 import Mathlib.Data.Fin.Tuple.Sort
 
