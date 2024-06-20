@@ -12,6 +12,7 @@ noncomputable section easy
 def gLow (s : Finset V) : V → ℝ :=
   (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
 
+-- here the graph could be infered implicitly
 theorem gLow_ne_zero {s : Finset V} {u v : V} (h₁ : u ∈ s) (h₂ : v ∉ s) (h₃ : 0 < G.degree v) : gLow G s ≠ 0 := by
   simp_rw [gLow, volume, sub_ne_zero, Function.ne_iff]
   use u
@@ -101,25 +102,41 @@ theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h
     contradiction
   simp [hu, hv]
 
+instance [Nonempty V] : Nonempty { f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0 } := by
+  rcases Nat.eq_one_or_one_lt_of_pos (Fintype.card_pos (α := V)) with h | h
+  · obtain ⟨v, hv⟩ := Fintype.card_eq_one_iff.mp h
+    have hd : G.degree v = 0 := by
+      rw [← nonpos_iff_eq_zero, ← not_lt, SimpleGraph.degree_pos_iff_exists_adj G v]
+      push_neg
+      intro w
+      rw [hv w]
+      exact SimpleGraph.irrefl G
+    exact ⟨fun_of_deg_zero (hd)⟩
+  · by_cases hd : ∀ v, 0 < G.degree v
+    · obtain ⟨u, v, huv⟩ := Fintype.exists_pair_of_one_lt_card h
+      exact ⟨gLow G {u}, ⟨sum_gLow_mul_degree_eq_zero G {u},
+      gLow_ne_zero G (mem_singleton_self u) (not_mem_singleton.mpr (Ne.symm huv)) (hd v)⟩⟩
+    · simp_rw [not_forall, not_lt, nonpos_iff_eq_zero] at hd
+      obtain ⟨v, hv⟩ := hd
+      exact ⟨fun_of_deg_zero hv⟩
+
+theorem fBddBelow (hV : Nonempty V) :
+    BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
+  apply BddBelow.range_mono (fun _ ↦ 0) (fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} => R_pos G ↑f)
+  simp_rw [Set.range_const, bddBelow_singleton]
+
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
   rw [minConductance, h]
-
   by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ
   · by_cases hd : ∀ v, 0 < G.degree v
-    · have hg : ∑ v : V, gLow G s v * ↑(G.degree v) = 0 ∧ gLow G s ≠ 0 := by
-        obtain ⟨u, hu⟩ := hs.1
+    · obtain ⟨u, hu⟩ := hs.1
+      have hg : ∑ v : V, gLow G s v * ↑(G.degree v) = 0 ∧ gLow G s ≠ 0 := by
         obtain ⟨v, hv⟩ := Finset.exists_not_mem_of_lt hs.2
         specialize hd v
         exact ⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hu hv hd⟩
-      have : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } := by
-        rw [nonempty_subtype]
-        use gLow G s
-      have hBdd : BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
-        apply BddBelow.range_mono (fun _ ↦ 0) (fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} => R_pos G ↑f)
-        simp_rw [Set.range_const, bddBelow_singleton]
       calc
-        gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le hBdd (Set.mem_range_self ⟨gLow G s, hg⟩);
+        gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le (fBddBelow G (Nonempty.intro u)) (Set.mem_range_self ⟨gLow G s, hg⟩);
         _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
     · suffices h0 : gap G = 0 by rw [h0]; positivity
       simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
