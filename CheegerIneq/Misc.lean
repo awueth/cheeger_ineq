@@ -148,5 +148,3 @@ theorem exists_not_mem_pos_degree {s : Finset V} (h₁ : s.Nonempty) (h₂ : s �
   simp only [degree_pos_of_connected_one_lt_card hG hc, and_true]
   sorry
 -/
-
-theorem Nat.eq_one_or_one_lt_of_pos {n : ℕ} (h : 0 < n) : n = 1 ∨ 1 < n := LE.le.eq_or_gt h

@@ -103,22 +103,20 @@ theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h
   simp [hu, hv]
 
 instance fNonempty [Nonempty V] : Nonempty { f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0 } := by
-  rcases Nat.eq_one_or_one_lt_of_pos (Fintype.card_pos (α := V)) with h | h
-  · obtain ⟨v, hv⟩ := Fintype.card_eq_one_iff.mp h
-    have hd : G.degree v = 0 := by
-      rw [← nonpos_iff_eq_zero, ← not_lt, SimpleGraph.degree_pos_iff_exists_adj G v]
-      push_neg
-      intro w
-      rw [hv w]
-      exact SimpleGraph.irrefl G
-    exact ⟨fun_of_deg_zero (hd)⟩
-  · by_cases hd : ∀ v, 0 < G.degree v
-    · obtain ⟨u, v, huv⟩ := Fintype.exists_pair_of_one_lt_card h
-      exact ⟨gLow G {u}, ⟨sum_gLow_mul_degree_eq_zero G {u},
-      gLow_ne_zero G (mem_singleton_self u) (not_mem_singleton.mpr (Ne.symm huv)) (hd v)⟩⟩
-    · simp_rw [not_forall, not_lt, nonpos_iff_eq_zero] at hd
-      obtain ⟨v, hv⟩ := hd
-      exact ⟨fun_of_deg_zero hv⟩
+  by_cases h : 1 < Fintype.card V ∧ ∀ v, 0 < G.degree v
+  · obtain ⟨u, v, huv⟩ := Fintype.exists_pair_of_one_lt_card h.1
+    exact ⟨gLow G {u}, ⟨sum_gLow_mul_degree_eq_zero G {u},
+      gLow_ne_zero G (mem_singleton_self u) (not_mem_singleton.mpr (Ne.symm huv)) (h.2 v)⟩⟩
+  · simp_rw [not_and_or, not_forall, not_lt (a := 0), nonpos_iff_eq_zero] at h
+    apply Or.imp_left (eq_of_le_of_not_lt (Nat.succ_le_of_lt (Fintype.card_pos (α := V)))) at h
+    rw [Nat.succ_eq_add_one, zero_add, eq_comm] at h
+    have h' (hc : Fintype.card V = 1) : ∃ x, G.degree x = 0 := by
+      obtain ⟨v, hv⟩ := Fintype.card_eq_one_iff.mp hc
+      use v
+      rw [← nonpos_iff_eq_zero, ← not_lt, SimpleGraph.degree_pos_iff_exists_adj G v, not_exists]
+      simp [hv]
+    obtain ⟨v, hv⟩ := or_self_iff.mp (Or.imp_left h' h)
+    exact ⟨fun_of_deg_zero hv⟩
 
 theorem fBddBelow (hV : Nonempty V) :
     BddBelow (Set.range fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} ↦ R G ↑f) := by
