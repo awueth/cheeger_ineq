@@ -93,12 +93,12 @@ theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h
   have hu : u ≠ v₀ := by
     by_contra hc
     rw [hc] at ha
-    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, SimpleGraph.degree_pos_iff_exists_adj G v₀]; use v
+    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, G.degree_pos_iff_exists_adj v₀]; use v
     contradiction
   have hv : v ≠ v₀ := by
     by_contra hc
     rw [hc] at ha
-    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, SimpleGraph.degree_pos_iff_exists_adj G v₀]; use u; exact SimpleGraph.adj_symm G ha
+    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, G.degree_pos_iff_exists_adj v₀]; use u; exact SimpleGraph.adj_symm G ha
     contradiction
   simp [hu, hv]
 
@@ -126,29 +126,24 @@ theorem fBddBelow (hV : Nonempty V) :
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
   rw [minConductance, h]
-  by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ
-  · by_cases hd : ∀ v, 0 < G.degree v
-    · obtain ⟨u, hu⟩ := hs.1
-      have hg : ∑ v : V, gLow G s v * ↑(G.degree v) = 0 ∧ gLow G s ≠ 0 := by
-        obtain ⟨v, hv⟩ := Finset.exists_not_mem_of_lt hs.2
-        specialize hd v
-        exact ⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hu hv hd⟩
-      calc
-        gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le (fBddBelow G (Nonempty.intro u)) (Set.mem_range_self ⟨gLow G s, hg⟩);
-        _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
-    · suffices h0 : gap G = 0 by rw [h0]; positivity
-      simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
-      obtain ⟨v0, hv0⟩ := hd
-      unfold gap
-      by_cases he : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 }
-      · refine ciInf_eq_of_forall_ge_of_forall_gt_exists_lt (fun f ↦ R_pos G f) ?_
-        intro a _
-        use fun_of_deg_zero hv0
-        rw [R_fun_of_deg_zero]
-        assumption
-      · rw [not_nonempty_iff] at he
-        apply Real.iInf_of_isEmpty
-  · simp only [conductance, hs, false_and, ↓reduceIte, NNReal.coe_one, mul_one, gap_le_two]
+  by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ; swap; simp [conductance, hs, gap_le_two]
+  obtain ⟨u, hu⟩ := hs.1
+  have hV : Nonempty V := Nonempty.intro u
+  by_cases hd : ∀ v, 0 < G.degree v;
+  · have hg : ∑ v : V, gLow G s v * ↑(G.degree v) = 0 ∧ gLow G s ≠ 0 := by
+      obtain ⟨v, hv⟩ := Finset.exists_not_mem_of_lt hs.2
+      exact ⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hu hv (hd v)⟩
+    calc
+      gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le (fBddBelow G hV) (Set.mem_range_self ⟨gLow G s, hg⟩);
+      _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
+  · suffices h0 : gap G = 0 by rw [h0]; positivity
+    simp_rw [not_forall, not_lt, nonpos_iff_eq_zero] at hd
+    obtain ⟨v0, hv0⟩ := hd
+    refine ciInf_eq_of_forall_ge_of_forall_gt_exists_lt (fun f ↦ R_pos G f) ?_
+    intro a _
+    use fun_of_deg_zero hv0
+    rw [R_fun_of_deg_zero]
+    assumption
 
 end easy
 

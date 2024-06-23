@@ -6,7 +6,8 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 
 noncomputable section
 
-def conductance (s : Finset V) : NNReal := if s.Nonempty ∧ s ⊂ Finset.univ then cut G s / min (volume G s) (volume G sᶜ) else 1
+def conductance (s : Finset V) : NNReal :=
+  if s.Nonempty ∧ s ⊂ Finset.univ then cut G s / min (volume G s) (volume G sᶜ) else 1
 
 theorem conductance_le_one (s : Finset V) : cut G s / min (volume G s) (volume G sᶜ) ≤ (1 : ℝ) := by
   apply div_le_one_of_le _ (by positivity)
