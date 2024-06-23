@@ -27,20 +27,15 @@ theorem gLow_ne_zero {s : Finset V} {u v : V} (h₁ : u ∈ s) (h₂ : v ∉ s) 
 
 theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
     ∑ v : V, gLow G s v * G.degree v = 0 := by
-  simp only [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_mul, sum_sub_distrib]
-  simp_rw [mul_assoc ((volume G univ) : ℝ) (s.toSet.indicator 1 ?x) ((G.degree ?x) : ℝ), ← mul_sum]
-  apply sub_eq_zero.2
-  simp only [Set.indicator_apply, mem_coe, Pi.one_apply, ite_mul, one_mul, zero_mul, sum_ite_mem,
-    univ_inter, ← Nat.cast_sum]
-  rw [← volume, ← volume, mul_comm]
+  simp_rw [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_mul, sum_sub_distrib,
+    mul_assoc ((volume G univ) : ℝ) (s.toSet.indicator 1 ?x) ((G.degree ?x) : ℝ), ← mul_sum,
+    sub_eq_zero, Set.indicator_apply, mem_coe, Pi.one_apply, ite_mul, one_mul, zero_mul,
+    sum_ite_mem, univ_inter, ← Nat.cast_sum, volume, mul_comm]
 
 theorem R_numerator (s : Finset V) :
     ∑ (u : V) (v : V) with G.Adj u v, (gLow G s u - gLow G s v) ^ 2 = 2 * (volume G univ : ℝ) ^ 2 * cut G s := by
-  simp only [univ_product_univ, gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply,
-    sub_sub_sub_cancel_right]
-  conv_lhs => arg 2; intro x; rw [← mul_sub, mul_pow]
-  rw [← mul_sum]
-  simp [Set.indicator_apply]
+  simp_rw [univ_product_univ, gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_sub_sub_cancel_right,
+    ← mul_sub, mul_pow, ← mul_sum, Set.indicator_apply, mem_coe, Pi.one_apply]
   have h (x : V × V) : ((if x.1 ∈ s then (1 : ℝ) else 0) - if x.2 ∈ s then 1 else 0) ^ 2
       = (if (x ∈ s ×ˢ sᶜ) ∨ (x ∈ sᶜ ×ˢ s) then 1 else 0) := by aesop
   conv in fun _ ↦ (_ - _) ^ 2 => intro x; rw [h, ite_or]; rfl; tactic => aesop
@@ -51,12 +46,11 @@ theorem R_numerator (s : Finset V) :
 
 theorem R_denominator (s : Finset V) :
     ∑ v, (gLow G s v) ^ (2 : ℕ) * G.degree v = (volume G univ) * (volume G s) * (volume G sᶜ) := by
-  simp only [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, Set.indicator_apply, mem_coe,
-    Pi.one_apply, mul_ite, mul_one, mul_zero]
-  simp only [sub_sq', ite_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_ite,
-    mul_zero, ite_mul, zero_mul, sub_mul, add_mul, sum_sub_distrib, sum_add_distrib, sum_ite_mem,
-    univ_inter, ← mul_sum]
-  rw [← Nat.cast_sum, ← Nat.cast_sum, ← volume, ← volume, volume_univ G s, Nat.cast_add]
+  simp_rw [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, Set.indicator_apply,
+    mem_coe, Pi.one_apply, mul_ite, mul_one, mul_zero, sub_sq', sub_mul,
+    sum_sub_distrib, add_mul, sum_add_distrib, ite_pow, zero_pow two_ne_zero,
+    mul_ite, mul_zero, ite_mul, zero_mul, sum_ite_mem, univ_inter, ← mul_sum, ← Nat.cast_sum]
+  rw [← volume, ← volume, volume_univ G s, Nat.cast_add]
   ring
 
 theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) := by
@@ -83,24 +77,20 @@ def fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : 
   ⟨fun v ↦ if v = v₀ then 1 else 0, ⟨by simp [h₀], by rw [Function.ne_iff]; use v₀; simp⟩⟩
 
 theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : R G (fun_of_deg_zero h₀) = 0 := by
-  unfold R
+  have h : G.degree v₀ = 0 → (∀ w, ¬ G.Adj v₀ w) := by
+    contrapose
+    simp_rw [not_forall, not_not]
+    exact Nat.pos_iff_ne_zero.mp ∘ (G.degree_pos_iff_exists_adj v₀).mpr
+  apply h at h₀
   rw [div_eq_zero_iff]
   apply Or.inl
   apply sum_eq_zero
-  simp [fun_of_deg_zero]
+  simp_rw [univ_product_univ, mem_filter, mem_univ, true_and, fun_of_deg_zero, Prod.forall]
   intro u v ha
-  -- TODO : write the following without repetition
-  have hu : u ≠ v₀ := by
-    by_contra hc
-    rw [hc] at ha
-    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, G.degree_pos_iff_exists_adj v₀]; use v
-    contradiction
-  have hv : v ≠ v₀ := by
-    by_contra hc
-    rw [hc] at ha
-    have : G.degree v₀ ≠ 0 := by rw [← Nat.pos_iff_ne_zero, G.degree_pos_iff_exists_adj v₀]; use u; exact SimpleGraph.adj_symm G ha
-    contradiction
-  simp [hu, hv]
+  suffices h : u ≠ v₀ ∧ v ≠ v₀ by simp [h]
+  constructor
+  · by_contra hc; aesop
+  · by_contra hc; rw [G.adj_comm] at ha; aesop
 
 instance fNonempty [Nonempty V] : Nonempty { f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0 } := by
   by_cases h : 1 < Fintype.card V ∧ ∀ v, 0 < G.degree v
