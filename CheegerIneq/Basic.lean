@@ -234,10 +234,6 @@ instance instDecidableRelFinAdj : DecidableRel (G.overFin hc).Adj := by
 -- maybe replace hn by Nontrivial V
 theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
-  /- instead of have ... exact, i'd like to use generalize: generalize (G.overFin hc) = G'
-  this fails with
-  tactic 'generalize' failed, result is not type correct
-  ∀ (G' : SimpleGraph (Fin (n + 1))), ↑(minConductance G') ^ 2 / 2 ≤ gap G' -/
   suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' from
     this (G.overFin hc) (instDecidableRelFinAdj G hc)
   intro G' _
@@ -246,24 +242,22 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
   wlog h : Monotone f.1 generalizing G' with H
   · let s := Tuple.sort f.1
     let e := SimpleGraph.Iso.map s.symm G'
-    let I : DecidableRel (SimpleGraph.map (Equiv.symm s).toEmbedding G').Adj := by infer_instance
     rw [minConductance_equiv e.symm, ← extracted e.symm]
-    apply H (G'.map s.symm.toEmbedding) I (myEquiv e.symm f)
-    · simp [myEquiv, e]
-      have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
-        funext i
-        simp
-      rw [hsymm]
-      exact Tuple.monotone_sort f.1
+    apply H (G'.map s.symm.toEmbedding) _ (myEquiv e.symm f)
+    simp_rw [myEquiv, RelIso.coe_fn_toEquiv, Equiv.coe_fn_mk, e]
+    have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
+      funext i
+      simp
+    rw [hsymm]
+    exact Tuple.monotone_sort f.1
   · by_cases hd : ∀ v, 0 < G'.degree v
     · have hpos : 0 < ∑ i : Fin (n + 1), f.1 i ^ 2 * ↑(G'.degree i) := by
-        apply sum_pos'
-        · intros; positivity
-        · simp only [mem_univ, ne_eq, gt_iff_lt, Nat.cast_pos, hd, mul_pos_iff_of_pos_right,
-          true_and, sq_pos_iff]
-          let hf0 := f.2.2
-          simp_rw [@Function.ne_iff, Pi.zero_apply] at hf0
-          exact hf0
+        apply sum_pos' (by intros; positivity)
+        simp only [mem_univ, ne_eq, gt_iff_lt, Nat.cast_pos, hd, mul_pos_iff_of_pos_right,
+        true_and, sq_pos_iff]
+        let hf0 := f.2.2
+        simp_rw [Function.ne_iff, Pi.zero_apply] at hf0
+        exact hf0
       calc
         _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
         _ ≤ R G' f := minSweepConductance_sq_div_two_le_gap G' f.2.1 hpos
