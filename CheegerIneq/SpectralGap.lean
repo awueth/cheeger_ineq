@@ -46,11 +46,10 @@ theorem gap_nonneg : 0 ≤ gap G :=
 
 theorem gap_le_two : gap G ≤ 2 := by
   unfold gap
-  by_cases h : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 }
+  rcases isEmpty_or_nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } with h | h;
+  · simp [Real.iInf_of_isEmpty]
   · let h' := h
-    obtain ⟨f⟩ := h -- does h disappear after obtain?
+    obtain ⟨f⟩ := h -- why does h disappear after obtain?
     exact ciInf_le_of_le (α := ℝ) (BddBelow_range_R G h') f (R_le_two G f)
-  · rw [not_nonempty_iff] at h
-    simp [Real.iInf_of_isEmpty]
 
 end section

@@ -81,8 +81,7 @@ theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h
     exact Nat.pos_iff_ne_zero.mp ∘ (G.degree_pos_iff_exists_adj v₀).mpr
   apply h at h₀
   rw [div_eq_zero_iff]
-  apply Or.inl
-  apply sum_eq_zero
+  apply Or.inl (sum_eq_zero _)
   simp_rw [univ_product_univ, mem_filter, mem_univ, true_and, fun_of_deg_zero, Prod.forall]
   intro u v ha
   suffices h : u ≠ v₀ ∧ v ≠ v₀ by simp [h]
@@ -172,19 +171,29 @@ lemma nonempty_helper :
 def r : Fin (n+1) :=
   {i : Fin (n+1) | vol G' (sweep i) ≤ vol G' (sweep i)ᶜ}.toFinset.max' (nonempty_helper G')
 
-def shift (f : Fin (n+1) → ℝ) : Fin (n+1) → ℝ := fun i ↦ f i - f (r G')
+def shift (f : Fin (n+1) → ℝ) : Fin (n+1) → ℝ := fun i ↦ f (r G') - f i
+
+theorem shift_pos_n_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) : (shift G' f)⁺ n = 0 := by
+  apply posPart_eq_zero.mpr
+  rw [shift, tsub_le_iff_right, zero_add]
+  apply hf
+  simp only [r, Set.mem_setOf_eq, Set.toFinset_setOf, Fin.natCast_eq_last, max'_le_iff, mem_filter,
+    mem_univ, true_and]
+  intros
+  exact Fin.le_last _
+
+theorem shift_neg_0_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) : (shift G' f)⁻ 0 = 0 := by
+  apply negPart_eq_zero.mpr
+  simp only [shift, sub_nonneg]
+  exact hf (Fin.zero_le (r G'))
 
 theorem sum_sq_deg_le {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) :
     ∑ i : Fin (n+1), f i ^ 2 * G'.degree i ≤ ∑ i : Fin (n+1), (shift G' f i) ^ 2 * G'.degree i := by
   simp only [shift, sub_sq', right_distrib, sub_mul, sum_add_distrib, sum_sub_distrib,
    add_sub_assoc, le_add_iff_nonneg_right, sub_nonneg]
-  conv_lhs => arg 2; intro i; rw [mul_comm (2 * f i), mul_assoc, mul_assoc]
-  rw [← mul_sum, ← mul_sum, hf, mul_zero, mul_zero]
-  apply sum_nonneg
-  intro v _
-  apply mul_nonneg
-  · apply sq_nonneg
-  · apply Nat.cast_nonneg
+  conv_rhs => arg 2; arg 2; arg 2; intro i; rw [mul_assoc, mul_assoc]
+  rw [← mul_sum, ← mul_sum, ← mul_sum, hf, mul_zero, mul_zero, sub_zero, le_add_iff_nonneg_left]
+  positivity
 
 theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0 < ∑ i, f i ^ 2 * G'.degree i) :
     min (R G' (shift G' f)⁺) (R G' (shift G' f)⁻) ≤ R G' f := by
@@ -193,7 +202,7 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
   have h1 (i j : Fin (n+1)) : (g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2 ≤ (f i - f j) ^ 2 := by
     calc
       _ ≤ (g i - g j) ^ 2 := by simp [posPart_sub_sq_add_negPart_sub_sq]
-      _ = (f i - f j) ^ 2 := by simp_rw [hg, shift, sub_sub_sub_cancel_right]
+      _ = (f i - f j) ^ 2 := by simp_rw [hg, shift]; nlinarith
   have h2 : ∑ i, f i ^ 2 * G'.degree i ≤ ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i := by
     calc
       _ ≤ ∑ i, g i ^ 2 * G'.degree i := sum_sq_deg_le G' hf
@@ -210,13 +219,35 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
     _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
-lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ}
+lemma todo {f : Fin (n+1) → ℝ} (h0 : f n = 0) :
+    ∑ i ∈ range (n + 1), f i * (G'.degree i : ℝ) = ∑ i ∈ range n, (f i - f (i + 1)) * vol G' (sweep i) := by
+  conv_lhs => arg 2; intro i; rw [← smul_eq_mul]
+  rw [Finset.sum_range_by_parts, add_tsub_cancel_right, h0, zero_smul, zero_sub, neg_eq_neg_one_mul, mul_sum]
+  simp_rw [neg_one_mul, smul_eq_mul, ← neg_mul, neg_sub, Nat.cast_add, Nat.cast_one]
+  congr
+  funext j
+  congr
+  unfold vol
+  rw [Nat.cast_sum]
+  apply Finset.sum_bij' (fun (a : ℕ) (ha : a ∈ range (j + 1)) ↦ (⟨a, sorry⟩ : Fin (n + 1))) (fun (a : Fin (n + 1)) (ha : a ∈ sweep ↑j) => a.val)
+  all_goals sorry
+
+lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : Monotone f)
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
     minSweepConductance G' ^ 2 / 2 ≤ R G' f := by
   set α := minSweepConductance G'
+  set f' := (shift G' f)⁺ with hf'
   rcases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos) with h | h
   · calc
-      _ ≤ R G' ((shift G' f)⁺) := sorry
+      _ = α ^ 2 / 2 * ((∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2 / (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry -- use div_self (NeZero.of_pos hpos).out, sum_range, Fin.cast_val_eq_self
+      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * vol G' (sweep i)) ^ 2 / (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by rw [todo G' (f := fun i ↦ f' i ^ 2)]; rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero];
+      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * min (vol G' (sweep i)) ( vol G' (sweep i)ᶜ)) ^ 2 / (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ = (∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * (α * min (vol G' (sweep i)) ( vol G' (sweep i)ᶜ))) ^ 2 / (2 * (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ ≤ (∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * |∂ G' × (sweep i)|) ^ 2 / (2 * (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ = (∑ (i ∈ range (n + 1)) (j ∈ range (n + 1)) with G'.Adj i j, (f' i ^ 2 - f' j ^ 2)) ^ 2 / (4 * (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (4 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) := sorry
+      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * ∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) := sorry
       _ ≤ R G' f := h
   · calc
       _ ≤ R G' ((shift G' f)⁻) := sorry
@@ -258,7 +289,7 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
         exact hf0
       calc
         _ ≤ minSweepConductance G' ^ 2 / (2 : ℝ) := by gcongr; exact minConductance_le_minSweepConductance G';
-        _ ≤ R G' f := minSweepConductance_sq_div_two_le_gap G' f.2.1 hpos
+        _ ≤ R G' f := minSweepConductance_sq_div_two_le_gap G' h f.2.1 hpos
     · convert_to 0 ≤ R G' f
       · simp only [not_forall, not_lt, nonpos_iff_eq_zero] at hd
         obtain ⟨v0, hv0⟩ := hd
