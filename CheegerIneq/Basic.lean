@@ -10,12 +10,12 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 noncomputable section easy
 
-def gLow (s : Finset V) : V → ℝ :=
-  (volume G univ : V → ℝ) * (Set.indicator s 1) - (volume G s : V → ℝ)
+def g (s : Finset V) : V → ℝ :=
+  (vol G univ : V → ℝ) * (Set.indicator s 1) - (vol G s : V → ℝ)
 
 -- here the graph could be infered implicitly
-theorem gLow_ne_zero {s : Finset V} {u v : V} (h₁ : u ∈ s) (h₂ : v ∉ s) (h₃ : 0 < G.degree v) : gLow G s ≠ 0 := by
-  simp_rw [gLow, volume, sub_ne_zero, Function.ne_iff]
+theorem g_ne_zero {s : Finset V} {u v : V} (h₁ : u ∈ s) (h₂ : v ∉ s) (h₃ : 0 < G.degree v) : g G s ≠ 0 := by
+  simp_rw [g, vol, sub_ne_zero, Function.ne_iff]
   use u
   simp only [Pi.natCast_def, Pi.mul_apply, mem_coe, h₁, Set.indicator_of_mem, Pi.one_apply, mul_one,
     ne_eq, Nat.cast_inj]
@@ -25,44 +25,42 @@ theorem gLow_ne_zero {s : Finset V} {u v : V} (h₁ : u ∈ s) (h₂ : v ∉ s) 
   use v
   exact ⟨h₂, Nat.not_eq_zero_of_lt h₃⟩
 
-theorem sum_gLow_mul_degree_eq_zero (s : Finset V) :
-    ∑ v : V, gLow G s v * G.degree v = 0 := by
-  simp_rw [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_mul, sum_sub_distrib,
-    mul_assoc ((volume G univ) : ℝ) (s.toSet.indicator 1 ?x) ((G.degree ?x) : ℝ), ← mul_sum,
+theorem sum_g_mul_degree_eq_zero (s : Finset V) :
+    ∑ v : V, g G s v * G.degree v = 0 := by
+  simp_rw [g, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_mul, sum_sub_distrib,
+    mul_assoc ((vol G univ) : ℝ) (s.toSet.indicator 1 ?x) ((G.degree ?x) : ℝ), ← mul_sum,
     sub_eq_zero, Set.indicator_apply, mem_coe, Pi.one_apply, ite_mul, one_mul, zero_mul,
-    sum_ite_mem, univ_inter, ← Nat.cast_sum, volume, mul_comm]
+    sum_ite_mem, univ_inter, ← Nat.cast_sum, vol, mul_comm]
 
-theorem R_numerator (s : Finset V) :
-    ∑ (u : V) (v : V) with G.Adj u v, (gLow G s u - gLow G s v) ^ 2 = 2 * (volume G univ : ℝ) ^ 2 * cut G s := by
-  simp_rw [univ_product_univ, gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_sub_sub_cancel_right,
-    ← mul_sub, mul_pow, ← mul_sum, Set.indicator_apply, mem_coe, Pi.one_apply]
-  have h (x : V × V) : ((if x.1 ∈ s then (1 : ℝ) else 0) - if x.2 ∈ s then 1 else 0) ^ 2
-      = (if (x ∈ s ×ˢ sᶜ) ∨ (x ∈ sᶜ ×ˢ s) then 1 else 0) := by aesop
-  conv in fun _ ↦ (_ - _) ^ 2 => intro x; rw [h, ite_or]; rfl; tactic => aesop
-  simp_rw [sum_add_distrib, sum_boole]
-  repeat rw [Finset.filter_comm, filter_univ_mem]
-  rw [← Rel.interedges, ← Rel.interedges, Rel.card_interedges_comm (G.symm) sᶜ s, ← cut]
-  ring
+theorem R_g (s : Finset V) : R G (g G s) = (vol G univ : ℝ) * ↑|∂ G × s| / (↑(vol G s) * ↑(vol G sᶜ)) := by
+  have h_num : ∑ (u : V) (v : V) with G.Adj u v, (g G s u - g G s v) ^ 2 = 2 * (vol G univ : ℝ) ^ 2 * |∂ G × s| := by
+    simp_rw [univ_product_univ, g, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_sub_sub_cancel_right,
+      ← mul_sub, mul_pow, ← mul_sum, Set.indicator_apply, mem_coe, Pi.one_apply]
+    have h (x : V × V) : ((if x.1 ∈ s then (1 : ℝ) else 0) - if x.2 ∈ s then 1 else 0) ^ 2
+        = (if (x ∈ s ×ˢ sᶜ) ∨ (x ∈ sᶜ ×ˢ s) then 1 else 0) := by aesop
+    conv in fun _ ↦ (_ - _) ^ 2 => intro x; rw [h, ite_or]; rfl; tactic => aesop
+    simp_rw [sum_add_distrib, sum_boole]
+    repeat rw [Finset.filter_comm, filter_univ_mem]
+    rw [← Rel.interedges, ← Rel.interedges, Rel.card_interedges_comm (G.symm) sᶜ s]
+    ring
+  have h_denom : ∑ v, (g G s v) ^ (2 : ℕ) * G.degree v = (vol G univ) * (vol G s) * (vol G sᶜ) := by
+    simp_rw [g, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, Set.indicator_apply,
+      mem_coe, Pi.one_apply, mul_ite, mul_one, mul_zero, sub_sq', sub_mul,
+      sum_sub_distrib, add_mul, sum_add_distrib, ite_pow, zero_pow two_ne_zero,
+      mul_ite, mul_zero, ite_mul, zero_mul, sum_ite_mem, univ_inter, ← mul_sum, ← Nat.cast_sum]
+    rw [← vol, ← vol, vol_univ G s, Nat.cast_add]
+    ring
+  rw [R, h_num, h_denom]
+  exact calc_helper1 ..
 
-theorem R_denominator (s : Finset V) :
-    ∑ v, (gLow G s v) ^ (2 : ℕ) * G.degree v = (volume G univ) * (volume G s) * (volume G sᶜ) := by
-  simp_rw [gLow, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, Set.indicator_apply,
-    mem_coe, Pi.one_apply, mul_ite, mul_one, mul_zero, sub_sq', sub_mul,
-    sum_sub_distrib, add_mul, sum_add_distrib, ite_pow, zero_pow two_ne_zero,
-    mul_ite, mul_zero, ite_mul, zero_mul, sum_ite_mem, univ_inter, ← mul_sum, ← Nat.cast_sum]
-  rw [← volume, ← volume, volume_univ G s, Nat.cast_add]
-  ring
 
-theorem R_gLow_le_conductance (s : Finset V) : R G (gLow G s) ≤  2 * (conductance G s : ℝ) := by
-  rw [R, R_numerator G s, R_denominator G s]
+theorem R_g_le_conductance (s : Finset V) : R G (g G s) ≤  2 * (conductance G s : ℝ) := by
   calc
-    2 * ↑(volume G univ) ^ 2 * ↑(cut G s) / (2 * (↑(volume G univ) * ↑(volume G s) * ↑(volume G sᶜ)))
-      = (volume G univ : ℝ) * ↑(cut G s) / (↑(volume G s) * ↑(volume G sᶜ)) := calc_helper1 ..
-    _ = ↑(volume G univ) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by simp_rw [Nat.cast_max, Nat.cast_min, max_mul_min]
-    _ ≤ ↑(2 * max (volume G s) (volume G sᶜ)) * ↑(cut G s) / (max (volume G s) (volume G sᶜ) * min (volume G s) (volume G sᶜ)) := by
+    _ = (vol G univ : ℝ) * ↑|∂ G × s| / (max (vol G s) (vol G sᶜ) * min (vol G s) (vol G sᶜ)) := by simp_rw [R_g, Nat.cast_max, Nat.cast_min, max_mul_min]
+    _ ≤ ↑(2 * max (vol G s) (vol G sᶜ)) * ↑|∂ G × s| / (max (vol G s) (vol G sᶜ) * min (vol G s) (vol G sᶜ)) := by
       gcongr
-      exact volume_univ_le_max G s
-    _ ≤ 2 * (cut G s) / min (volume G s) (volume G sᶜ) := by
+      exact vol_univ_le_max G s
+    _ ≤ 2 * |∂ G × s| / min (vol G s) (vol G sᶜ) := by
       simp_rw [Nat.cast_mul, Nat.cast_ofNat]
       apply calc_helper2
       all_goals positivity
@@ -95,8 +93,8 @@ theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h
 instance fNonempty [Nonempty V] : Nonempty { f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0 } := by
   by_cases h : 1 < Fintype.card V ∧ ∀ v, 0 < G.degree v
   · obtain ⟨u, v, huv⟩ := Fintype.exists_pair_of_one_lt_card h.1
-    exact ⟨gLow G {u}, ⟨sum_gLow_mul_degree_eq_zero G {u},
-      gLow_ne_zero G (mem_singleton_self u) (not_mem_singleton.mpr (Ne.symm huv)) (h.2 v)⟩⟩
+    exact ⟨g G {u}, ⟨sum_g_mul_degree_eq_zero G {u},
+      g_ne_zero G (mem_singleton_self u) (not_mem_singleton.mpr (Ne.symm huv)) (h.2 v)⟩⟩
   · simp_rw [not_and_or, not_forall, not_lt (a := 0), nonpos_iff_eq_zero] at h
     apply Or.imp_left (eq_of_le_of_not_lt (Nat.succ_le_of_lt (Fintype.card_pos (α := V)))) at h
     rw [Nat.succ_eq_add_one, zero_add, eq_comm] at h
@@ -120,12 +118,12 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨u, hu⟩ := hs.1
   have hV : Nonempty V := Nonempty.intro u
   by_cases hd : ∀ v, 0 < G.degree v;
-  · have hg : ∑ v : V, gLow G s v * ↑(G.degree v) = 0 ∧ gLow G s ≠ 0 := by
+  · have hg : ∑ v, g G s v * G.degree v = 0 ∧ g G s ≠ 0 := by
       obtain ⟨v, hv⟩ := Finset.exists_not_mem_of_lt hs.2
-      exact ⟨sum_gLow_mul_degree_eq_zero G s, gLow_ne_zero G hu hv (hd v)⟩
+      exact ⟨sum_g_mul_degree_eq_zero G s, g_ne_zero G hu hv (hd v)⟩
     calc
-      gap G ≤ R G (gLow G s) := by rw [gap]; apply csInf_le (fBddBelow G hV) (Set.mem_range_self ⟨gLow G s, hg⟩);
-      _ ≤ 2 * (conductance G s) := by simp_rw [R_gLow_le_conductance G s]
+      gap G ≤ R G (g G s) := by rw [gap]; apply csInf_le (fBddBelow G hV) (Set.mem_range_self ⟨g G s, hg⟩);
+      _ ≤ 2 * (conductance G s) := by simp_rw [R_g_le_conductance G s]
   · suffices h0 : gap G = 0 by rw [h0]; positivity
     simp_rw [not_forall, not_lt, nonpos_iff_eq_zero] at hd
     obtain ⟨v0, hv0⟩ := hd
@@ -162,17 +160,17 @@ theorem minConductance_le_minSweepConductance :
   use s
 
 lemma nonempty_helper :
-    {i : Fin (n+1) | volume G' (sweep i) ≤ volume G' (sweep i)ᶜ}.toFinset.Nonempty := by
+    {i : Fin (n+1) | vol G' (sweep i) ≤ vol G' (sweep i)ᶜ}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_setOf_eq]
   use 0
   have h : sweep (0 : Fin (n+1)) = {0} := by
     apply eq_singleton_iff_unique_mem.mpr
     all_goals simp [sweep]
-  rw [h, volume_singleton]
+  rw [h, vol_singleton]
   apply degree_le_vol_complement
 
 def r : Fin (n+1) :=
-  {i : Fin (n+1) | volume G' (sweep i) ≤ volume G' (sweep i)ᶜ}.toFinset.max' (nonempty_helper G')
+  {i : Fin (n+1) | vol G' (sweep i) ≤ vol G' (sweep i)ᶜ}.toFinset.max' (nonempty_helper G')
 
 def shift (f : Fin (n+1) → ℝ) : Fin (n+1) → ℝ := fun i ↦ f i - f (r G')
 

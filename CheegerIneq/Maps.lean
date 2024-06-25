@@ -16,8 +16,8 @@ theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.d
   intro w
   simp_rw [mem_neighborFinset, f.map_adj_iff]
 
-theorem Iso.map_volume_eq_volume (f : G ≃g G') (s : Finset V) : volume G' (s.map f) = volume G s := by
-  simp [volume, Iso.map_degree_eq_degree]
+theorem Iso.map_vol_eq_vol (f : G ≃g G') (s : Finset V) : vol G' (s.map f) = vol G s := by
+  simp [vol, Iso.map_degree_eq_degree]
 
 theorem sum_fun_mul_degree_map (e : G ≃g G') (g : W → ℝ) : ∑ w : W, g w * G'.degree w = ∑ v : V, g (e v) * G.degree v := by
   simp_rw [← Iso.map_degree_eq_degree e]
@@ -66,8 +66,8 @@ theorem Finset.map_compl_eq_compl_map  (f : α ≃ β) (s : Finset α) :
   exact Eq.symm (Equiv.image_compl f ↑s)
 
 theorem Finset.map_cut_eq_cut_map (f : G ≃g G') (s : Finset V) :
-    cut G' (s.map f) = cut G s := by
-  rw [eq_comm, cut, cut]
+    |∂ G' × (s.map f)| = |∂ G × s| := by
+  rw [eq_comm]
   apply Finset.card_bijective (f.prodCongr f)
   · exact Equiv.bijective (f.prodCongr _)
   · simp [Rel.interedges, f.map_adj_iff]
@@ -80,9 +80,9 @@ theorem Iso.map_conductance_eq_conductance (f : G ≃g G') (s : Finset V) :
   · rw [eq_iff_iff, ← Finset.map_univ_equiv (f : V ≃ W)]
     exact s.map_ssubset_map (f := (f : V ↪ W)) (t := Finset.univ)
   · exact Finset.map_cut_eq_cut_map f s
-  · exact Iso.map_volume_eq_volume f s
+  · exact Iso.map_vol_eq_vol f s
   · rw [Finset.map_compl_eq_compl_map]
-    exact Iso.map_volume_eq_volume f sᶜ
+    exact Iso.map_vol_eq_vol f sᶜ
 
 theorem minConductance_equiv (f : G ≃g G') : minConductance G' = minConductance G := by
   unfold minConductance
