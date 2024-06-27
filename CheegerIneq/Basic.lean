@@ -32,8 +32,8 @@ theorem sum_g_mul_degree_eq_zero (s : Finset V) :
     sub_eq_zero, Set.indicator_apply, mem_coe, Pi.one_apply, ite_mul, one_mul, zero_mul,
     sum_ite_mem, univ_inter, ← Nat.cast_sum, vol, mul_comm]
 
-theorem R_g (s : Finset V) : R G (g G s) = (vol G univ : ℝ) * ↑|∂ G × s| / (↑(vol G s) * ↑(vol G sᶜ)) := by
-  have h_num : ∑ (u : V) (v : V) with G.Adj u v, (g G s u - g G s v) ^ 2 = 2 * (vol G univ : ℝ) ^ 2 * |∂ G × s| := by
+theorem R_g (s : Finset V) : R G (g G s) = (vol G univ : ℝ) * ↑|∂ G s| / (↑(vol G s) * ↑(vol G sᶜ)) := by
+  have h_num : ∑ (u : V) (v : V) with G.Adj u v, (g G s u - g G s v) ^ 2 = 2 * (vol G univ : ℝ) ^ 2 * |∂ G s| := by
     simp_rw [univ_product_univ, g, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_sub_sub_cancel_right,
       ← mul_sub, mul_pow, ← mul_sum, Set.indicator_apply, mem_coe, Pi.one_apply]
     have h (x : V × V) : ((if x.1 ∈ s then (1 : ℝ) else 0) - if x.2 ∈ s then 1 else 0) ^ 2
@@ -56,11 +56,11 @@ theorem R_g (s : Finset V) : R G (g G s) = (vol G univ : ℝ) * ↑|∂ G × s| 
 
 theorem R_g_le_conductance (s : Finset V) : R G (g G s) ≤  2 * (conductance G s : ℝ) := by
   calc
-    _ = (vol G univ : ℝ) * ↑|∂ G × s| / (max (vol G s) (vol G sᶜ) * min (vol G s) (vol G sᶜ)) := by simp_rw [R_g, Nat.cast_max, Nat.cast_min, max_mul_min]
-    _ ≤ ↑(2 * max (vol G s) (vol G sᶜ)) * ↑|∂ G × s| / (max (vol G s) (vol G sᶜ) * min (vol G s) (vol G sᶜ)) := by
+    _ = (vol G univ : ℝ) * ↑|∂ G s| / (max (vol G s) (vol G sᶜ) * min (vol G s) (vol G sᶜ)) := by simp_rw [R_g, Nat.cast_max, Nat.cast_min, max_mul_min]
+    _ ≤ ↑(2 * max (vol G s) (vol G sᶜ)) * ↑|∂ G s| / (max (vol G s) (vol G sᶜ) * min (vol G s) (vol G sᶜ)) := by
       gcongr
       exact vol_univ_le_max G s
-    _ ≤ 2 * |∂ G × s| / min (vol G s) (vol G sᶜ) := by
+    _ ≤ 2 * |∂ G s| / min (vol G s) (vol G sᶜ) := by
       simp_rw [Nat.cast_mul, Nat.cast_ofNat]
       apply calc_helper2
       all_goals positivity
@@ -240,10 +240,11 @@ lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : Monoto
   rcases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos) with h | h
   · calc
       _ = α ^ 2 / 2 * ((∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2 / (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry -- use div_self (NeZero.of_pos hpos).out, sum_range, Fin.cast_val_eq_self
-      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * vol G' (sweep i)) ^ 2 / (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by rw [todo G' (f := fun i ↦ f' i ^ 2)]; rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero];
+      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * vol G' (sweep i)) ^ 2 / (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
+        rw [todo G' (f := fun i ↦ f' i ^ 2)]; rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero];
       _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * min (vol G' (sweep i)) ( vol G' (sweep i)ᶜ)) ^ 2 / (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ = (∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * (α * min (vol G' (sweep i)) ( vol G' (sweep i)ᶜ))) ^ 2 / (2 * (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
-      _ ≤ (∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * |∂ G' × (sweep i)|) ^ 2 / (2 * (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ ≤ (∑ i ∈ range n, (f' i ^ 2 - f' (i + 1) ^ 2) * |∂ G' (sweep i)|) ^ 2 / (2 * (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ = (∑ (i ∈ range (n + 1)) (j ∈ range (n + 1)) with G'.Adj i j, (f' i ^ 2 - f' j ^ 2)) ^ 2 / (4 * (∑ i ∈ range (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (4 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) := sorry
@@ -255,7 +256,7 @@ lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : Monoto
 
 end
 
--- this instance shoul probably be in mathlib
+-- Why can this not be infered without unfolding?
 instance instDecidableRelFinAdj : DecidableRel (G.overFin hc).Adj := by
   unfold SimpleGraph.overFin; infer_instance
 

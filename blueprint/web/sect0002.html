@@ -65,7 +65,7 @@
 <div class="main-text">
 <h1 id="a0000000003">2 Preliminaries</h1>
 <p>Let \( G \) be a simple graph on a finite vertex type \( V \). </p>
-<div class="definition_thmwrapper theorem-style-plain" id="def:volume">
+<div class="definition_thmwrapper theorem-style-plain" id="def:vol">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
     Definition
@@ -78,7 +78,7 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0002.html#def:volume">#</a>
+    <a class="icon proof" href="sect0002.html#def:vol">#</a>
     
     
     
@@ -93,7 +93,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/volume" class="lean_decl">volume</a></li>
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/vol" class="lean_decl">vol</a></li>
           
         </ul>
     
@@ -111,7 +111,7 @@
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:volume_univ_le_max">
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:vol_univ_le_max">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -124,7 +124,7 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0002.html#lem:volume_univ_le_max">#</a>
+    <a class="icon proof" href="sect0002.html#lem:vol_univ_le_max">#</a>
     
     <a class="icon proof" href="sect0002.html#a0000000015"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
@@ -142,7 +142,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0002.html#def:volume">Definition 2.1</a></li>
+          <li><a href="sect0002.html#def:vol">Definition 2.1</a></li>
           
         </ul>
     
@@ -162,7 +162,7 @@
         
         <ul class="uses">
           
-          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/volume_univ_le_max" class="lean_decl">volume_univ_le_max</a></li>
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/vol_univ_le_max" class="lean_decl">vol_univ_le_max</a></li>
           
         </ul>
     
@@ -192,55 +192,13 @@
 
   </div>
 </div>
-<div class="definition_thmwrapper theorem-style-plain" id="def:cut">
-  <div class="definition_thmheading">
-    <span class="definition_thmcaption">
-    Definition
-    </span>
-    <span class="definition_thmlabel">2.3</span>
-    <div class="thm_header_extras">
-
-    
-    ✓
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0002.html#def:cut">#</a>
-    
-    
-    
-    <button class="modal lean">L∃∀N</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Lean declarations</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/cut" class="lean_decl">cut</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
-    
-        </div>
-  </div>
-  <div class="definition_thmcontent">
-  <p>  Let \( S \) be a subset of \( V \). We denote by \(|\partial S|\) the number of edges with one vertex in \(S\) and the other in \(S^c\). </p>
-
-  </div>
-</div>
+<p>Let \( S \) be a subset of \( V \). We denote by \(|\partial S|\) the number of edges with one vertex in \(S\) and the other in \(S^c\). </p>
 <div class="proposition_thmwrapper theorem-style-plain" id="prop:cut_compl">
   <div class="proposition_thmheading">
     <span class="proposition_thmcaption">
     Proposition
     </span>
-    <span class="proposition_thmlabel">2.4</span>
+    <span class="proposition_thmlabel">2.3</span>
     <div class="thm_header_extras">
 
     
@@ -253,26 +211,6 @@
     <a class="icon proof" href="sect0002.html#a0000000017"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
-    
-    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
-</button>
-        <div class="modal-container">
-      <div class="modal-content">
-        <header>
-          <h1>Uses</h1>
-          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
-</button>
-        </header>
-        
-        <ul class="uses">
-          
-          <li><a href="sect0002.html#def:cut">Definition 2.3</a></li>
-          
-        </ul>
-    
-      </div>
-    </div>
-
     
     
     <button class="modal lean">L∃∀N</button>
@@ -297,7 +235,7 @@
         </div>
   </div>
   <div class="proposition_thmcontent">
-  <p>   \( |\partial S^c| = |\partial S| \) </p>
+  <p>  \( |\partial S^c| = |\partial S| \) </p>
 
   </div>
 </div>
@@ -318,7 +256,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">2.5</span>
+    <span class="definition_thmlabel">2.4</span>
     <div class="thm_header_extras">
 
     
@@ -341,9 +279,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0002.html#def:cut">Definition 2.3</a></li>
-          
-          <li><a href="sect0002.html#def:volume">Definition 2.1</a></li>
+          <li><a href="sect0002.html#def:vol">Definition 2.1</a></li>
           
         </ul>
     
@@ -387,7 +323,7 @@
     <span class="proposition_thmcaption">
     Proposition
     </span>
-    <span class="proposition_thmlabel">2.6</span>
+    <span class="proposition_thmlabel">2.5</span>
     <div class="thm_header_extras">
 
     
@@ -413,9 +349,9 @@
         
         <ul class="uses">
           
-          <li><a href="sect0002.html#def:conductance">Definition 2.5</a></li>
+          <li><a href="sect0002.html#def:conductance">Definition 2.4</a></li>
           
-          <li><a href="sect0002.html#prop:cut_compl">Proposition 2.4</a></li>
+          <li><a href="sect0002.html#prop:cut_compl">Proposition 2.3</a></li>
           
         </ul>
     
@@ -470,7 +406,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">2.7</span>
+    <span class="definition_thmlabel">2.6</span>
     <div class="thm_header_extras">
 
     
@@ -493,7 +429,7 @@
         
         <ul class="uses">
           
-          <li><a href="sect0002.html#def:conductance">Definition 2.5</a></li>
+          <li><a href="sect0002.html#def:conductance">Definition 2.4</a></li>
           
         </ul>
     
@@ -537,7 +473,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">2.8</span>
+    <span class="definition_thmlabel">2.7</span>
     <div class="thm_header_extras">
 
         </div>
@@ -561,7 +497,7 @@
     <span class="definition_thmcaption">
     Definition
     </span>
-    <span class="definition_thmlabel">2.9</span>
+    <span class="definition_thmlabel">2.8</span>
     <div class="thm_header_extras">
 
     
@@ -608,7 +544,7 @@
     <span class="proposition_thmcaption">
     Proposition
     </span>
-    <span class="proposition_thmlabel">2.10</span>
+    <span class="proposition_thmlabel">2.9</span>
     <div class="thm_header_extras">
 
         </div>
@@ -659,32 +595,6 @@
 <div class="displaymath" id="a0000000026">
   \[  \sum _{u \sim v} (f(u) \pm f(v))^2 = 2 \sum _{v} f(v)^2 \pm 2 \sum _{u \sim v} f(u) f(v).  \]
 </div>
-
-  </div>
-</div>
-<div class="remark_thmwrapper theorem-style-plain" id="a0000000027">
-  <div class="remark_thmheading">
-    <span class="remark_thmcaption">
-    Remark
-    </span>
-    <span class="remark_thmlabel">2.11</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0002.html#a0000000027">#</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="remark_thmcontent">
-  <p>Let \(D\) denote the degree matrix and \(L_G\) the Laplacian matrix of \(G\). Define the normalised Laplacian matrix to be \( \mathcal{L} = D^{-1/2} L_G D^{-1/2} \). Then the spectral gap \( \lambda _G \) is the second least eigenvalue of the normalised Laplacian matrix of \( G \). Indeed, </p>
-<div class="displaymath" id="a0000000028">
-  \begin{align*}  \lambda _G & = \inf _{f \neq 0, \sum _v f(v) d_v = 0} \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d_v} \\ & = \inf _{f \neq 0, Df \perp 1} \frac{f^T L_G f}{(D^{1/2}f)^T (D^{1/2}f)} \\ & = \inf _{f \neq 0, f \perp D1} \frac{(D^{1/2}f)^T \mathcal{L}_G (D^{1/2}f)}{(D^{1/2}f)^T (D^{1/2}f)} \\ & = \inf _{f \neq 0, f \perp D^{1/2}1} \frac{f^T \mathcal{L}_G f}{f^T f}, \end{align*}
-</div>
-<p> the claim follows from the fact that \( D^{1/2}1 \) is an eigenvector to the eigenvalue zero and from the Courant-Fischer theorem. </p>
 
   </div>
 </div>

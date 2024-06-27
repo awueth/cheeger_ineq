@@ -3,8 +3,8 @@
 Let \( G \) be a simple graph on a finite vertex type \( V \).
 
 \begin{definition}
-  \label{def:volume}
-  \lean{volume}
+  \label{def:vol}
+  \lean{vol}
   \leanok
   The volume of a subset \( S \subseteq V \) is
   \[
@@ -13,9 +13,9 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
 \end{definition}
 
 \begin{lemma}
-  \label{lem:volume_univ_le_max}
-  \lean{volume_univ_le_max}
-  \uses{def:volume}
+  \label{lem:vol_univ_le_max}
+  \lean{vol_univ_le_max}
+  \uses{def:vol}
   \leanok
   \( \vol(G) \leq 2 \max\{ \vol(S), \vol(S^c) \} \)
 \end{lemma}
@@ -25,18 +25,12 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
   \[ \vol(G) = \vol(S) + \vol(S^c) \leq 2 \vol(S) = 2 \max\{ \vol(S), \vol(S^c) \}. \]
 \end{proof}
 
-\begin{definition}
-  \label{def:cut}
-  \lean{cut}
-  \leanok
-  Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of edges with one vertex in $S$ and the other in $S^c$.
-\end{definition}
+Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of edges with one vertex in $S$ and the other in $S^c$.
 
 \begin{proposition}
   \label{prop:cut_compl}
   \lean{cut_compl}
   \leanok
-  \uses{def:cut}
   \( |\partial S^c| = |\partial S| \)
 \end{proposition}
 \begin{proof}
@@ -48,7 +42,7 @@ Let \( G \) be a simple graph on a finite vertex type \( V \).
   \label{def:conductance}
   \lean{conductance}
   \leanok
-  \uses{def:cut, def:volume}
+  \uses{def:vol}
   The conductance \( \varphi(S) \) of a proper subset \( \varnothing \subset S \subset V \) is defined to be
   \[
     \varphi(S) = \frac{|\partial S|}{\min\{ \vol(S), \vol(S^c) \}}.

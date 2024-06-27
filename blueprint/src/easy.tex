@@ -4,13 +4,13 @@ This chapter is dedicated to the proof of the inequality \( \lambda_G \leq 2 h_G
 Let \( S \) be an arbitrary subset of \( V \). 
 Find a nonzero function \( g \) depending on \( S \) with \( \sum_v g(v) d_v = 0 \), such that \( \lambda_G \leq R_G(g) \leq 2\varphi(S) \).
 Since \( S \) was arbitrary, this also holds for the set with minimal conductance and therefore \( \lambda_G \leq 2 h_G \).
-We will need two kind of functions depending on the nature of the subset \( S \). 
+We will need two kinds of functions depending on the nature of the subset \( S \). 
 
 \begin{definition}
-  \label{def:gLow}
-  \lean{gLow}
+  \label{def:g}
+  \lean{g}
   \leanok
-  \uses{def:volume}
+  \uses{def:vol}
   For any subset \( S \) of \( V \) define the function \( g_S : V \to \mathbb{R} \) by
   \[
     g_S := \vol(G) \cdot 1_S - \vol(S),
@@ -19,10 +19,10 @@ We will need two kind of functions depending on the nature of the subset \( S \)
 \end{definition}
 
 \begin{lemma}
-  \label{lem:gLow_ne_zero}
-  \lean{gLow_ne_zero}
+  \label{lem:g_ne_zero}
+  \lean{g_ne_zero}
   \leanok
-  \uses{def:gLow}
+  \uses{def:g}
   If \( S \subset V \) is nonempty and there exists a vertex \( v \) not in \( S \) with positive degree,
   then \( g_S \) is nonzero.
 \end{lemma}
@@ -36,10 +36,10 @@ In case theses assumptions are not fulfilled we will need a different function, 
 prove the remining required properties of \( g_S \).
 
 \begin{lemma}
-  \label{lem:sum_gLow_mul_degree_eq_zero}
-  \lean{sum_gLow_mul_degree_eq_zero}
+  \label{lem:sum_g_mul_degree_eq_zero}
+  \lean{sum_g_mul_degree_eq_zero}
   \leanok
-  \uses{def:gLow}
+  \uses{def:g}
   \[
     \sum_v g_S(v) d_v = 0  
   \]
@@ -49,43 +49,13 @@ prove the remining required properties of \( g_S \).
   TODO (Only LaTeX)
 \end{proof}
 
-The next two lemmas are used to compute the numerator and the denominator of the Rayleigh quotient of \( g_S \).
-
-\begin{lemma}
-  \label{lem:numerator}
-  \lean{R_numerator}
-  \leanok
-  \uses{def:gLow, def:cut, def:volume}
-  \[
-    \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(G)^2 \cdot | \partial S |
-  \]
-\end{lemma}
-\begin{proof}
-  \leanok
-  TODO (Only LaTeX)
-\end{proof}
-
-\begin{lemma}
-  \label{lem:denominator}
-  \lean{R_denominator}
-  \leanok
-  \uses{def:gLow, def:cut, def:volume}
-  \[
-    \sum_{v} g_S(v)^2 d_v = \vol(G) \cdot \vol(S) \cdot \vol(S^c)  
-  \]
-\end{lemma}
-\begin{proof}
-  \leanok
-  TODO (Only LaTeX)
-\end{proof}
-
-Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the following upper bound.
+The rayleigh quotient \( R_G(g_S) \) has the following upper bound:
 
 \begin{lemma}
   \label{lem:rayleigh_of_g}
-  \lean{R_gLow_le_conductance}
+  \lean{R_g_le_conductance}
   \leanok
-  \uses{def:gLow, def:conductance}
+  \uses{def:g, def:conductance}
   For any subset \( S \) of \( V \) it holds that
   \[
     R_G (g_S) \leq 2 \varphi(S).
@@ -93,7 +63,16 @@ Using theses two lemmas it is now easy to show that \( R_G(g_S) \) fulfills the 
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:numerator, lem:denominator, lem:volume_univ_le_max}
+  \uses{lem:vol_univ_le_max}
+  For the numerator of \( R_G (g_S) \) we have
+  \[
+    \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(G)^2 \cdot | \partial S |,
+  \]
+  and for the denominator
+  \[
+    \sum_{v} g_S(v)^2 d_v = \vol(G) \cdot \vol(S) \cdot \vol(S^c).
+  \]
+  Now we compute
   \begin{align*}
     R_G(g_S) &= \frac{\sum_{u \sim v} (g_S(u) - g_S(v))^2}{2 \sum_{v} g_S(v) d_v} \\
              &= \frac{2 \cdot \vol(G)^2 \cdot | \partial S |}{2 \vol(G) \cdot \vol(S) \cdot \vol(S^c)} \\
@@ -149,7 +128,7 @@ We are now ready to prove the main theorem.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:sum_gLow_mul_degree_eq_zero, lem:rayleigh_of_g, lem:R_fun_of_deg_zero, prop:gap_le_two, prop:conductance_le_one, lem:gLow_ne_zero}
+  \uses{lem:sum_g_mul_degree_eq_zero, lem:rayleigh_of_g, lem:R_fun_of_deg_zero, prop:gap_le_two, prop:conductance_le_one, lem:g_ne_zero}
   Let \( S \) be a such that \( \varphi(S) = h_G \). If \( S = \varnothing \) or \( S = V\) we have
   \( h_G = 1 \) and the theorem follows immeadiately by proposition \ref{prop:conductance_le_one}.
   We can therefore assume from now on that \( S \) is a nonempty proper subset of \( V \).

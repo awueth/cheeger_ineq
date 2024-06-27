@@ -32,10 +32,13 @@ theorem important' (f : G ≃g G') : ⇑f.symm ∘ ⇑f = id := by
   funext w
   simp
 
-def myEquiv (e : G ≃g G') : { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 } ≃ { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } :=
+def myEquiv (e : G ≃g G') :
+    { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 } ≃ { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } :=
   {
-    toFun := fun g => ⟨g.1 ∘ e.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e g, g.2.1], by rw [ne_eq, ← e.eq_comp_symm g.1 (0 : V → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩,
-    invFun := fun g => ⟨g.1 ∘ e.symm.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e.symm g, g.2.1], by rw [ne_eq, ← e.symm.eq_comp_symm g.1 (0 : W → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩
+    toFun := fun g =>
+      ⟨g.1 ∘ e.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e g, g.2.1], by rw [ne_eq, ← e.eq_comp_symm g.1 (0 : V → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩,
+    invFun := fun g =>
+      ⟨g.1 ∘ e.symm.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e.symm g, g.2.1], by rw [ne_eq, ← e.symm.eq_comp_symm g.1 (0 : W → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩
     left_inv := by simp [Function.LeftInverse, Function.comp.assoc, important],
     right_inv := by simp [Function.RightInverse, Function.LeftInverse, Function.comp.assoc, important']
   }
@@ -66,7 +69,7 @@ theorem Finset.map_compl_eq_compl_map  (f : α ≃ β) (s : Finset α) :
   exact Eq.symm (Equiv.image_compl f ↑s)
 
 theorem Finset.map_cut_eq_cut_map (f : G ≃g G') (s : Finset V) :
-    |∂ G' × (s.map f)| = |∂ G × s| := by
+    |∂ G' (s.map f)| = |∂ G s| := by
   rw [eq_comm]
   apply Finset.card_bijective (f.prodCongr f)
   · exact Equiv.bijective (f.prodCongr _)
