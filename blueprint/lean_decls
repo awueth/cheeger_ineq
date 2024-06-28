@@ -1,5 +1,5 @@
 vol
-vol_univ_le_max
+vol_univ_le_two_mul_max
 cut_compl
 conductance
 conductance_le_one
@@ -9,7 +9,7 @@ gap_le_two
 g
 g_ne_zero
 sum_g_mul_degree_eq_zero
-R_g_le_conductance
+R_g_le_two_mul_conductance
 fun_of_deg_zero
 fun_of_deg_zero
 cheegerEasy
@@ -18,4 +18,4 @@ sweep
 minSweepConductance
 shift
 min_pos_neg_le_gap
-minSweepConductance_sq_div_two_le_gap
+minSweepConductance_sq_div_two_le_R

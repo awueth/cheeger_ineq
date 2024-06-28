@@ -18,7 +18,7 @@ theorem vol_compl (s : Finset V) : vol G sᶜ = vol G univ - vol G s := by
 
 theorem vol_monotone {s t : Finset V} (h : s ⊆ t) : vol G s ≤ vol G t := sum_le_sum_of_subset h
 
-theorem vol_univ_le_max (s : Finset V) : vol G univ ≤ 2 * max (vol G s) (vol G sᶜ) := by
+theorem vol_univ_le_two_mul_max (s : Finset V) : vol G univ ≤ 2 * max (vol G s) (vol G sᶜ) := by
   cases max_cases (vol G s) (vol G sᶜ) with
   | inl h₁ => rw [h₁.1, vol_univ G s, two_mul]; rel [h₁.2]
   | inr h₂ => rw [h₂.1, vol_univ G s, two_mul]; rel [h₂.2]

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.6.24)  27 JUN 2024 23:39
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.6.24)  28 JUN 2024 17:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -638,7 +638,7 @@ Package rerunfilecheck Info: File `print.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  16844 strings out of 474256
- 309954 string characters out of 5742727
+ 309962 string characters out of 5742727
  1951557 words of memory out of 5000000
  39294 multiletter control sequences out of 15000+600000
  563456 words of font info for 87 fonts, out of 8000000 for 9000

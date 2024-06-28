@@ -32,7 +32,7 @@ def minConductance : NNReal :=
 
 variable {G : SimpleGraph V} [DecidableRel G.Adj]
 
-theorem minConductance_eq_zero_from_degree_zero {v : V} (hd : G.degree v = 0) (hc : 1 < Fintype.card V) :
+theorem minConductance_eq_zero_of_degree_zero {v : V} (hd : G.degree v = 0) (hc : 1 < Fintype.card V) :
     minConductance G = 0 := by
   unfold minConductance
   simp

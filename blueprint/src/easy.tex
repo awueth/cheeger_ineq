@@ -53,7 +53,7 @@ The rayleigh quotient \( R_G(g_S) \) has the following upper bound:
 
 \begin{lemma}
   \label{lem:rayleigh_of_g}
-  \lean{R_g_le_conductance}
+  \lean{R_g_le_two_mul_conductance}
   \leanok
   \uses{def:g, def:conductance}
   For any subset \( S \) of \( V \) it holds that
@@ -63,7 +63,7 @@ The rayleigh quotient \( R_G(g_S) \) has the following upper bound:
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:vol_univ_le_max}
+  \uses{lem:vol_univ_le_two_mul_max}
   For the numerator of \( R_G (g_S) \) we have
   \[
     \sum_{u \sim v} (g_S(u) - g_S(v))^2 = 2 \cdot \vol(G)^2 \cdot | \partial S |,
