@@ -211,12 +211,14 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
        gcongr;
        rw [Pi.posPart_apply, Pi.negPart_apply];
        exact sub_sq_le_sq_add_sq (posPart_nonneg g _) (negPart_nonneg g _);
-
   calc
-    _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2) + ∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, ((g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, g⁺ i ^ 2 * G'.degree i + 2 * ∑ i, g⁻ i ^ 2 * G'.degree i) := by apply min_le_mediant'; repeat positivity;
-    _ = (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by simp_rw [← mul_add, ← sum_add_distrib, add_mul];
-    _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by gcongr; simp_rw [h1]
-    _ ≤ (∑ (i : Fin (n+1)) (j : Fin (n+1)) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
+    _ ≤ (∑ (i) (j) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2) + ∑ (i) (j) with G'.Adj i j, ((g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, g⁺ i ^ 2 * G'.degree i + 2 * ∑ i, g⁻ i ^ 2 * G'.degree i) := by
+      apply min_le_mediant'; repeat positivity;
+    _ = (∑ (i) (j) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
+      simp_rw [← mul_add, ← sum_add_distrib, add_mul];
+    _ ≤ (∑ (i) (j) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
+      gcongr; simp_rw [h1]
+    _ ≤ (∑ (i) (j) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
 lemma todo {f : Fin (n+1) → ℝ} (h0 : f n = 0) :

@@ -12,7 +12,7 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 noncomputable section
 
-abbrev R (f : V → ℝ) : ℝ := (∑ (u : V) (v : V) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v)
+abbrev R (f : V → ℝ) : ℝ := (∑ (u) (v) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v)
 
 theorem asdf (f : V → ℝ) : R G f = f ⬝ᵥ G.lapMatrix ℝ *ᵥ f / f ⬝ᵥ G.degMatrix ℝ *ᵥ f := by
   rw [R, dotProduct_mulVec_lapMatrix_new, dotProduct_mulVec_degMatrix_new, div_div]

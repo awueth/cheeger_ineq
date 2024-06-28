@@ -28,7 +28,7 @@ theorem conductance_le_one (s : Finset V) : |∂ G s| / min (vol G s) (vol G s�
     simp
 
 def minConductance : NNReal :=
-  (Finset.powerset (Finset.univ : Finset V)).inf' (Finset.powerset_nonempty Finset.univ) (conductance G)
+  (Finset.univ (α := V)).powerset.inf' (Finset.univ.powerset_nonempty) (conductance G)
 
 variable {G : SimpleGraph V} [DecidableRel G.Adj]
 
