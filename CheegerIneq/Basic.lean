@@ -40,7 +40,7 @@ theorem R_g (s : Finset V) : R G (g G s) = (vol G univ : ℝ) * ↑|∂ G s| / (
         = (if (x ∈ s ×ˢ sᶜ) ∨ (x ∈ sᶜ ×ˢ s) then 1 else 0) := by aesop
     conv in fun _ ↦ (_ - _) ^ 2 => intro x; rw [h, ite_or]; rfl; tactic => aesop
     simp_rw [sum_add_distrib, sum_boole]
-    repeat rw [Finset.filter_comm, filter_univ_mem]
+    repeat rw [filter_comm, filter_univ_mem]
     rw [← Rel.interedges, ← Rel.interedges, Rel.card_interedges_comm (G.symm) sᶜ s]
     ring
   have h_denom : ∑ v, (g G s v) ^ (2 : ℕ) * G.degree v = (vol G univ) * (vol G s) * (vol G sᶜ) := by
@@ -71,7 +71,8 @@ theorem R_g_le_conductance (s : Finset V) : R G (g G s) ≤  2 * (conductance G 
       · rw [← Nat.cast_min]
         exact conductance_le_one G s
 
-def fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} :=
+def fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) :
+    {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} :=
   ⟨fun v ↦ if v = v₀ then 1 else 0, ⟨by simp [h₀], by rw [Function.ne_iff]; use v₀; simp⟩⟩
 
 theorem R_fun_of_deg_zero {G : SimpleGraph V} [DecidableRel G.Adj] {v₀ : V} (h₀ : G.degree v₀ = 0) : R G (fun_of_deg_zero h₀) = 0 := by
@@ -111,18 +112,18 @@ theorem fBddBelow (hV : Nonempty V) :
   simp_rw [Set.range_const, bddBelow_singleton]
 
 theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
-  obtain ⟨s, _, h⟩ := Finset.exists_mem_eq_inf' (Finset.powerset_nonempty univ) (conductance G)
+  obtain ⟨s, _, h⟩ := exists_mem_eq_inf' (univ.powerset_nonempty) (conductance G)
   rw [minConductance, h]
-  by_cases hs : s.Nonempty ∧ s ⊂ Finset.univ; swap; simp [conductance, hs, gap_le_two]
+  by_cases hs : s.Nonempty ∧ s ⊂ univ; swap; simp [conductance, hs, gap_le_two]
   obtain ⟨u, hu⟩ := hs.1
   have hV : Nonempty V := Nonempty.intro u
   by_cases hd : ∀ v, 0 < G.degree v;
   · have hg : ∑ v, g G s v * G.degree v = 0 ∧ g G s ≠ 0 := by
-      obtain ⟨v, hv⟩ := Finset.exists_not_mem_of_lt hs.2
+      obtain ⟨v, hv⟩ := exists_not_mem_of_lt hs.2
       exact ⟨sum_g_mul_degree_eq_zero G s, g_ne_zero G hu hv (hd v)⟩
     calc
       gap G ≤ R G (g G s) := by rw [gap]; apply csInf_le (fBddBelow G hV) (Set.mem_range_self ⟨g G s, hg⟩);
-      _ ≤ 2 * (conductance G s) := by simp_rw [R_g_le_conductance G s]
+      _ ≤ 2 * (conductance G s) := R_g_le_conductance G s
   · suffices h0 : gap G = 0 by rw [h0]; positivity
     simp_rw [not_forall, not_lt, nonpos_iff_eq_zero] at hd
     obtain ⟨v0, hv0⟩ := hd
@@ -224,14 +225,14 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
 lemma todo {f : Fin (n+1) → ℝ} (h0 : f n = 0) :
     ∑ i ∈ range (n + 1), f i * (G'.degree i : ℝ) = ∑ i ∈ range n, (f i - f (i + 1)) * vol G' (sweep i) := by
   conv_lhs => arg 2; intro i; rw [← smul_eq_mul]
-  rw [Finset.sum_range_by_parts, add_tsub_cancel_right, h0, zero_smul, zero_sub, neg_eq_neg_one_mul, mul_sum]
+  rw [sum_range_by_parts, add_tsub_cancel_right, h0, zero_smul, zero_sub, neg_eq_neg_one_mul, mul_sum]
   simp_rw [neg_one_mul, smul_eq_mul, ← neg_mul, neg_sub, Nat.cast_add, Nat.cast_one]
   congr
   funext j
   congr
   unfold vol
   rw [Nat.cast_sum]
-  apply Finset.sum_bij' (fun (a : ℕ) (ha : a ∈ range (j + 1)) ↦ (⟨a, sorry⟩ : Fin (n + 1))) (fun (a : Fin (n + 1)) (ha : a ∈ sweep ↑j) => a.val)
+  apply sum_bij' (fun (a : ℕ) (ha : a ∈ range (j + 1)) ↦ (⟨a, sorry⟩ : Fin (n + 1))) (fun (a : Fin (n + 1)) (ha : a ∈ sweep ↑j) => a.val)
   all_goals sorry
 
 lemma minSweepConductance_sq_div_two_le_gap {f : Fin (n+1) → ℝ} (hf : Monotone f)
@@ -265,21 +266,19 @@ instance instDecidableRelFinAdj : DecidableRel (G.overFin hc).Adj := by
 -- If n = 0, then minConductance = 1 and gap = 0.
 -- maybe replace hn by Nontrivial V
 theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
-  rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
-  suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' from
-    this (G.overFin hc) (instDecidableRelFinAdj G hc)
+  suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' by
+    rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
+    exact this (G.overFin hc) (instDecidableRelFinAdj G hc)
   intro G' _
   apply le_ciInf
   intro f
-  wlog h : Monotone f.1 generalizing G' with H
+  wlog h : Monotone f.1 generalizing G'
   · let s := Tuple.sort f.1
     let e := SimpleGraph.Iso.map s.symm G'
     rw [minConductance_equiv e.symm, ← extracted e.symm]
-    apply H (G'.map s.symm.toEmbedding) _ (myEquiv e.symm f)
+    apply this (G'.map s.symm.toEmbedding) _ (myEquiv e.symm f)
     simp_rw [myEquiv, RelIso.coe_fn_toEquiv, Equiv.coe_fn_mk, e]
-    have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by
-      funext i
-      simp
+    have hsymm : (SimpleGraph.Iso.map (Equiv.symm s) G').symm = ⇑s := by funext i; simp
     rw [hsymm]
     exact Tuple.monotone_sort f.1
   · by_cases hd : ∀ v, 0 < G'.degree v
