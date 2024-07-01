@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1719589577.82514 "print.tex" "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.pdf" "print" 1719589579.06167 0
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduction.aux" 1719589578.59405 1106 7b47f8f6e0a03ca625d1cdb80584e115 "pdflatex"
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux" 1719589578.96976 2152 6b6a8af253e15b36ce08c65baeba718b "pdflatex"
-  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.out" 1719589578.97082 855 cd20732fb130813da3e015412d392bd0 "pdflatex"
+["pdflatex"] 1719790150.48587 "print.tex" "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.pdf" "print" 1719790152.25851 0
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduction.aux" 1719790151.67639 1106 7b47f8f6e0a03ca625d1cdb80584e115 "pdflatex"
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux" 1719790152.11821 2164 c936e6b6c6f9bfa49639d828ee15a1f0 "pdflatex"
+  "/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.out" 1719790152.11975 855 cd20732fb130813da3e015412d392bd0 "pdflatex"
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -86,9 +86,9 @@
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
   "content.tex" 1718209375.61659 452 8f421ef686596ac4e1a54a2bd331a19b ""
   "easy.tex" 1719589512.58121 4687 d629282eb5a39d5976a8a7d3c506a532 ""
-  "hard.tex" 1719589572.72552 6649 e0d885b199ea570731da0816dc312a79 ""
+  "hard.tex" 1719790146.06456 10120 a13d32d59876425afe1be27ae33c50fc ""
   "introduction.tex" 1718320693.21668 4069 9684932ba25f9a0494f91a05677aa01e ""
-  "macros/common.tex" 1715292200.50657 503 8def3244c6031ed810f09aa00c79aaa0 ""
+  "macros/common.tex" 1719790053.63545 700 4cb6fdf6662f6b417db14615810a8615 ""
   "macros/print.tex" 1715292200.50671 1076 b3ab24c86b26748df4531fb4d89b1a83 ""
   "preliminaries.tex" 1719589291.41437 3158 de6d420bf4f3afe4b800845a1f5bf973 ""
   "print.tex" 1715292200.50703 1136 a55020de533ba315ebecb31d2795e6a6 ""

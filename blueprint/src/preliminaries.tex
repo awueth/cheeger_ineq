@@ -1,16 +1,17 @@
 \chapter{Preliminaries}
 
-Let \( G \) be a simple graph on a finite vertex type \( V \).
+From now on let \( G \) be a simple graph on finite vertex set \( V \), or formaly a simple graph \leaninline{G} on a vertex fintype \leaninline{V}. Furthermore let \( S \subseteq V \) be a set of vertices.
 
 \begin{definition}
   \label{def:vol}
   \lean{vol}
   \leanok
-  The volume of a subset \( S \subseteq V \) is
-  \[
-    \vol(S) = \sum_{v \in S} d_v.
-  \]
-\end{definition}
+  The volume of \( S \) is defined as
+    \[
+      \vol(S) = \sum_{v \in V} d(v),
+    \]
+    where \( d(v) \) denotes the degree of the vertex \( v \).
+  \end{definition}
 
 \begin{lemma}
   \label{lem:vol_univ_le_two_mul_max}
@@ -43,12 +44,12 @@ Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of ed
   \lean{conductance}
   \leanok
   \uses{def:vol}
-  The conductance \( \varphi(S) \) of a proper subset \( \varnothing \subset S \subset V \) is defined to be
+  In case \( S \) is a nonempty \emph{proper} subset of \( V \), we define the conductance to be
   \[
     \varphi(S) = \frac{|\partial S|}{\min\{ \vol(S), \vol(S^c) \}}.
   \]
-  If \( \vol(S) = 0 \) or \( \vol(S^c) = 0 \) also \( |\partial S| = 0 \) and we define \( \varphi(S) = 0 \).
-  Finally we let the conductance of \( \varnothing \) and \( V \) be one. 
+  If \( \vol(S) = 0 \) or \( \vol(S^c) = 0 \) also \( |\partial S| = 0 \), and we define \( \varphi(S) = 0 \).
+  Finally, we let the conductance of \( \varnothing \) and \( V \) be one.
 \end{definition}
 
 \begin{proposition}
@@ -84,8 +85,11 @@ Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of ed
 \end{definition}
 
 \begin{definition}
+  \label{def:rayleigh}
+  \lean{R}
+  \leanok
   \[
-    R_G(f) := \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d_v}
+    R_G(f) := \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d(v)}
   \]
 \end{definition}
 
@@ -100,14 +104,36 @@ Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of ed
   where the infimum ranges over all nonzero functions \( f : V \to \mathbb{R} \) with \( \sum_v f(v) d_v = 0 \).
 \end{definition}
 
-\begin{proposition}
+Chung calls the fraction on the right-hand side the Rayleigh quotient of the normalised graph laplacian \cite{chungspectral}, we will just call it the \emph{Rayleigh quotient} and denote it by \( R_{G}(f) \). 
+
+Whenever we write \( \sum_{u \sim v } F(u, v) \) we mean \( \sum_{u, v \in V} 1_{u \sim v} F(u, v) \),
+where \( 1_{u \sim v} \) is one if \( u \) and \( v \) are adjacent and zero otherwise. 
+Therefore, every pair of adjacent vertices appears twice in the sum, 
+this is the reason for the factor two in the denominator of the definition of the spectral gap.
+This notation is different from the one used by Chung \cite{chungspectral}, where \( \sum_{u \sim v } F(u, v) \) stands for \( \sum_{u, v} 1_{u \sim v, u < v} F(u, v) \) and an order on the vertices is implicitly assumed. We don't use this definition since we want to avoid choosing an order on \( V \). 
+
+\begin{theorem}
   \label{prop:gap_le_two}
   \lean{gap_le_two}
+  \uses{def:gap}
+  \leanok
   \( \lambda_G \leq 2 \)
-\end{proposition}
-\begin{proof}
-  TODO, main ingredient:
+\end{theorem}
+
+\begin{theorem}[Cheegers Inequality]
+  \label{thm:Cheegers Inequality}
+  \uses{thm:cheeger_easy, thm:cheeger_hard}
+  For any graph \( G \) on at least two vertices
   \[
-    \sum_{u \sim v} (f(u) \pm f(v))^2 = 2 \sum_{v} f(v)^2 \pm 2 \sum_{u \sim v} f(u) f(v).
+    \lambda_G / 2 \leq h_G \leq \sqrt{2 \lambda_G}.
   \]
-\end{proof}
+  \end{theorem}
+  
+  The assumption that \( G \) has at least two vertices is actualy only necessary for the second inequality. The reason is that if \( G \) has only one vertex then any function on the vertex set has vanishing Rayleigh quotient, hence \( \lambda_{G} = 0 \). However the way we defined conductance we have \( h_{G} = 1 \) and the theorem fails.
+  
+  We divide the proof of Cheeger's inequality into two parts: 
+  \begin{enumerate}
+      \item \( \lambda_G \leq 2 h_G \), which is often referred to as the easy inequality, and
+      \item \( h_G^2 / 2 \leq \lambda_G \), which is known as the hard inequality and requires significantly more effort.
+  \end{enumerate}
+  

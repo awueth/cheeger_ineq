@@ -4,6 +4,7 @@ cut_compl
 conductance
 conductance_le_one
 minConductance
+R
 gap
 gap_le_two
 g

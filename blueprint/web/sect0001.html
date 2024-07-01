@@ -12,8 +12,8 @@
 <meta name="generator" content="plasTeX" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Introduction</title>
-<link rel="next" href="sect0002.html" title="Preliminaries" />
+<title>Preliminaries</title>
+<link rel="next" href="sect0002.html" title="Upper bound of spectral gap" />
 <link rel="prev" href="index.html" title="Formalising Cheeger’s inequality" />
 <link rel="up" href="index.html" title="Formalising Cheeger’s inequality" />
 <link rel="stylesheet" href="styles/theme-white.css" />
@@ -33,26 +33,13 @@
 <nav class="toc">
 <ul class="sub-toc-0">
 <li class=" active current">
-  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
-  <span class="expand-toc">▼</span>
-  <ul class="sub-toc-1 active">
-     <li class="">
-  <a href="sect0001.html#a0000000011"><span class="toc_ref">1.1</span> <span class="toc_entry">Easy Inequality</span></a>
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">Preliminaries</span></a>
  </li>
 <li class="">
-  <a href="sect0001.html#a0000000012"><span class="toc_ref">1.2</span> <span class="toc_entry">Hard Inequality</span></a>
- </li>
-
-  </ul>
+  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
  </li>
 <li class="">
-  <a href="sect0002.html"><span class="toc_ref">2</span> <span class="toc_entry">Preliminaries</span></a>
- </li>
-<li class="">
-  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Upper bound of spectral gap</span></a>
- </li>
-<li class="">
-  <a href="sect0004.html"><span class="toc_ref">4</span> <span class="toc_entry">Lower bound of spectral gap</span></a>
+  <a href="sect0003.html"><span class="toc_ref">3</span> <span class="toc_entry">Lower bound of spectral gap</span></a>
  </li>
 <li ><a href="dep_graph_document.html">Dependency graph</a></li>
 </ul>
@@ -63,50 +50,623 @@
 
 
 <div class="main-text">
-<h1 id="a0000000002">1 Introduction</h1>
-<p>This introduction will cover the mathematical background of the project, provide the essential definitions and theorems, and give an overview of the proof approach. The details of the proof as they are needed for the formalisation, will be discussed in the following chapters. </p>
-<p>We follow Chungs proof of the Cheeger inequality TODO CITE </p>
-<p>Throughout this document, let \( G \) be a simple graph on a finite vertex type \( V \). The problem we are intereseted in, is to partition the graph \( G \) into two sets \( S \) and \( S^c \) of roughly equal volume, with few edges between them. By volume we mean the sum of the degrees of the vertices in the set, i.e. \( \operatorname{vol}(S) = \sum _{v \in S} d_v \). Cheeger’s constant \( h_G \) is a measure of how well a graph can be partitioned in this way. It is defined as </p>
-<div class="displaymath" id="a0000000006">
-  \[  h_G = \min _{S \subseteq V} \frac{|\partial S|}{\min \{ \operatorname{vol}(S), \operatorname{vol}(S^c)\} } = \min _{S \subseteq V} \varphi (S),  \]
-</div>
-<p> where \( |\partial S| \) is the number of edges between \( S \) and \( S^c \). The quantity \( \varphi \) is called the conductance of \( S \). </p>
-<p>Cheegers inequality relates the Cheeger constant \( h_G \) to the second smallest eigenvalue \( \lambda _G \) of the normalised graph Laplacian. It states that </p>
-<div class="displaymath" id="a0000000007">
-  \[  \lambda _G / 2 \leq h_G \leq \sqrt{2 \lambda _G}.  \]
-</div>
-<p>At the time of writing, mathlib does not feature ordered eigenvalues nor the Courant-Fischer theorem. We therefore use the following equivalent definition of the spectral gap \( \lambda _G \), which is more practical for our purposes: </p>
-<div class="displaymath" id="a0000000008">
-  \[  \lambda _G := \min _{f \neq 0, \sum _f f(v)d_v = 0} \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d_v}.  \]
-</div>
-<p>Whenever we frite \( \sum _{u \sim v } F(u, v) \) we mean \( \sum _{u, v \in V} 1_{u \sim v} F(u, v) \), where \( 1_{u \sim v} \) is one if \( u \) and \( v \) are adjacent and zero otherwise. Therefore every pair of adjacent vertices appears twice in the sum, that is the reason for the factor two in the denominator of the definition of the spectral gap. TODO: Mention that this is different from the way Chung does it. </p>
-<p>The succeding remark justifies our choice of the definition of the spectral gap. </p>
-<div class="remark_thmwrapper theorem-style-plain" id="a0000000009">
-  <div class="remark_thmheading">
-    <span class="remark_thmcaption">
-    Remark
+<h1 id="a0000000002">1 Preliminaries</h1>
+<p>From now on let \( G \) be a simple graph on finite vertex set \( V \), or formaly a simple graph G on a vertex fintype V. Furthermore let \( S \subseteq V \) be a set of vertices. </p>
+<div class="definition_thmwrapper theorem-style-plain" id="def:vol">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
     </span>
-    <span class="remark_thmlabel">1.1</span>
+    <span class="definition_thmlabel">1.1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#def:vol">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/vol" class="lean_decl">vol</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The volume of \( S \) is defined as </p>
+<div class="displaymath" id="a0000000005">
+  \[  \operatorname{vol}(S) = \sum _{v \in V} d(v),  \]
+</div>
+<p> where \( d(v) \) denotes the degree of the vertex \( v \). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:vol_univ_le_two_mul_max">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">1.2</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#lem:vol_univ_le_two_mul_max">#</a>
+    
+    <a class="icon proof" href="sect0001.html#a0000000006"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0001.html#def:vol">Definition 1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/vol_univ_le_two_mul_max" class="lean_decl">vol_univ_le_two_mul_max</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   \( \operatorname{vol}(G) \leq 2 \max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  \) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000006">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>We only show the theorem for the case \( \operatorname{vol}(S^c) \leq \operatorname{vol}(S) \). </p>
+<div class="displaymath" id="a0000000007">
+  \[  \operatorname{vol}(G) = \operatorname{vol}(S) + \operatorname{vol}(S^c) \leq 2 \operatorname{vol}(S) = 2 \max \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \} .  \]
+</div>
+
+  </div>
+</div>
+<p>Let \( S \) be a subset of \( V \). We denote by \(|\partial S|\) the number of edges with one vertex in \(S\) and the other in \(S^c\). </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:cut_compl">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#prop:cut_compl">#</a>
+    
+    <a class="icon proof" href="sect0001.html#a0000000008"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/cut_compl" class="lean_decl">cut_compl</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>  \( |\partial S^c| = |\partial S| \) </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000008">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Clear. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-plain" id="def:conductance">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.4</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#def:conductance">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0001.html#def:vol">Definition 1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/conductance" class="lean_decl">conductance</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   In case \( S \) is a nonempty <em>proper</em> subset of \( V \), we define the conductance to be </p>
+<div class="displaymath" id="a0000000009">
+  \[  \varphi (S) = \frac{|\partial S|}{\min \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \} }.  \]
+</div>
+<p> If \( \operatorname{vol}(S) = 0 \) or \( \operatorname{vol}(S^c) = 0 \) also \( |\partial S| = 0 \), and we define \( \varphi (S) = 0 \). Finally, we let the conductance of \( \varnothing \) and \( V \) be one. </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:conductance_le_one">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.5</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#prop:conductance_le_one">#</a>
+    
+    <a class="icon proof" href="sect0001.html#a0000000010"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0001.html#def:conductance">Definition 1.4</a></li>
+          
+          <li><a href="sect0001.html#prop:cut_compl">Proposition 1.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/conductance_le_one" class="lean_decl">conductance_le_one</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  
+<div class="displaymath" id="a0000000011">
+  \[  \varphi (S) \leq 1  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000010">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> We show that \( |\partial S| \leq \min \{  \operatorname{vol}(S), \operatorname{vol}(S^c) \}  \) Assume without loss of generality that \( \operatorname{vol}(S) \leq \operatorname{vol}(S^c) \). Otherwise replace \( S \) by \( S^c \) and use the fact that \( |\partial S^c| = |\partial S| \). We observe that every edge in \( \partial S \) increases the degree of one vertex in \( S \) by one and therefore contributes to the volume of \( S \), hence \( |\partial S| \leq \operatorname{vol}(S) \). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-plain" id="def:cheeger_constant">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.6</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#def:cheeger_constant">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0001.html#def:conductance">Definition 1.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/minConductance" class="lean_decl">minConductance</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   The cheeger constant \( h_G \) of the graph \( G \) is defined as </p>
+<div class="displaymath" id="a0000000012">
+  \[  h_G = \inf _{S \subseteq V} \varphi (S).  \]
+</div>
+<p> We remark that by defining the conductance of \( \varnothing \) and \( V \) as one, we get the property that \( h_G = 0 \) if and only if \( G \) is disconnected. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-plain" id="def:rayleigh">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.7</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#def:rayleigh">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/R" class="lean_decl">R</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  
+<div class="displaymath" id="a0000000013">
+  \[  R_G(f) := \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d(v)}  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-plain" id="def:gap">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.8</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#def:gap">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/gap" class="lean_decl">gap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  We define the spectral gap of \( G \) as </p>
+<div class="displaymath" id="a0000000014">
+  \[  \lambda _G = \inf _{f} R_G(f),  \]
+</div>
+<p> where the infimum ranges over all nonzero functions \( f : V \to \mathbb {R} \) with \( \sum _v f(v) d_v = 0 \). </p>
+
+  </div>
+</div>
+<p>Chung calls the fraction on the right-hand side the Rayleigh quotient of the normalised graph laplacian <span class="cite">
+	[
+</span>, we will just call it the <em>Rayleigh quotient</em> and denote it by \( R_{G}(f) \). </p>
+<p>Whenever we write \( \sum _{u \sim v } F(u, v) \) we mean \( \sum _{u, v \in V} 1_{u \sim v} F(u, v) \), where \( 1_{u \sim v} \) is one if \( u \) and \( v \) are adjacent and zero otherwise. Therefore, every pair of adjacent vertices appears twice in the sum, this is the reason for the factor two in the denominator of the definition of the spectral gap. This notation is different from the one used by Chung <span class="cite">
+	[
+</span>, where \( \sum _{u \sim v } F(u, v) \) stands for \( \sum _{u, v} 1_{u \sim v, u {\lt} v} F(u, v) \) and an order on the vertices is implicitly assumed. We don’t use this definition since we want to avoid choosing an order on \( V \). </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="prop:gap_le_two">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1.9</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0001.html#prop:gap_le_two">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0001.html#def:gap">Definition 1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://awueth.github.io/cheeger_ineq/docs/find/#doc/gap_le_two" class="lean_decl">gap_le_two</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   \( \lambda _G \leq 2 \) </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:Cheegers Inequality">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1.10</span>
+    <span class="theorem_thmtitle">Cheegers Inequality</span>
     <div class="thm_header_extras">
 
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0001.html#a0000000009">#</a>
+    <a class="icon proof" href="sect0001.html#thm:Cheegers Inequality">#</a>
     
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#thm:cheeger_easy">Theorem 2.7</a></li>
+          
+          <li><a href="sect0003.html#thm:cheeger_hard">Theorem 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
     
     
         </div>
   </div>
-  <div class="remark_thmcontent">
-  <p>Let \(D\) denote the degree matrix and \(L_G\) the Laplacian matrix of \(G\). Define the normalised Laplacian matrix to be \( \mathcal{L} = D^{-1/2} L_G D^{-1/2} \). Then the spectral gap \( \lambda _G \) is the second least eigenvalue of the normalised Laplacian matrix of \( G \). Indeed, </p>
-<div class="displaymath" id="a0000000010">
-  \begin{align*}  \lambda _G & = \inf _{f \neq 0, \sum _v f(v) d_v = 0} \frac{\sum _{u \sim v} (f(u) - f(v))^2}{2 \sum _{v} f(v) d_v} \\ & = \inf _{f \neq 0, Df \perp 1} \frac{f^T L_G f}{(D^{1/2}f)^T (D^{1/2}f)} \\ & = \inf _{f \neq 0, f \perp D1} \frac{(D^{1/2}f)^T \mathcal{L}_G (D^{1/2}f)}{(D^{1/2}f)^T (D^{1/2}f)} \\ & = \inf _{f \neq 0, f \perp D^{1/2}1} \frac{f^T \mathcal{L}_G f}{f^T f}, \end{align*}
+  <div class="theorem_thmcontent">
+  <p>   For any graph \( G \) on at least two vertices </p>
+<div class="displaymath" id="a0000000015">
+  \[  \lambda _G / 2 \leq h_G \leq \sqrt{2 \lambda _G}.  \]
 </div>
-<p> the claim follows from the fact that \( D^{1/2}1 \) is an eigenvector to the eigenvalue zero and from the Courant-Fischer theorem. </p>
 
   </div>
 </div>
+<p>The assumption that \( G \) has at least two vertices is actualy only necessary for the second inequality. The reason is that if \( G \) has only one vertex then any function on the vertex set has vanishing Rayleigh quotient, hence \( \lambda _{G} = 0 \). However the way we defined conductance we have \( h_{G} = 1 \) and the theorem fails. </p>
 <p>We divide the proof of Cheeger’s inequality into two parts: </p>
 <ol class="enumerate">
   <li><p>\( \lambda _G \leq 2 h_G \), which is often referred to as the easy inequality, and </p>
@@ -114,13 +674,6 @@
   <li><p>\( h_G^2 / 2 \leq \lambda _G \), which is known as the hard inequality and requires significantly more effort. </p>
 </li>
 </ol>
-<h1 id="a0000000011">1.1 Easy Inequality</h1>
-<p> TODO </p>
-<h1 id="a0000000012">1.2 Hard Inequality</h1>
-<p>Suppose \( G \) is a graph on \( n \) vertices. Using an eigenvector \( f : V \to \mathbb R \) corresponding to \( \lambda _G \), we order the vertices of \( G \) such that \( f(v_1) \leq f(v_1) \geq ... \geq f(v_{n}) \). Our goal is to find a set \( S \) with conductance \( \varphi (S) \leq \sqrt{2 \lambda _G} \). The trick is to restrict the search space to the sets of the form \( S_i = \{ v_1, ..., v_i\}  \), the so called sweep sets. It turns out that </p>
-<div class="displaymath" id="a0000000013">
-  \[  \alpha _G := \min _i \varphi (S_i) \leq \sqrt{2 \lambda _G}.  \]
-</div>
 
 </div> <!--main-text -->
 </div> <!-- content-wrapper -->
@@ -136,7 +689,7 @@
 </a>
   <a href="index.html" title="Formalising Cheeger’s inequality"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
 </a>
-  <a href="sect0002.html" title="Preliminaries"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+  <a href="sect0002.html" title="Upper bound of spectral gap"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
 </a>
 </nav>
 

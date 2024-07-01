@@ -63,7 +63,14 @@
 
 <div class="main-text">
 <h1 id="a0000000005">4 Lower bound of spectral gap</h1>
-<p>The proof of the hard inequality involves a lot of manipulation of sums. It is therefore helpful to assume that \( G \) is a graph over \( \{ 0,1,...,n+1\}  \). Let \( g : V \to \mathbb R \) be an eigenvector corresponding to \( \lambda _G \), i.e. \( R_G (g) = \lambda _G \). We can assume without loss of generality that \( g(0) \leq g(1) \geq ... \geq g(n) \), otherwise we relabel the vertices acordingly. </p>
+<p>Suppose \( G \) is a graph on \( n + 1 \) vertices \( v_{0}, \dots , v_{n} \), our goal is to find a set \( S \) with conductance \( \varphi (S) \leq \sqrt{2 \lambda _G} \). The trick is to take a function \( f : V \to \mathbb {R}\), order the vertices such that \( f(v_1) \leq f(v_0) \leq ... \leq f(v_{n}) \) and then restrict the search space to sets of the form \( S_i = \{ v_1, ..., v_i\}  \). We denote by \( \alpha \) the minimum of the conductance over the sweep sets </p>
+<div class="displaymath" id="a0000000038">
+  \[  \alpha := \min _{i} \phi (S_{i}).  \]
+</div>
+<p> Clearly \( h_{G} \leq \alpha \). It turns out that \( \alpha \leq \sqrt{2 R_{G}(f)} \). Since this holds for arbitrary nonzero functions \( f \) with \( \sum _{v} f(v)d(v) = 0 \), it also holds for the infimum over these functions, therefore </p>
+<div class="displaymath" id="a0000000039">
+  \[  h_{G} = \min _{S \subseteq V} \phi (S) \leq \alpha \leq \sqrt{2 \lambda _{G}}.  \]
+</div>
 <div class="theorem_thmwrapper theorem-style-plain" id="thm:cheeger_hard">
   <div class="theorem_thmheading">
     <span class="theorem_thmcaption">
@@ -78,7 +85,7 @@
 
     <a class="icon proof" href="sect0004.html#thm:cheeger_hard">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000041"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000040"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -130,13 +137,13 @@
   </div>
   <div class="theorem_thmcontent">
   
-<div class="displaymath" id="a0000000042">
+<div class="displaymath" id="a0000000041">
   \[  \frac{h_G^2}{2} \leq \lambda _G  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000041">
+<div class="proof_wrapper" id="a0000000040">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -145,7 +152,7 @@
   </div>
   <div class="proof_content">
   
-<div class="displaymath" id="a0000000043">
+<div class="displaymath" id="a0000000042">
   \[  \frac{h_G^2}{2} \leq \frac{\alpha _G^2}{2} \leq \lambda _G.  \]
 </div>
 
@@ -191,7 +198,7 @@
   </div>
   <div class="definition_thmcontent">
   
-<div class="displaymath" id="a0000000044">
+<div class="displaymath" id="a0000000043">
   \[  S_i := \{ 0,...,i\}   \]
 </div>
 
@@ -257,13 +264,12 @@
   </div>
   <div class="definition_thmcontent">
   
-<div class="displaymath" id="a0000000045">
+<div class="displaymath" id="a0000000044">
   \[  \alpha _G := \min _i \varphi (S_i)  \]
 </div>
 
   </div>
 </div>
-<p>TODO: explain why centering g is necessary. </p>
 <div class="definition_thmwrapper theorem-style-plain" id="def:centered">
   <div class="definition_thmheading">
     <span class="definition_thmcaption">
@@ -324,7 +330,7 @@
   </div>
   <div class="definition_thmcontent">
   <p>   Let \( r \) be the largest integer such that \( \operatorname{vol}(S_r) \leq \operatorname{vol}(S_r^c) \). Notice how such an integer always exists. Define \( f : \{ 0,...,n\}  \to \mathbb R\) by </p>
-<div class="displaymath" id="a0000000046">
+<div class="displaymath" id="a0000000045">
   \[  f(i) := g(i) - g(r),  \]
 </div>
 <p> and denote by \( f_+ \) and \( f_- \) the positive and negative part respectively. </p>
@@ -340,11 +346,38 @@
     <span class="lemma_thmlabel">4.5</span>
     <div class="thm_header_extras">
 
+    
+    ✓
         </div>
     <div class="thm_header_hidden_extras">
 
     <a class="icon proof" href="sect0004.html#lem:min_Rfp_Rfn_le_gap">#</a>
     
+    <a class="icon proof" href="sect0004.html#a0000000046"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def:gap">Definition 2.8</a></li>
+          
+          <li><a href="sect0004.html#def:centered">Definition 4.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
     
     
     <button class="modal lean">L∃∀N</button>
@@ -371,7 +404,22 @@
   <div class="lemma_thmcontent">
   
 <div class="displaymath" id="a0000000047">
-  \[  \min \{  R_G(f_-), R_G(f_+) \}  \leq \lambda _G .  \]
+  \[  \min \{  R_G(f_-), R_G(f_+) \}  \leq R_G(f) .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000046">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>Using the fact that \( \min \{  a/c, b/d \}  \leq (a+b) / (c+d) \), for any nonnegative real numbers \( a,b,c,d \): </p>
+<div class="displaymath" id="a0000000048">
+  \begin{align*}  R_G(f) &  =\frac{\sum _{i \sim j}(f(i)-f(j))^2}{2\sum _i f(i)^2 d(i)} \\ &  \geq \frac{\sum _{i \sim j}\left(f(i)-f(r)+f(r)-f(j)\right)^2}{2\sum _i\left(f(i)-f\left(r\right)\right)^2 d(i)} & &  \text{ using lemma } \ref{lem:shiftok} \\ &  =\frac{\sum _{i \sim j}(g(i)-g(j))^2}{\sum _i g(i)^2 d(i)} \\ &  \geq \frac{\sum _{i \sim j}\left(g_{+}(i)-g_{+}(j)\right)^2+\left(g_{-}(i)-g_{-}(j)\right)^2}{\sum _i\left(g_{+}(i)-g_{-}(i)\right)^2 d(i)} \\ &  \geq \frac{\sum _{i \sim j}\left(g_{+}(i)-g_{+}(j)\right)^2+\sum _{u \sim v}\left(g_{-}(i)-g_{-}(j)\right)^2}{2\sum _i g_{+}(i)^2d(i) + 2\sum _i g_{-}(i)^2 d(i)} . \end{align*}
 </div>
 
   </div>
@@ -390,7 +438,7 @@
 
     <a class="icon proof" href="sect0004.html#thm:alpha_squared_div_2_le_gap">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000048"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -409,10 +457,6 @@
           <li><a href="sect0004.html#def:minSweepConductance">Definition 4.3</a></li>
           
           <li><a href="sect0002.html#def:gap">Definition 2.8</a></li>
-          
-          <li><a href="sect0004.html#lem:sum_by_parts_pos">Lemma 4.7</a></li>
-          
-          <li><a href="sect0004.html#lem:sum_by_parts_neg">Lemma 4.8</a></li>
           
           <li><a href="sect0004.html#lem:alpha_mul_min_vol_le_cut">Lemma 4.10</a></li>
           
@@ -448,13 +492,13 @@
   </div>
   <div class="theorem_thmcontent">
   
-<div class="displaymath" id="a0000000049">
-  \[  \frac{\alpha ^2}{2} \leq \lambda _G  \]
+<div class="displaymath" id="a0000000050">
+  \[  \frac{\alpha ^2}{2} \leq R_G(f)  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000048">
+<div class="proof_wrapper" id="a0000000049">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -462,14 +506,16 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p> <a href="sect0004.html#lem:sum_by_parts_pos">4.7</a> </p>
-<div class="displaymath" id="a0000000050">
-  \begin{align*}  \frac{\alpha _G^2}{2} &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \operatorname{vol}(S_i^\pm )\right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} &  \ref{lem:sum_by_parts_pos} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-2}(f_\pm (i)^2-f_\pm (i+1)^2) \min \{ \operatorname{vol}S_i, \operatorname{vol}S_i^c\} \right)^2}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i=0}^{n-2}(f_\pm (i)^2-f_\pm (i+1)^2)|\partial (S_i)|\right)^2}{2\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  = \frac{\left(\sum _{i \sim j} f_\pm (i)^2-f_\pm (j)^2\right)^2}{2 \left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{i=0}^{n-1} f_\pm (i)^2 d_i\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)}{\left(\sum _{i=0}^{n-1}f_\pm (i)^2 d_i\right)\left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)} \\ &  =\frac{\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2}{\sum _{i=0}^{n-1} f_\pm (i)^2 d_i} \\ &  =R(f_\pm ) . \end{align*}
+  <p> ?? </p>
+<p>According to lemma <a href="sect0004.html#lem:min_Rfp_Rfn_le_gap">4.5</a> we have \( R_{G}(g_{-}) \leq R_{G}(f) \) or \( R_{G}(g_{+}) \leq R_{G}(f) \). We only present the proof here for the latter case as the proof for the first case is almost identical. Let us assume \( R_{G}(g_{+}) \leq R_{G}(f) \), we want to show that \( \alpha ^2 / 2 \leq R(g_{+}) \). We’ll list the computation steps here and then justify each one with its own lemma: </p>
+<div class="displaymath" id="a0000000051">
+  \begin{align*}  \frac{\alpha _G^2}{2} &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n} g_+(i)^2 d(i)\right)^2}{\left(\sum _{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2) \operatorname{vol}(S_i)\right)^2}{\left(\sum _{i=0}^{n} g_+(i)^2 d(i)\right)^2} &  \ref{lem:sum_by_parts} \\ &  =\frac{\alpha _G^2}{2} \frac{\left(\sum _{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2) \min \{ \operatorname{vol}(S_{i}), \operatorname{vol}(S_{i}^c)\} \right)^2}{\left(\sum _{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\ &  \leq \frac{\left(\sum _{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2)|\partial (S_i)|\right)^2}{2\left(\sum _{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\ &  = \frac{\left(\sum _{i \sim j, i{\lt}j} g_+(i)^2-g_+(j)^2\right)^2}{8 \left(\sum _{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\ &  \leq \frac{\left(\sum _{i \sim j}(g_+(i)+g_+(j))^2\right)\left(\sum _{i \sim j}(g_+(i)-g_+(j))^2\right)}{2 \left(\sum _{i=0}^{n}g_+(i)^2 d(i)\right)\left(\sum _{i \sim j}(g_+(i)+g_+(j))^2\right)} \\ &  =\frac{\sum _{i \sim j}(g_+(i)-g_+(j))^2}{2 \sum _{i=0}^{n} g_+(i)^2 d(i)} \\ &  =R(g_+). \end{align*}
 </div>
+<p>The above also holds for \( g_{-} \) if on the second line \( \operatorname{vol}(S_{i}) \) is replaced by \( \operatorname{vol}(S_{i}^c) \). </p>
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:sum_by_parts_pos">
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:sum_by_parts">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -480,9 +526,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0004.html#lem:sum_by_parts_pos">#</a>
+    <a class="icon proof" href="sect0004.html#lem:sum_by_parts">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000052"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -490,14 +536,15 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  
-<div class="displaymath" id="a0000000052">
-  \[  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum _{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i)  \]
+  <p> For any function \( f : \{  0,1,\dots ,n \}  \to \mathbb {R}\) with \( f(n) = 0 \) it holds that </p>
+<div class="displaymath" id="a0000000053">
+  \[  \sum _{i=0}^{n} f(i) d(i) = \sum _{i=0}^{n} (f(i)-f(i+1)) \operatorname{vol}(S_i).  \]
 </div>
+<p> If instead of \( f(n) = 0 \) we have \( f(0) = 0 \) the same holds with \( S_{i}^c \) instead of \( S_{i} \) in the right-hand sum. </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000051">
+<div class="proof_wrapper" id="a0000000052">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -505,13 +552,18 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <div class="displaymath" id="a0000000053">
-  \begin{align*}  \sum _{0 \leq i \leq n-1} f_{+}(i)^2 d_i & = f_+(n-1)^2 \sum _{0 \leq i \leq n-1} d_i - \sum _{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum _{0 \leq j \leq i} d_i \\ & = \sum _{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \operatorname{vol}(S_i) \end{align*}
+  <div class="displaymath" id="a0000000054">
+  \begin{align*}  \sum _{i=0}^{n} f(i) d(i) & = f(n) \sum _{i=0}^{n} d_i - \sum _{i=0}^{n-1} (f(i+1)-f(i)) \sum _{j=0}^{i} d(i) \\ & = f(n)\operatorname{vol}(G) - \sum _{i=0}^{n-1} (f(i+1)-f(i)) \operatorname{vol}(S_i). \end{align*}
 </div>
+<p> In case \( f(n) = 0 \) we are done. If instead \( f(0) = 0 \), we write \( f(n) \) as a telescoping sum \( f(n) = f(n) - f(0) = \sum _{i=0}^{n-1}f(i+1)-f(i) \), hence </p>
+<div class="displaymath" id="a0000000055">
+  \[  \sum _{i=0}^{n} f(i) d(i) = \sum _{i=0}^{n-1} (f(i)-f(i+1))(\operatorname{vol}(G)-\operatorname{vol}(S_i)).  \]
+</div>
+<p> This is exactly what we claimed since \( \operatorname{vol}(S_{i})^c = \operatorname{vol}(G) - \operatorname{vol}(S_{i}) \). </p>
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="lem:sum_by_parts_neg">
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:support">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -522,32 +574,7 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0004.html#lem:sum_by_parts_neg">#</a>
-    
-    
-    
-        </div>
-  </div>
-  <div class="lemma_thmcontent">
-  
-<div class="displaymath" id="a0000000054">
-  \[  \sum _{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum _{i=0}^{n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \operatorname{vol}(S_i^c)  \]
-</div>
-
-  </div>
-</div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000055">
-  <div class="lemma_thmheading">
-    <span class="lemma_thmcaption">
-    Lemma
-    </span>
-    <span class="lemma_thmlabel">4.9</span>
-    <div class="thm_header_extras">
-
-        </div>
-    <div class="thm_header_hidden_extras">
-
-    <a class="icon proof" href="sect0004.html#a0000000055">#</a>
+    <a class="icon proof" href="sect0004.html#lem:support">#</a>
     
     <a class="icon proof" href="sect0004.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
@@ -557,8 +584,9 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000057">
-  \begin{align*}  f_+(i) \operatorname{vol}(S_i) = f_+(i) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \}  \\ f_-(i) \operatorname{vol}(S_i^c) = f_-(i) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \}  \end{align*}
+  <p> For all \( i \in \{  0,1,\dots ,n \}  \), </p>
+<div class="displaymath" id="a0000000057">
+  \begin{align*}  g_+(i) \operatorname{vol}(S_i) & = g_+(i) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \}  \\ g_-(i) \operatorname{vol}(S_i^c) & = g_-(i) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \} . \end{align*}
 </div>
 
   </div>
@@ -571,10 +599,40 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <p>Using the monotonicity of \( g \), </p>
+  <p>Recall that \( r \) is the largest number such that \( \operatorname{vol}(S_{r}) \leq \operatorname{vol}(S_{r}^{c}) \). We claim that \( \operatorname{vol}(S_i) \leq \operatorname{vol}(S_i^c) \) if and only if \( i \leq r \). Using the claim and the monotonicity of \( f \) the lemma follows: </p>
 <div class="displaymath" id="a0000000058">
-  \begin{align*}  \operatorname{vol}(S_i^c) {\lt} \operatorname{vol}(S_i) \implies i \geq r \implies g(i) - g(r) \leq 0 \implies f_+(i) = 0 \\ \operatorname{vol}(S_i) \leq \operatorname{vol}(S_i^c) \implies i \leq r \implies g(i) - g(r) \geq 0 \implies f_-(i) = 0. \end{align*}
+  \begin{align*}  \operatorname{vol}(S_i^c) \leq \operatorname{vol}(S_i) \implies r \leq i \implies f(r) - f(i) \leq 0 \implies g_+(i) = 0 \\ \operatorname{vol}(S_i) \leq \operatorname{vol}(S_i^c) \implies i \leq r \implies f(r) - f(i) \geq 0 \implies g_-(i) = 0. \end{align*}
 </div>
+<p><em>Proof of claim:</em> If \( \operatorname{vol}(S_i) \leq \operatorname{vol}(S_i^c) \) then \( i \leq r \) by definition of \( r \). Assume that \( i \leq r \), by monotonicity of \( \operatorname{vol}\) we have \( \operatorname{vol}(S_{i}) \leq \operatorname{vol}(S_{r}) \) and \( \operatorname{vol}(S_{r}^{c}) \leq \operatorname{vol}(S_{i}^{c}) \). Together with the definition of \( r \) this implies \( \operatorname{vol}(S_{i}) \leq \operatorname{vol}(S_{r}) \leq \operatorname{vol}(S_{r}^{c}) \leq \operatorname{vol}(S_{i}^{c}) \). </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-plain" id="a0000000059">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">4.9</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#a0000000059">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>Lemma <a href="sect0004.html#lem:support">4.8</a> does not prove </p>
+<div class="displaymath" id="a0000000060">
+  \begin{align*}  g_+(i+1) \operatorname{vol}(S_i) = g_+(i+1) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \}  \\ g_-(i+1) \operatorname{vol}(S_i^c) = g_-(i+1) \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i)^c \} . \end{align*}
+</div>
+<p> For the positive part that is no problem since if \( r \leq i \) also \( r \leq i + 1 \) and thus the same argument as before applies. For the negative part however we have the problem that \( \operatorname{vol}(S_r) \leq \operatorname{vol}(S_r^c) \) but \( g_{-}(r+1) = f(r) - f(r+1) \) can only be nonnegative if \( f(r) = f(r+1) \). </p>
+<p>Chung avoids working with \( g_{-} \) all together by assuming without loss of generality that \( R_{G}(g_{+}) \leq R_{G}(g_{-}) \) <span class="cite">
+	[
+</span>. It is not clear to us how this is justified. </p>
 
   </div>
 </div>
@@ -591,7 +649,7 @@
 
     <a class="icon proof" href="sect0004.html#lem:alpha_mul_min_vol_le_cut">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -599,14 +657,11 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  
-<div class="displaymath" id="a0000000060">
-  \[  \alpha _G \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  \leq |\partial (S_i)|  \]
-</div>
+  <p> \(\alpha _G \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  \leq |\partial (S_i)|\) for any \( i \). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000059">
+<div class="proof_wrapper" id="a0000000061">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -614,13 +669,13 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <div class="displaymath" id="a0000000061">
+  <div class="displaymath" id="a0000000062">
   \begin{align*}  \alpha _G \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  & = \min _j \frac{|\partial S_j|}{\min \{  \operatorname{vol}(S_j), \operatorname{vol}(S_j^c) \} } \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \}  \\ & \leq \frac{|\partial S_i|}{\min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \} } \min \{  \operatorname{vol}(S_i), \operatorname{vol}(S_i^c) \} . \end{align*}
 </div>
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000062">
+<div class="lemma_thmwrapper theorem-style-plain" id="a0000000063">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -631,9 +686,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0004.html#a0000000062">#</a>
+    <a class="icon proof" href="sect0004.html#a0000000063">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -641,14 +696,14 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <p>For any \( f : V \to \mathbb {R} \), </p>
-<div class="displaymath" id="a0000000064">
-  \begin{align*}  \sum _{i=0}^{n-2}(f(i)^2-f(i+1)^2)|\partial (S_i)| = \sum _{i \sim j} f(i)^2-f(j)^2 \end{align*}
+  <p>For any function \( f : \{  1,\dots ,n \}  \to \mathbb {R} \), </p>
+<div class="displaymath" id="a0000000065">
+  \begin{align*}  \sum _{i=0}^{n-1}(f(i)^2-f(i+1)^2)|\partial (S_i)| = \sum _{i \sim j} f(i)^2-f(j)^2 \end{align*}
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000063">
+<div class="proof_wrapper" id="a0000000064">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -656,13 +711,13 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <div class="displaymath" id="a0000000065">
-  \begin{align*}  \sum _{i=0}^{n-2}(f(i)-f(i+1))|\partial (S_i)| & = \sum _{i=0}^{n-2}(f(i)-f(i+1)) \sum _{0 \leq j \leq i} \sum _{i {\lt} k \leq n-1} 1_{j \sim k} \\ & = \sum _{j=0}^{n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} \sum _{j \leq i {\lt} k} (f(i)-f(i+1)) \\ & = \sum _{j=0}^{n-2} \sum _{j {\lt} k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\ & = \sum _{i \sim j} (f(i)-f(j)) \end{align*}
+  <div class="displaymath" id="a0000000066">
+  \begin{align*}  \sum _{i=0}^{n-1}(f(i)-f(i+1))|\partial (S_i)| & = \sum _{i=0}^{n-1}(f(i)-f(i+1)) \sum _{j=0}^{i} \sum _{k=i+1}^{n} 1_{j \sim k} \\ & = \sum _{j=0}^{n-1} \sum _{k=j+1}^{n} 1_{j \sim k} \sum _{i=j}^{k-1} (f(i)-f(i+1)) \\ & = \sum _{j=0}^{n-1} \sum _{k=j+1}^{n} 1_{j \sim k} (f(j)-f(k)) \\ & = \sum _{i \sim j, i{\lt}j} (f(i)-f(j)) \end{align*}
 </div>
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000066">
+<div class="lemma_thmwrapper theorem-style-plain" id="a0000000067">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -673,20 +728,44 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0004.html#a0000000066">#</a>
+    <a class="icon proof" href="sect0004.html#a0000000067">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
     
     
     
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000067">
-  \[  \left(\sum _{i \sim j} f_\pm (i)^2-f_\pm (j)^2\right)^2 \leq 2 \left(\sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2\right)\left(\sum _{i \sim j}(f_\pm (i)-f_\pm (j))^2\right)  \]
+  <p>For any function \( f : \{  1,\dots ,n \}  \to \mathbb {R} \), </p>
+<div class="displaymath" id="a0000000069">
+  \[  \left(\sum _{i \sim j, i{\lt}j} f(i)^2-f(j)^2\right)^2 \leq \frac12 \left(\sum _{i \sim j}\left(f(i)+f(j)\right)^2\right)\left(\sum _{i \sim j}\left(f(i)-f(j)\right)^2\right)  \]
 </div>
 
   </div>
 </div>
-<div class="lemma_thmwrapper theorem-style-plain" id="a0000000068">
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>This is an application of the Cauchy-Schwarz inequality to the matrices \( X(i,j) = 1_{i \sim j}(f(i) + f(j)) \) and \( Y(i,j) = 1_{i \sim j, i{\lt}j}(f(i) - f(j)) \). Their Frobenius inner product is </p>
+<div class="displaymath" id="a0000000070">
+  \begin{align*}  \langle X, Y\rangle _{F} & = \sum _{i, j} X^T(i, j) Y(i, j) \\ & = \sum _{i, j} 1_{i \sim j, i{\lt}j}(f(i)+f(j))(f_{+}(i)-f(j)) \\ & = \sum _{i \sim j, i{\lt}j} f(i)^2-f(j)^2 . \end{align*}
+</div>
+<p>The Frobenius norm of \( X \) is </p>
+<div class="displaymath" id="a0000000071">
+  \[  \| X\| _F^2 = \sum _{i, j} X(i, j)^2 = \sum _{i, j} 1_{i \sim j}\left(f(i)+f(j)\right)^2 = \sum _{i \sim j}\left(f(i)+f(j)\right)^2.  \]
+</div>
+<p> Analogously for \( Y \) we have \( \| Y\| _F^2 = \frac{1}{2} \sum _{i \sim j}\left(f(i)-f(j)\right)^2 \). The lemma follows from the Cauchy-Schwarz inequality \( \langle X, Y\rangle _{F}^2 \leq \| X\| _F^2\| Y\| _F^2 \). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="a0000000072">
   <div class="lemma_thmheading">
     <span class="lemma_thmcaption">
     Lemma
@@ -697,9 +776,9 @@
         </div>
     <div class="thm_header_hidden_extras">
 
-    <a class="icon proof" href="sect0004.html#a0000000068">#</a>
+    <a class="icon proof" href="sect0004.html#a0000000072">#</a>
     
-    <a class="icon proof" href="sect0004.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+    <a class="icon proof" href="sect0004.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
 </a>
     
     
@@ -707,13 +786,14 @@
         </div>
   </div>
   <div class="lemma_thmcontent">
-  <div class="displaymath" id="a0000000070">
-  \[  \sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2 \leq \sum _{0 \leq i \leq n-1} f_\pm (i)^2 d_i  \]
+  <p>For any function \( f : \{  1,\dots ,n \}  \to \mathbb {R} \), </p>
+<div class="displaymath" id="a0000000074">
+  \[  \sum _{i \sim j}(f(i)+f(j))^2 \leq 4 \sum _{i=0}^{n} f(i)^2 d_i  \]
 </div>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000069">
+<div class="proof_wrapper" id="a0000000073">
   <div class="proof_heading">
     <span class="proof_caption">
     Proof
@@ -721,8 +801,9 @@
     <span class="expand-proof">▶</span>
   </div>
   <div class="proof_content">
-  <div class="displaymath" id="a0000000071">
-  \begin{align*}  \sum _{i \sim j}(f_\pm (i)+f_\pm (j))^2 & \leq \sum _{i \sim j}(2 f_\pm (i)^2 + 2 f_\pm (j)^2) \\ & = 2 \sum _{i=0}^{n-1} \sum _{j=i}^{n-1} 1_{i \sim j} (f_\pm (i)^2 + f_\pm (j)^2) \\ & = \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} (f_\pm (i)^2 + f_\pm (j)^2) \\ & = \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} f_\pm (i)^2 + \sum _{i=0}^{n-1} \sum _{j=0}^{n-1} 1_{i \sim j} f_\pm (j)^2 \\ & = 2\sum _{i=0}^{n-1} f_\pm (i)^2 d_i \end{align*}
+  <p>Using the theorem add_sq_le which states that \( (a + b) ^2 ≤ 2 * (a ^2 + b ^2) \) for any \(a, b\) in a ring: </p>
+<div class="displaymath" id="a0000000075">
+  \begin{align*}  \sum _{i \sim j}(f(i)+f(j))^2 & \leq \sum _{i \sim j}2(f(i)^2 + f(j)^2) \\ & = 2 \sum _{i=0}^{n} \sum _{j=0}^{n} 1_{i \sim j} (f(i)^2 + f(j)^2) \\ & = 2 \sum _{i=0}^{n} f(i)^{2} \sum _{j=0}^{n} 1_{i \sim j} + 2 \sum _{j=0}^{n} f(j)^{2} \sum _{i=0}^{n} 1_{i \sim j} \\ & = 4 \sum _{i=0}^{n-1} f(i)^2 d(i). \end{align*}
 </div>
 
   </div>

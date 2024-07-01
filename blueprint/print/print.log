@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.6.24)  28 JUN 2024 17:46
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.6.24)  1 JUL 2024 01:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -730,11 +730,36 @@ Chapter 4.
 
 ]
 
+LaTeX Warning: Reference `lem:sum_by_parts_pos' on page 8 undefined on input li
+ne 89.
+
+
+LaTeX Warning: Reference `lem:sum_by_parts_neg' on page 8 undefined on input li
+ne 89.
+
+
+LaTeX Warning: Reference `lem:sum_by_parts_pos' on page 8 undefined on input li
+ne 90.
+
+
+
 [8]
 
-[9]))
+LaTeX Warning: Citation `chungspectral' on page 9 undefined on input line 161.
 
-[10]
+
+
+[9]
+Overfull \hbox (6.10916pt too wide) in paragraph at lines 200--201
+[]\TU/lmr/m/n/10 This is an application of the Cauchy-Schwarz inequality to the
+ matrices $[][][][] [][] [] [][][][][][][] []
+ []
+
+
+
+[10]))
+
+[11]
 (/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/print.aux
 
 (/Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprint/print/introduct
@@ -743,17 +768,21 @@ ion.aux))
 LaTeX2e <2024-06-01> patch level 1
 L3 programming layer <2024-05-27>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `print.out' has not changed.
 (rerunfilecheck)             Checksum: CD20732FB130813DA3E015412D392BD0;855.
  ) 
 Here is how much of TeX's memory you used:
- 16844 strings out of 474256
- 310786 string characters out of 5742727
- 1951557 words of memory out of 5000000
- 39294 multiletter control sequences out of 15000+600000
+ 16846 strings out of 474256
+ 310817 string characters out of 5742727
+ 1954557 words of memory out of 5000000
+ 39296 multiletter control sequences out of 15000+600000
  563456 words of font info for 87 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  90i,10n,116p,542b,504s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on /Users/adrianwu/Documents/thesis.nosync/cheeger_ineq/blueprin
-t/print/print.pdf (11 pages).
+t/print/print.pdf (12 pages).

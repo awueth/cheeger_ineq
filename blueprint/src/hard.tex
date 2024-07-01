@@ -1,10 +1,18 @@
 \chapter{Lower bound of spectral gap}
 
-The proof of the hard inequality involves a lot of manipulation of sums.
-It is therefore helpful to assume that \( G \) is a graph over \( \{0,1,...,n+1\} \).
-Let \( g : V \to \mathbb R \) be an eigenvector corresponding to \( \lambda_G \), i.e. \( R_G (g) = \lambda_G \).
-We can assume without loss of generality that \( g(0) \leq g(1) \geq ... \geq g(n) \), otherwise
-we relabel the vertices acordingly.
+Suppose \( G \) is a graph on \( n + 1 \) vertices \( v_{0}, \dots, v_{n}  \), our goal is to find a set \( S \) with conductance \( \varphi(S) \leq \sqrt{2 \lambda_G} \). 
+The trick is to take a function \( f : V \to \R \), order the vertices such that \( f(v_1) \leq f(v_0) \leq ... \leq f(v_{n}) \) and then restrict the search space to sets of the form \( S_i = \{v_1, ..., v_i\} \). We denote by \( \alpha \) the minimum of the conductance over the sweep sets
+\[
+  \alpha := \min_{i} \phi(S_{i}).
+\]
+Clearly \( h_{G} \leq \alpha \).
+It turns out that \( \alpha \leq \sqrt{2 R_{G}(f)} \).
+Since this holds for arbitrary nonzero functions \( f \) with \( \sum_{v} f(v)d(v) = 0 \), it also holds for the infimum over these functions, therefore
+
+\[
+  h_{G} = \min_{S \subseteq V} \phi(S) \leq \alpha \leq \sqrt{2 \lambda_{G}}.
+\]
+
 
 \begin{theorem}[Hard Cheeger inequality]
   \label{thm:cheeger_hard}
@@ -16,7 +24,7 @@ we relabel the vertices acordingly.
   \]
 \end{theorem}
 \begin{proof}
-  \uses{thm:alpha_squared_div_2_le_gap}
+  \uses{thm:alpha_squared_div_2_le_R}
   \[
     \frac{h_G^2}{2} \leq \frac{\alpha_G^2}{2} \leq \lambda_G.
   \]
@@ -41,11 +49,10 @@ we relabel the vertices acordingly.
   \]
 \end{definition}
 
-TODO: explain why centering g is necessary.
-
 \begin{definition}
-  \label{def:centered}
+  \label{def:shift}
   \lean{shift}
+  \leanok
   \uses{def:sweep, def:vol}
   Let \( r \) be the largest integer such that \( \vol(S_r) \leq \vol(S_r^c) \). 
   Notice how such an integer always exists. 
@@ -62,123 +69,184 @@ The following lemma shows that this is sufficient to prove \( \alpha_G^2 / 2 \le
 \begin{lemma}
   \label{lem:min_Rfp_Rfn_le_gap}
   \lean{min_pos_neg_le_gap}
+  \uses{def:gap, def:shift}
+  \leanok
   \[
-    \min\{ R_G(f_-), R_G(f_+) \} \leq \lambda_G .
+    \min\{ R_G(f_-), R_G(f_+) \} \leq R_G(f) .
   \]
 \end{lemma}
+\begin{proof}
+  \leanok
+  Using the fact that \( \min \{ a/c, b/d \} \leq (a+b) / (c+d) \), for any nonnegative real numbers \( a,b,c,d \):
+  \begin{align*}
+    R_G(f) 
+    & =\frac{\sum_{i \sim j}(f(i)-f(j))^2}{2\sum_i f(i)^2 d(i)} \\
+    & \geq \frac{\sum_{i \sim j}\left(f(i)-f(r)+f(r)-f(j)\right)^2}{2\sum_i\left(f(i)-f\left(r\right)\right)^2 d(i)} && \text{ using lemma } \ref{lem:shiftok} \\
+    & =\frac{\sum_{i \sim j}(g(i)-g(j))^2}{\sum_i g(i)^2 d(i)} \\
+    & \geq \frac{\sum_{i \sim j}\left(g_{+}(i)-g_{+}(j)\right)^2+\left(g_{-}(i)-g_{-}(j)\right)^2}{\sum_i\left(g_{+}(i)-g_{-}(i)\right)^2 d(i)} \\
+    & \geq \frac{\sum_{i \sim j}\left(g_{+}(i)-g_{+}(j)\right)^2+\sum_{u \sim v}\left(g_{-}(i)-g_{-}(j)\right)^2}{2\sum_i g_{+}(i)^2d(i) + 2\sum_i g_{-}(i)^2 d(i)} .
+  \end{align*} 
+\end{proof}
 
 Now let us turn to the theorem that does the heavy lifting.
 Its proof consists of a chain of (in)equalities, 
 each of which is justified by its own lemma.
 
 \begin{theorem}
-  \label{thm:alpha_squared_div_2_le_gap}
+  \label{thm:alpha_squared_div_2_le_R}
   \lean{minSweepConductance_sq_div_two_le_R}
   \uses{def:minSweepConductance, def:gap}
+  \leanok
   \[
-    \frac{\alpha^2}{2} \leq \lambda_G
+    \frac{\alpha^2}{2} \leq R_G(f)
   \]
 \end{theorem}
 \begin{proof}
-  \uses{lem:sum_by_parts_pos, lem:sum_by_parts_neg, lem:alpha_mul_min_vol_le_cut, lem:min_Rfp_Rfn_le_gap}
+  \uses{lem:sum_by_parts_pos, lem:sum_by_parts_neg, lem:alpha_mul_min_vol_le_cut, lem:min_Rfp_Rfn_le_gap, lem:foo1, lem:foo2, lem:foo3, lem:support, lem:sum_by_parts}
   \ref{lem:sum_by_parts_pos}
+
+  According to lemma \ref{lem:min_Rfp_Rfn_le_gap} we have \( R_{G}(g_{-}) \leq R_{G}(f) \) or \( R_{G}(g_{+}) \leq R_{G}(f) \). 
+  We only present the proof here for the latter case as the proof for the first case is almost identical.
+  Let us assume \( R_{G}(g_{+}) \leq R_{G}(f) \), we want to show that \( \alpha^2 / 2 \leq R(g_{+}) \). 
+  We'll list the computation steps here and then justify each one with its own lemma:
+
   \begin{align*}
     \frac{\alpha_G^2}{2} 
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \vol(S_i^\pm)\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} & \ref{lem:sum_by_parts_pos} \\
-    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-2}(f_\pm(i)^2-f_\pm(i+1)^2) \min \{\vol S_i, \vol S_i^c\}\right)^2}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & \leq \frac{\left(\sum_{i=0}^{n-2}(f_\pm(i)^2-f_\pm(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & = \frac{\left(\sum_{i \sim j} f_\pm(i)^2-f_\pm(j)^2\right)^2}{2 \left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{i=0}^{n-1} f_\pm(i)^2 d_i\right)^2} \\
-    & \leq \frac{\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)}{\left(\sum_{i=0}^{n-1}f_\pm(i)^2 d_i\right)\left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)} \\
-    & =\frac{\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2}{\sum_{i=0}^{n-1} f_\pm(i)^2 d_i} \\
-    & =R(f_\pm) .
-  \end{align*}
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2}{\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2) \vol(S_i)\right)^2}{\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} & \ref{lem:sum_by_parts} \\
+    & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2) \min\{\vol(S_{i}), \vol(S_{i}^c)\}\right)^2}{\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
+    & \leq \frac{\left(\sum_{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
+    & = \frac{\left(\sum_{i \sim j, i<j} g_+(i)^2-g_+(j)^2\right)^2}{8 \left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
+    & \leq \frac{\left(\sum_{i \sim j}(g_+(i)+g_+(j))^2\right)\left(\sum_{i \sim j}(g_+(i)-g_+(j))^2\right)}{2 \left(\sum_{i=0}^{n}g_+(i)^2 d(i)\right)\left(\sum_{i \sim j}(g_+(i)+g_+(j))^2\right)} \\
+    & =\frac{\sum_{i \sim j}(g_+(i)-g_+(j))^2}{2 \sum_{i=0}^{n} g_+(i)^2 d(i)} \\
+    & =R(g_+).
+\end{align*}
+
+  The above also holds for \( g_{-} \) if on the second line \( \vol(S_{i}) \) is replaced by \( \vol(S_{i}^c) \).
 \end{proof}
 
 \begin{lemma}
-  \label{lem:sum_by_parts_pos}
+  \label{lem:sum_by_parts}
+  For any function \( f : \{ 0,1,\dots,n \} \to \R \) with \( f(n) = 0 \) it holds that
   \[
-    \sum_{0 \leq i \leq n-1} f_{+}(i)^2 d_i = \sum_{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
+    \sum_{i=0}^{n} f(i) d(i) = \sum_{i=0}^{n} (f(i)-f(i+1)) \vol(S_i).
   \]
-\end{lemma}
-\begin{proof}
+  If instead of \( f(n) = 0 \) we have \( f(0) = 0 \) the same holds with \( S_{i}^c \) instead of \( S_{i} \) in the right-hand sum.
+  \end{lemma}
+  \begin{proof}
   \begin{align*}
-    \sum_{0 \leq i \leq n-1} f_{+}(i)^2 d_i
-    &= f_+(n-1)^2 \sum_{0 \leq i \leq n-1} d_i - \sum_{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \sum_{0 \leq j \leq i} d_i \\
-    &= \sum_{i=0}^{n-2} (f_{+}(i)^2-f_{+}(i+1)^2) \vol(S_i)
+    \sum_{i=0}^{n} f(i) d(i)
+    &= f(n) \sum_{i=0}^{n} d_i - \sum_{i=0}^{n-1} (f(i+1)-f(i)) \sum_{j=0}^{i} d(i) \\
+    &= f(n)\vol(G) - \sum_{i=0}^{n-1} (f(i+1)-f(i)) \vol(S_i).
   \end{align*}
-\end{proof}
-
-\begin{lemma}
-  \label{lem:sum_by_parts_neg}
+  In case \( f(n) = 0 \) we are done.
+  If instead \( f(0) = 0 \), we write \( f(n) \) as a telescoping sum \( f(n) = f(n) - f(0) = \sum_{i=0}^{n-1}f(i+1)-f(i) \), hence
   \[
-    \sum_{0 \leq i \leq n-1} f_{-}(i)^2 d_i = \sum_{i=0}^{n-2} (f_{-}(i)^2-f_{-}(i+1)^2) \vol(S_i^c)
+    \sum_{i=0}^{n} f(i) d(i) = \sum_{i=0}^{n-1} (f(i)-f(i+1))(\vol(G)-\vol(S_i)).
   \]
-\end{lemma}
-
-\begin{lemma}
+  This is exactly what we claimed since \( \vol(S_{i})^c = \vol(G) - \vol(S_{i}) \).
+  \end{proof}
+  
+  \begin{lemma}
+  \label{lem:support}
+  For all \( i \in \{ 0,1,\dots,n \} \),
   \begin{align*}
-    f_+(i) \vol(S_i) = f_+(i) \min\{ \vol(S_i), \vol(S_i)^c \} \\
-    f_-(i) \vol(S_i^c) = f_-(i) \min\{ \vol(S_i), \vol(S_i)^c \}
+    g_+(i) \vol(S_i) &= g_+(i) \min\{ \vol(S_i), \vol(S_i)^c \} \\
+    g_-(i) \vol(S_i^c) &= g_-(i) \min\{ \vol(S_i), \vol(S_i)^c \}.
   \end{align*}
-\end{lemma}
-\begin{proof}
-  Using the monotonicity of \( g \),
+  \end{lemma}
+  \begin{proof}
+  Recall that \( r \) is the largest number such that \( \vol(S_{r}) \leq \vol(S_{r}^{c}) \). We claim that \( \vol(S_i) \leq \vol(S_i^c) \) if and only if \( i \leq r \). Using the claim and the monotonicity of \( f \) the lemma follows:
   \begin{align*}
-    \vol(S_i^c) < \vol(S_i) \implies i \geq r \implies g(i) - g(r) \leq 0 \implies f_+(i) = 0 \\
-    \vol(S_i) \leq \vol(S_i^c) \implies i \leq r \implies g(i) - g(r) \geq 0 \implies f_-(i) = 0.
+    \vol(S_i^c) \leq \vol(S_i) \implies r \leq i \implies f(r) - f(i) \leq 0 \implies g_+(i) = 0 \\
+    \vol(S_i) \leq \vol(S_i^c) \implies i \leq r \implies f(r) - f(i) \geq 0 \implies g_-(i) = 0.
   \end{align*}
-\end{proof}
-
-\begin{lemma}
+  
+  \emph{Proof of claim:} If \( \vol(S_i) \leq \vol(S_i^c)  \) then \( i \leq r \) by definition of \( r \).
+  Assume that \( i \leq r \), by monotonicity of \( \vol \) we have \( \vol(S_{i}) \leq \vol(S_{r}) \) and \( \vol(S_{r}^{c}) \leq \vol(S_{i}^{c}) \). Together with the definition of \( r \) this implies \( \vol(S_{i}) \leq \vol(S_{r}) \leq \vol(S_{r}^{c}) \leq \vol(S_{i}^{c}) \).
+  \end{proof}
+  
+  \begin{remark}
+  Lemma \ref{lem:support} does not prove 
+  \begin{align*}
+    g_+(i+1) \vol(S_i) = g_+(i+1) \min\{ \vol(S_i), \vol(S_i)^c \} \\
+    g_-(i+1) \vol(S_i^c) = g_-(i+1) \min\{ \vol(S_i), \vol(S_i)^c \}.
+  \end{align*}
+  For the positive part that is no problem since if \( r \leq i \) also \( r \leq i + 1 \) and thus the same argument as before applies. For the negative part however we have the problem that \( \vol(S_r) \leq \vol(S_r^c) \) but \( g_{-}(r+1) = f(r) - f(r+1) \) can only be nonnegative if \( f(r) = f(r+1) \).
+  
+  Chung avoids working with \( g_{-} \) all together by assuming without loss of generality that \( R_{G}(g_{+}) \leq R_{G}(g_{-}) \) \cite{chungspectral}. It is not clear to us how this is justified.
+  \end{remark}
+  
+  \begin{lemma}
   \label{lem:alpha_mul_min_vol_le_cut}
-  \[
-    \alpha_G \min\{ \vol(S_i), \vol(S_i^c) \} \leq |\partial(S_i)| 
-  \]
-\end{lemma}
-\begin{proof}
+  \(\alpha_G \min\{ \vol(S_i), \vol(S_i^c) \} \leq |\partial(S_i)|\) for any \( i \).
+  \end{lemma}
+  \begin{proof}
+  
   \begin{align*}
     \alpha_G \min\{ \vol(S_i), \vol(S_i^c) \}
     &= \min_j \frac{|\partial S_j|}{\min\{ \vol(S_j), \vol(S_j^c) \}} \min\{ \vol(S_i), \vol(S_i^c) \} \\
     &\leq \frac{|\partial S_i|}{\min\{ \vol(S_i), \vol(S_i^c) \}} \min\{ \vol(S_i), \vol(S_i^c) \}.
   \end{align*}
-\end{proof}
-
-\begin{lemma}
-  For any \( f : V \to \mathbb{R} \),
+  \end{proof}
+  
+  \begin{lemma}
+  \label{lem:foo1}
+  For any function \( f : \{ 1,\dots,n \} \to \mathbb{R} \),
   \begin{align*}
-    \sum_{i=0}^{n-2}(f(i)^2-f(i+1)^2)|\partial(S_i)| = \sum_{i \sim j} f(i)^2-f(j)^2
+    \sum_{i=0}^{n-1}(f(i)^2-f(i+1)^2)|\partial(S_i)| = \sum_{i \sim j} f(i)^2-f(j)^2
   \end{align*}
-\end{lemma}
-\begin{proof}
+  \end{lemma}
+  \begin{proof}
   \begin{align*}
-    \sum_{i=0}^{n-2}(f(i)-f(i+1))|\partial(S_i)|
-    &= \sum_{i=0}^{n-2}(f(i)-f(i+1)) \sum_{0 \leq j \leq i} \sum_{i < k \leq n-1} 1_{j \sim k} \\
-    &= \sum_{j=0}^{n-2} \sum_{j < k \leq n-1} 1_{j \sim k} \sum_{j \leq i < k} (f(i)-f(i+1)) \\
-    &= \sum_{j=0}^{n-2} \sum_{j < k \leq n-1} 1_{j \sim k} (f(j)-f(k)) \\
-    &= \sum_{i \sim j} (f(i)-f(j))
+    \sum_{i=0}^{n-1}(f(i)-f(i+1))|\partial(S_i)|
+    &= \sum_{i=0}^{n-1}(f(i)-f(i+1)) \sum_{j=0}^{i} \sum_{k=i+1}^{n} 1_{j \sim k} \\
+    &= \sum_{j=0}^{n-1} \sum_{k=j+1}^{n} 1_{j \sim k} \sum_{i=j}^{k-1} (f(i)-f(i+1)) \\
+    &= \sum_{j=0}^{n-1} \sum_{k=j+1}^{n} 1_{j \sim k} (f(j)-f(k)) \\
+    &= \sum_{i \sim j, i<j} (f(i)-f(j))
   \end{align*}
-\end{proof}
-
-\begin{lemma}
+  \end{proof}
+  
+  \begin{lemma}
+  \label{lem:foo2}
+  For any function \( f : \{ 1,\dots,n \} \to \mathbb{R} \),
   \[
-    \left(\sum_{i \sim j} f_\pm(i)^2-f_\pm(j)^2\right)^2 \leq 2 \left(\sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2\right)\left(\sum_{i \sim j}(f_\pm(i)-f_\pm(j))^2\right)
+    \left(\sum_{i \sim j, i<j} f(i)^2-f(j)^2\right)^2 \leq \frac 1 2 \left(\sum_{i \sim j}\left(f(i)+f(j)\right)^2\right)\left(\sum_{i \sim j}\left(f(i)-f(j)\right)^2\right)
   \]
-\end{lemma}
-
-\begin{lemma}
-  \[
-    \sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2 \leq \sum_{0 \leq i \leq n-1} f_\pm(i)^2 d_i
-  \]
-\end{lemma}
-\begin{proof}
+  \end{lemma}
+  \begin{proof}
+  This is an application of the Cauchy-Schwarz inequality to the matrices \( X(i,j) = 1_{i \sim j}(f(i) + f(j)) \) and \( Y(i,j) = 1_{i \sim j, i<j}(f(i) - f(j)) \). Their Frobenius inner product is
   \begin{align*}
-    \sum_{i \sim j}(f_\pm(i)+f_\pm(j))^2
-    &\leq \sum_{i \sim j}(2 f_\pm(i)^2 + 2 f_\pm(j)^2) \\
-    &= 2 \sum_{i=0}^{n-1} \sum_{j=i}^{n-1} 1_{i \sim j} (f_\pm(i)^2 + f_\pm(j)^2) \\
-    &= \sum_{i=0}^{n-1} \sum_{j=0}^{n-1} 1_{i \sim j} (f_\pm(i)^2 + f_\pm(j)^2) \\
-    &= \sum_{i=0}^{n-1} \sum_{j=0}^{n-1} 1_{i \sim j} f_\pm(i)^2 + \sum_{i=0}^{n-1} \sum_{j=0}^{n-1} 1_{i \sim j} f_\pm(j)^2 \\
-    &= 2\sum_{i=0}^{n-1} f_\pm(i)^2 d_i
+    \langle X, Y\rangle_{F} 
+    &= \sum_{i, j} X^T(i, j) Y(i, j) \\
+    &= \sum_{i, j} 1_{i \sim j, i<j}(f(i)+f(j))(f_{+}(i)-f(j)) \\
+    &= \sum_{i \sim j, i<j} f(i)^2-f(j)^2 .
   \end{align*}
-\end{proof}
+  
+  The Frobenius norm of \( X \) is
+  \[
+    \|X\|_F^2 = \sum_{i, j} X(i, j)^2 = \sum_{i, j} 1_{i \sim j}\left(f(i)+f(j)\right)^2 = \sum_{i \sim j}\left(f(i)+f(j)\right)^2.	
+  \]
+  Analogously for \( Y \) we have \( \|Y\|_F^2 = \frac{1}{2} \sum_{i \sim j}\left(f(i)-f(j)\right)^2 \). The lemma follows from the Cauchy-Schwarz inequality \( \langle X, Y\rangle_{F}^2 \leq\|X\|_F^2\|Y\|_F^2 \).
+  
+  
+  \end{proof}
+  
+  \begin{lemma}
+  \label{lem:foo3}
+  For any function \( f : \{ 1,\dots,n \} \to \mathbb{R} \),
+  \[
+    \sum_{i \sim j}(f(i)+f(j))^2 \leq 4 \sum_{i=0}^{n} f(i)^2 d_i
+  \]
+  \end{lemma}
+  \begin{proof}
+  Using the theorem add\_sq\_le which states that \( (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2) \) for any \(a, b\) in a ring:
+  \begin{align*}
+    \sum_{i \sim j}(f(i)+f(j))^2
+    &\leq \sum_{i \sim j}2(f(i)^2 + f(j)^2) \\
+    &= 2 \sum_{i=0}^{n} \sum_{j=0}^{n} 1_{i \sim j} (f(i)^2 + f(j)^2) \\
+    &= 2 \sum_{i=0}^{n} f(i)^{2} \sum_{j=0}^{n} 1_{i \sim j} + 2 \sum_{j=0}^{n} f(j)^{2} \sum_{i=0}^{n} 1_{i \sim j}  \\
+    &= 4 \sum_{i=0}^{n-1} f(i)^2 d(i).
+  \end{align*}
+  \end{proof}
+  
