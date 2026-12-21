@@ -17,12 +17,15 @@ theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.d
   simp_rw [mem_neighborFinset, f.map_adj_iff]
 
 theorem Iso.map_vol_eq_vol (f : G ≃g G') (s : Finset V) : vol G' (s.map f) = vol G s := by
-  simp [vol, Iso.map_degree_eq_degree]
+  unfold vol
+  rw [Finset.sum_map]
+  exact Finset.sum_congr rfl fun v _ ↦ Iso.map_degree_eq_degree f v
 
 theorem sum_fun_mul_degree_map (e : G ≃g G') (g : W → ℝ) : ∑ w : W, g w * G'.degree w = ∑ v : V, g (e v) * G.degree v := by
   simp_rw [← Iso.map_degree_eq_degree e]
   rw [Fintype.sum_equiv (e : V ≃ W) (fun v => g (e v) * G'.degree (e v)) (fun w => g w * G'.degree w)]
-  simp
+  intro v
+  rfl
 
 theorem important (f : G ≃g G') : ⇑f ∘ ⇑f.symm = id := by
   funext w
@@ -39,8 +42,8 @@ def myEquiv (e : G ≃g G') :
       ⟨g.1 ∘ e.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e g, g.2.1], by rw [ne_eq, ← e.eq_comp_symm g.1 (0 : V → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩,
     invFun := fun g =>
       ⟨g.1 ∘ e.symm.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e.symm g, g.2.1], by rw [ne_eq, ← e.symm.eq_comp_symm g.1 (0 : W → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩
-    left_inv := by simp [Function.LeftInverse, Function.comp.assoc, important],
-    right_inv := by simp [Function.RightInverse, Function.LeftInverse, Function.comp.assoc, important']
+    left_inv := by simp [Function.LeftInverse, Function.comp_assoc],
+    right_inv := by simp [Function.RightInverse, Function.LeftInverse, Function.comp_assoc]
   }
 theorem extracted (f : G ≃g G') (x : { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 }) :
     R G ((myEquiv f) x) = R G' x := by
@@ -53,7 +56,8 @@ theorem extracted (f : G ≃g G') (x : { f : W → ℝ // ∑ v : W, f v * ↑(G
   · apply Finset.sum_equiv f
     · simp
     · intro v _
-      simp [myEquiv, Iso.map_degree_eq_degree f v]
+      rw [← Iso.map_degree_eq_degree f v]
+      rfl
 
 theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
   unfold gap

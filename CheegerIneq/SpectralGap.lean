@@ -1,6 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.LapMatrix
-import Mathlib.Algebra.BigOperators.Group.Finset
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.LinearAlgebra.Matrix.PosDef -- To get the positivity tactic working in R_nonneg, probably there is a better import
 import CheegerIneq.GraphMatrices
@@ -34,7 +34,7 @@ theorem D_nonneg (f : V → ℝ) : 0 ≤ f ⬝ᵥ (G.degMatrix ℝ) *ᵥ f := by
 theorem R_le_two (f : V → ℝ) : R G f ≤ 2 := by
   rw [asdf, SimpleGraph.lapMatrix]
   rcases eq_or_lt_of_le (D_nonneg G f) with h | h; simp [← h]
-  rw [div_le_iff h, ← sub_nonneg, sub_mulVec, dotProduct_sub, ← sub_add]
+  rw [div_le_iff₀ h, ← sub_nonneg, sub_mulVec, dotProduct_sub, ← sub_add]
   ring_nf
   rw [← dotProduct_add, ← add_mulVec, dotProduct_mulVec_degMatrix_add_adjMatrix]
   positivity

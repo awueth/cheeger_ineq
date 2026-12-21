@@ -10,15 +10,16 @@ def conductance (s : Finset V) : NNReal :=
   if s.Nonempty ∧ s ⊂ Finset.univ then |∂ G s| / min (vol G s) (vol G sᶜ) else 1
 
 theorem conductance_le_one (s : Finset V) : |∂ G s| / min (vol G s) (vol G sᶜ) ≤ (1 : ℝ) := by
-  apply div_le_one_of_le _ (by positivity)
+  apply div_le_one_of_le₀ _ (by positivity)
   wlog h : vol G s ≤ vol G sᶜ
   · rw [cut_compl, min_comm]
     conv in vol G s => rw [← compl_compl s]
     conv at h in vol G s => rw [← compl_compl s]
-    exact this G sᶜ (le_of_lt (lt_of_not_le h))
+    exact this G sᶜ (le_of_lt (not_le.mp h))
   · rw [Nat.cast_le, min_eq_left h]
     unfold Rel.interedges vol SimpleGraph.degree
-    rw [Finset.card_eq_sum_card_fiberwise (f := fun x ↦ x.1) (t := s) (by aesop)]
+    rw [Finset.card_eq_sum_card_fiberwise (f := fun x ↦ x.1) (t := s)
+      (fun _ hx ↦ (Finset.mem_product.mp (Finset.mem_filter.mp hx).1).1)]
     apply Finset.sum_le_sum
     intro v hv
     simp_rw [Finset.filter_filter]

@@ -1,6 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.LapMatrix
-import Mathlib.Algebra.BigOperators.Group.Finset
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
@@ -27,7 +27,7 @@ theorem dotProduct_mulVec_degMatrix_add_adjMatrix [Field α] [CharZero α] (f : 
     _ = ∑ u, (∑ v with G.Adj u v, (f v) ^ 2) + ∑ (u : V) (v : V) with G.Adj u v, f u * f v := sorry
     _ = ∑ (u : V) (v : V) with G.Adj u v, (f v) ^ 2 + ∑ (u : V) (v : V) with G.Adj u v, f u * f v := sorry
     _ = ∑ (u : V) (v : V) with G.Adj u v, ((f v) ^ 2 + f u * f v) := by rw [← sum_add_distrib]
-    _ = (∑ (u : V) (v : V) with G.Adj u v, ((f v) ^ 2 + f u * f v) + ∑ (u : V) (v : V) with G.Adj u v, ((f v) ^ 2 + f u * f v)) / 2 := by rw [half_add_self]
+    _ = (∑ (u : V) (v : V) with G.Adj u v, ((f v) ^ 2 + f u * f v) + ∑ (u : V) (v : V) with G.Adj u v, ((f v) ^ 2 + f u * f v)) / 2 := by rw [add_self_div_two]
     _ = (∑ (u : V) (v : V) with G.Adj u v, ((f u) ^ 2 + f v * f u) + ∑ (u : V) (v : V) with G.Adj u v, ((f v) ^ 2 + f u * f v)) / 2 := sorry-- by conv_lhs => enter [1,1,1]; args; intro x; args; intro u v; rw [SimpleGraph.adj_comm];
     _ = (∑ (u : V) (v : V) with G.Adj u v, (f u + f v) ^ 2) / 2 := by rw [← sum_add_distrib]; congr; ext; ring
 
