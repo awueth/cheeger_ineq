@@ -27,9 +27,8 @@ theorem BddBelow_range_R (h : Nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G
   apply BddBelow.range_mono (fun _ ↦ 0) (fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} => R_nonneg G ↑f)
   simp_rw [Set.range_const, bddBelow_singleton]
 
-theorem D_nonneg (f : V → ℝ) : 0 ≤ f ⬝ᵥ (G.degMatrix ℝ) *ᵥ f := by
-  have hD : PosSemidef (G.degMatrix ℝ) := .diagonal (fun _ ↦ Nat.cast_nonneg _)
-  simpa only [star_trivial] using hD.dotProduct_mulVec_nonneg f
+theorem D_nonneg (f : V → ℝ) : 0 ≤ f ⬝ᵥ (G.degMatrix ℝ) *ᵥ f :=
+  PosSemidef.dotProduct_mulVec_nonneg (.diagonal fun _ ↦ Nat.cast_nonneg _) f
 
 theorem R_le_two (f : V → ℝ) : R G f ≤ 2 := by
   rw [asdf, SimpleGraph.lapMatrix]
@@ -47,7 +46,7 @@ theorem gap_nonneg : 0 ≤ gap G :=
 theorem gap_le_two : gap G ≤ 2 := by
   unfold gap
   rcases isEmpty_or_nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } with h | h;
-  · simp [Real.iInf_of_isEmpty]
+  · simp
   · let h' := h
     obtain ⟨f⟩ := h -- why does h disappear after obtain?
     exact ciInf_le_of_le (α := ℝ) (BddBelow_range_R G h') f (R_le_two G f)

@@ -8,10 +8,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 def vol (s : Finset V) : ℕ := ∑ v ∈ s, G.degree v
 
-theorem vol_univ (s : Finset V) : vol G univ = vol G s + vol G sᶜ := eq_comm.1 (sum_add_sum_compl s (fun _ ↦ G.degree _))
+theorem vol_univ (s : Finset V) : vol G univ = vol G s + vol G sᶜ := (sum_add_sum_compl s _).symm
 
-theorem vol_singleton (v : V) : vol G {v} = G.degree v := by
-  simp [vol]
+theorem vol_singleton (v : V) : vol G {v} = G.degree v := sum_singleton _ v
 
 theorem vol_compl (s : Finset V) : vol G sᶜ = vol G univ - vol G s := by
   rw [vol_univ G s, add_tsub_cancel_left]
@@ -23,7 +22,7 @@ theorem vol_univ_le_two_mul_max (s : Finset V) : vol G univ ≤ 2 * max (vol G s
   | inl h₁ => rw [h₁.1, vol_univ G s, two_mul]; rel [h₁.2]
   | inr h₂ => rw [h₂.1, vol_univ G s, two_mul]; rel [h₂.2]
 
-theorem vol_empty : vol G ∅ = 0 := by rw [vol, sum_empty]
+theorem vol_empty : vol G ∅ = 0 := sum_empty
 
 lemma degree_le_vol_complement (u : V) : G.degree u ≤ vol G {u}ᶜ := by
   calc

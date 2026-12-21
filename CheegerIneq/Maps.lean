@@ -8,18 +8,13 @@ variable {V W : Type*} {G : SimpleGraph V} {G' : SimpleGraph W}
 
 variable [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel G'.Adj]
 
-variable [DecidableEq V] [DecidableEq W]
-
 theorem Iso.map_vol_eq_vol (f : G ≃g G') (s : Finset V) : vol G' (s.map f) = vol G s := by
   unfold vol
   rw [Finset.sum_map]
   exact Finset.sum_congr rfl fun v _ ↦ f.degree_eq v
 
 theorem sum_fun_mul_degree_map (e : G ≃g G') (g : W → ℝ) : ∑ w : W, g w * G'.degree w = ∑ v : V, g (e v) * G.degree v := by
-  simp_rw [← e.degree_eq]
-  rw [Fintype.sum_equiv (e : V ≃ W) (fun v => g (e v) * G'.degree (e v)) (fun w => g w * G'.degree w)]
-  intro v
-  rfl
+  simpa using (e.toEquiv.sum_comp fun w ↦ g w * G'.degree w).symm
 
 def myEquiv (e : G ≃g G') :
     { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 } ≃ { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } :=
@@ -54,9 +49,9 @@ variable {α : Type*} [Fintype α] [DecidableEq α] {β : Type*} [Fintype β] [D
 
 theorem Finset.map_compl_eq_compl_map  (f : α ≃ β) (s : Finset α) :
     (s.map f)ᶜ = sᶜ.map f.toEmbedding := by
-  apply Finset.coe_injective
-  simp only [coe_compl, coe_map, Equiv.coe_toEmbedding]
-  exact Eq.symm (Equiv.image_compl f ↑s)
+  simp [compl_eq_univ_sdiff, map_sdiff]
+
+variable [DecidableEq V] [DecidableEq W]
 
 theorem Finset.map_cut_eq_cut_map (f : G ≃g G') (s : Finset V) :
     |∂ G' (s.map f)| = |∂ G s| := by

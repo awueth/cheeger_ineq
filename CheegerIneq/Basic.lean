@@ -23,7 +23,7 @@ theorem g_ne_zero {G : SimpleGraph V} [DecidableRel G.Adj] {s : Finset V} {u v :
   apply sum_sdiff_ne_sum_sdiff_iff.mp
   have hs : s \ univ = ∅ := sdiff_top s
   simp only [hs, sum_empty, ne_eq, sum_eq_zero_iff, mem_sdiff, mem_univ, true_and,
-    not_forall, Classical.not_imp, exists_prop]
+    not_forall, exists_prop]
   use v
   exact ⟨h₂, Nat.ne_of_gt h₃⟩
 
@@ -192,7 +192,7 @@ theorem shift_neg_0_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) : (shift G
 theorem sum_sq_deg_le {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) :
     ∑ i : Fin (n+1), f i ^ 2 * G'.degree i ≤ ∑ i : Fin (n+1), (shift G' f i) ^ 2 * G'.degree i := by
   simp only [shift, sub_sq', right_distrib, sub_mul, sum_add_distrib, sum_sub_distrib,
-   add_sub_assoc, le_add_iff_nonneg_right, sub_nonneg]
+   add_sub_assoc]
   conv_rhs => arg 2; arg 2; arg 2; intro i; rw [mul_assoc, mul_assoc]
   rw [← mul_sum, ← mul_sum, ← mul_sum, hf, mul_zero, mul_zero, sub_zero, le_add_iff_nonneg_left]
   positivity
@@ -297,7 +297,7 @@ theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G
   · by_cases hd : ∀ v, 0 < G'.degree v
     · have hpos : 0 < ∑ i : Fin (n + 1), f.1 i ^ 2 * ↑(G'.degree i) := by
         apply sum_pos' (by intros; positivity)
-        simp only [mem_univ, ne_eq, gt_iff_lt, Nat.cast_pos, hd, mul_pos_iff_of_pos_right,
+        simp only [mem_univ, ne_eq, Nat.cast_pos, hd, mul_pos_iff_of_pos_right,
         true_and, sq_pos_iff]
         let hf0 := f.2.2
         simp_rw [Function.ne_iff, Pi.zero_apply] at hf0
