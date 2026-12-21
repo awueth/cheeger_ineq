@@ -172,15 +172,10 @@ def r : Fin (n+1) :=
 
 def shift (f : Fin (n+1) → ℝ) : Fin (n+1) → ℝ := fun i ↦ f (r G') - f i
 
-theorem shift_pos_n_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) : (shift G' f)⁺ (Fin.ofNat (n + 1) n) = 0 := by
-  rw [Pi.posPart_apply]
-  apply posPart_eq_zero.mpr
-  rw [shift, sub_nonpos]
-  apply hf
-  simp only [r, Set.toFinset_ofPred, Fin.ofNat_eq_cast, Fin.natCast_eq_last, max'_le_iff, mem_filter,
-    mem_univ, true_and]
-  intros
-  exact Fin.le_last _
+theorem shift_pos_n_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) :
+    (shift G' f)⁺ (Fin.last n) = 0 := by
+  rw [Pi.posPart_apply, posPart_eq_zero, shift, sub_nonpos]
+  exact hf (Fin.le_last _)
 
 theorem shift_neg_0_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) : (shift G' f)⁻ 0 = 0 := by
   rw [Pi.negPart_apply]
@@ -222,24 +217,18 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
     _ ≤ (∑ (i) (j) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
-lemma sum_mul_degree_eq_sum_sub_mul_vol_Iic {f : Fin (n+1) → ℝ} (h0 : f (Fin.ofNat (n + 1) n) = 0) :
-    ∑ i ∈ range (n + 1), f (Fin.ofNat (n + 1) i) * (G'.degree (Fin.ofNat (n + 1) i) : ℝ) =
-      ∑ i ∈ range n, (f (Fin.ofNat (n + 1) i) - f (Fin.ofNat (n + 1) (i + 1))) *
-        vol G' (Finset.Iic (Fin.ofNat (n + 1) i)) := by
-  conv_lhs => arg 2; intro i; rw [← smul_eq_mul]
-  rw [sum_range_by_parts, add_tsub_cancel_right, h0, zero_smul, zero_sub, neg_eq_neg_one_mul, mul_sum]
-  simp_rw [neg_one_mul, smul_eq_mul, ← neg_mul, neg_sub]
-  refine sum_congr rfl fun j hj ↦ ?_
-  have hj' : j < n + 1 := Nat.lt_succ_of_lt (mem_range.mp hj)
-  have hmap : (Iic (Fin.ofNat (n + 1) j)).map Fin.valEmbedding = range (j + 1) := by
-    rw [Fin.map_valEmbedding_Iic, Fin.val_ofNat, Nat.mod_eq_of_lt hj']
-    ext
-    simp
-  rw [← hmap, sum_map, vol, Nat.cast_sum]
-  congr 1
-  refine sum_congr rfl fun i _ ↦ ?_
-  change (G'.degree (Fin.ofNat (n + 1) i.val) : ℝ) = G'.degree i
-  rw [Fin.ofNat_eq_cast, Fin.cast_val_eq_self]
+lemma sum_mul_degree_eq_sum_sub_mul_vol_Iic {f : Fin (n+1) → ℝ} (h0 : f (Fin.last n) = 0) :
+    ∑ i, f i * G'.degree i =
+      ∑ i : Fin n, (f i.castSucc - f i.succ) * vol G' (Iic i.castSucc) := by
+  have hdeg (i : Fin (n+1)) :
+      (G'.degree i : ℝ) = (vol G' (Iic i) : ℝ) - vol G' (Iio i) := by
+    rw [vol, ← insert_Iio, sum_insert (by simp), Nat.cast_add, vol, add_sub_cancel_right]
+  have hIio (i : Fin n) : Iio i.succ = Iic i.castSucc := by
+    ext j
+    exact mem_Iio.trans (Fin.le_castSucc_iff.symm.trans mem_Iic.symm)
+  simp_rw [hdeg, mul_sub, sum_sub_distrib]
+  rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ (fun i ↦ f i * (vol G' (Iio i) : ℝ))]
+  simp [h0, hIio, show Iio (0 : Fin (n+1)) = ∅ from Iio_bot, vol_empty, sub_mul, sum_sub_distrib]
 
 lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone f)
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
@@ -248,22 +237,22 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
   set f' := (shift G' f)⁺ with hf'
   rcases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos) with h | h
   · calc
-      _ = α ^ 2 / 2 * ((∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2 /
-          (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry -- use div_self (NeZero.of_pos hpos).out, sum_range, Fin.cast_val_eq_self
-      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) * vol G' (Finset.Iic (Fin.ofNat _ i))) ^ 2 /
-          (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := by
-        rw [sum_mul_degree_eq_sum_sub_mul_vol_Iic G' (f := fun i ↦ f' i ^ 2)]; rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero];
-      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) *
-          min (vol G' (Finset.Iic (Fin.ofNat _ i))) ( vol G' (Finset.Iic (Fin.ofNat _ i))ᶜ)) ^ 2 /
-          (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
-      _ = (∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) *
-          (α * min (vol G' (Finset.Iic (Fin.ofNat _ i))) ( vol G' (Finset.Iic (Fin.ofNat _ i))ᶜ))) ^ 2 /
-          (2 * (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
-      _ ≤ (∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) * |∂ G' (Finset.Iic (Fin.ofNat _ i))|) ^ 2 /
-          (2 * (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
-      _ = (∑ (i ∈ range (n + 1)) (j ∈ range (n + 1)) with
-          G'.Adj (Fin.ofNat _ i) (Fin.ofNat _ j), (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ j) ^ 2)) ^ 2 /
-          (4 * (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
+      _ = α ^ 2 / 2 * ((∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2 /
+          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ = α ^ 2 / 2 * ((∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) * vol G' (Iic i.castSucc)) ^ 2 /
+          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
+        rw [sum_mul_degree_eq_sum_sub_mul_vol_Iic G' (f := fun i ↦ f' i ^ 2)]
+        rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero]
+      _ = α ^ 2 / 2 * ((∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) *
+          min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ)) ^ 2 /
+          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ = (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) *
+          (α * min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ))) ^ 2 /
+          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ ≤ (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) * |∂ G' (Iic i.castSucc)|) ^ 2 /
+          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ = (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i ^ 2 - f' j ^ 2)) ^ 2 /
+          (4 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (4 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) := sorry
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * ∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) := sorry
