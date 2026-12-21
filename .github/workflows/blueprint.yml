@@ -55,7 +55,10 @@ jobs:
           key: doc-gen4-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Build API documentation
-        run: lake -R -Kenv=dev build CheegerIneq:docs
+        run: |
+          mkdir -p .lake/build/doc
+          touch .lake/build/doc/references.bib
+          lake build CheegerIneq:docs
 
       - name: Assemble site
         if: github.event_name == 'push'
