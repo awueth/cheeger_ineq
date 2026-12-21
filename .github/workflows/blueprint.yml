@@ -1,89 +1,85 @@
-on:
-  push:
-    branches:
-      - master
+name: Build and publish blueprint
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
-  build_project:
-    runs-on: ubuntu-latest
-    name: Build project
+  build:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout project
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Install elan
-        run: curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:4.5.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Get cache
-        run: ~/.elan/bin/lake exe cache get || true
+      - name: Build Lean library
+        run: |
+          lake exe cache get
+          lake build CheegerIneq
 
-      - name: Build project
-        run: ~/.elan/bin/lake build CheegerIneq
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
 
-      - name: Cache mathlib docs
-        uses: actions/cache@v3
+      - name: Install blueprint dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern \
+            graphviz libgraphviz-dev ghostscript dvisvgm
+          python -m pip install leanblueprint==0.0.20
+
+      - name: Build and check blueprint
+        run: |
+          leanblueprint pdf
+          leanblueprint web
+          lake exe checkdecls blueprint/lean_decls
+
+      - name: Cache dependency documentation
+        uses: actions/cache@v5
         with:
           path: |
-            .lake/build/doc/Init
-            .lake/build/doc/Lake
-            .lake/build/doc/Lean
-            .lake/build/doc/Std
-            .lake/build/doc/Mathlib
-            .lake/build/doc/declarations
-            !.lake/build/doc/declarations/declaration-data-CheegerIneq*
-          key: MathlibDoc-${{ hashFiles('lake-manifest.json') }}
-          restore-keys: |
-            MathlibDoc-
+            .lake/build/api-docs.db
+            .lake/build/doc-data
+            !.lake/build/doc-data/CheegerIneq*
+          key: doc-gen4-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
-      - name: Build documentation
-        run: ~/.elan/bin/lake -R -Kenv=dev build CheegerIneq:docs
+      - name: Build API documentation
+        run: lake -R -Kenv=dev build CheegerIneq:docs
 
-      - name: Build blueprint and copy to `docs/blueprint`
-        uses: xu-cheng/texlive-action@v2
+      - name: Assemble site
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p _site
+          mv blueprint/print/print.pdf _site/blueprint.pdf
+          mv blueprint/web _site/blueprint
+          mv .lake/build/doc _site/docs
+
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push'
         with:
-          docker_image: ghcr.io/xu-cheng/texlive-full:20231201
-          run: |
-            apk update
-            apk add --update make py3-pip git pkgconfig graphviz graphviz-dev gcc musl-dev
-            git config --global --add safe.directory $GITHUB_WORKSPACE
-            git config --global --add safe.directory `pwd`
-            python3 -m venv env
-            source env/bin/activate
-            pip install --upgrade pip requests wheel
-            pip install pygraphviz --global-option=build_ext --global-option="-L/usr/lib/graphviz/" --global-option="-R/usr/lib/graphviz/"
-            pip install leanblueprint
-            leanblueprint pdf
-            mkdir docs
-            cp blueprint/print/print.pdf docs/blueprint.pdf
-            leanblueprint web
-            cp -r blueprint/web docs/blueprint
+          path: _site
 
-      - name: Check declarations
-        run: |
-            ~/.elan/bin/lake exe checkdecls blueprint/lean_decls
-
-      - name: Move documentation to `docs/docs`
-        run: |
-          sudo chown -R runner docs
-          cp -r .lake/build/doc docs/docs
-
-      - name: Upload docs & blueprint artifact
-        uses: actions/upload-pages-artifact@v1
-        with:
-          path: docs/
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v1
-
-      - name: Make sure the cache works
-        run: |
-          mv docs/docs .lake/build/doc
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

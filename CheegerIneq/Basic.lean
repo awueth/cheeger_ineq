@@ -133,8 +133,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
     refine ciInf_eq_of_forall_ge_of_forall_gt_exists_lt (fun f ↦ R_nonneg G f) ?_
     intro a _
     use fun_of_deg_zero hv0
-    rw [R_fun_of_deg_zero]
-    assumption
+    rwa [R_fun_of_deg_zero]
 
 end easy
 
@@ -223,20 +222,24 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
     _ ≤ (∑ (i) (j) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
-lemma todo1 {f : Fin (n+1) → ℝ} (h0 : f (Fin.ofNat (n + 1) n) = 0) :
+lemma sum_mul_degree_eq_sum_sub_mul_vol_Iic {f : Fin (n+1) → ℝ} (h0 : f (Fin.ofNat (n + 1) n) = 0) :
     ∑ i ∈ range (n + 1), f (Fin.ofNat (n + 1) i) * (G'.degree (Fin.ofNat (n + 1) i) : ℝ) =
       ∑ i ∈ range n, (f (Fin.ofNat (n + 1) i) - f (Fin.ofNat (n + 1) (i + 1))) *
         vol G' (Finset.Iic (Fin.ofNat (n + 1) i)) := by
   conv_lhs => arg 2; intro i; rw [← smul_eq_mul]
   rw [sum_range_by_parts, add_tsub_cancel_right, h0, zero_smul, zero_sub, neg_eq_neg_one_mul, mul_sum]
   simp_rw [neg_one_mul, smul_eq_mul, ← neg_mul, neg_sub]
-  congr
-  funext j
-  congr
-  unfold vol
-  rw [Nat.cast_sum]
-  apply sum_bij' (fun (a : ℕ) (ha : a ∈ range (j + 1)) ↦ (⟨a, sorry⟩ : Fin (n + 1))) (fun (a : Fin (n + 1)) (ha : a ∈ Finset.Iic (Fin.ofNat (n + 1) j)) => a.val)
-  all_goals sorry
+  refine sum_congr rfl fun j hj ↦ ?_
+  have hj' : j < n + 1 := Nat.lt_succ_of_lt (mem_range.mp hj)
+  have hmap : (Iic (Fin.ofNat (n + 1) j)).map Fin.valEmbedding = range (j + 1) := by
+    rw [Fin.map_valEmbedding_Iic, Fin.val_ofNat, Nat.mod_eq_of_lt hj']
+    ext
+    simp
+  rw [← hmap, sum_map, vol, Nat.cast_sum]
+  congr 1
+  refine sum_congr rfl fun i _ ↦ ?_
+  change (G'.degree (Fin.ofNat (n + 1) i.val) : ℝ) = G'.degree i
+  rw [Fin.ofNat_eq_cast, Fin.cast_val_eq_self]
 
 lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone f)
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
@@ -249,7 +252,7 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
           (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry -- use div_self (NeZero.of_pos hpos).out, sum_range, Fin.cast_val_eq_self
       _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) * vol G' (Finset.Iic (Fin.ofNat _ i))) ^ 2 /
           (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := by
-        rw [todo1 G' (f := fun i ↦ f' i ^ 2)]; rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero];
+        rw [sum_mul_degree_eq_sum_sub_mul_vol_Iic G' (f := fun i ↦ f' i ^ 2)]; rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero];
       _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) *
           min (vol G' (Finset.Iic (Fin.ofNat _ i))) ( vol G' (Finset.Iic (Fin.ofNat _ i))ᶜ)) ^ 2 /
           (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
