@@ -21,7 +21,8 @@ theorem g_ne_zero {G : SimpleGraph V} [DecidableRel G.Adj] {s : Finset V} {u v :
   simp only [Pi.natCast_def, Pi.mul_apply, mem_coe, h₁, Set.indicator_of_mem, Pi.one_apply, mul_one,
     ne_eq, Nat.cast_inj]
   apply sum_sdiff_ne_sum_sdiff_iff.mp
-  simp only [sdiff_univ, sum_empty, ne_eq, sum_eq_zero_iff, mem_sdiff, mem_univ, true_and,
+  have hs : s \ univ = ∅ := sdiff_top s
+  simp only [hs, sum_empty, ne_eq, sum_eq_zero_iff, mem_sdiff, mem_univ, true_and,
     not_forall, Classical.not_imp, exists_prop]
   use v
   exact ⟨h₂, Nat.ne_of_gt h₃⟩
@@ -121,7 +122,7 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
   have hV : Nonempty V := Nonempty.intro u
   by_cases hd : ∀ v, 0 < G.degree v;
   · have hg : ∑ v, g G s v * G.degree v = 0 ∧ g G s ≠ 0 := by
-      obtain ⟨v, hv⟩ := exists_not_mem_of_lt hs.2
+      obtain ⟨v, _, hv⟩ := Finset.exists_of_ssubset hs.2
       exact ⟨sum_g_mul_degree_eq_zero G s, g_ne_zero hu hv (hd v)⟩
     calc
       gap G ≤ R G (g G s) := by rw [gap]; apply csInf_le (fBddBelow G hV) (Set.mem_range_self ⟨g G s, hg⟩);
@@ -146,13 +147,11 @@ section
 
 variable (G' : SimpleGraph (Fin (n+1))) [DecidableRel G'.Adj]
 
-def sweep (i : Fin (n+1)) : Finset (Fin (n+1)) := {j | j ≤ i}.toFinset
-
 def minSweepConductance : NNReal :=
-  let h : {sweep i | i : Fin (n+1)}.toFinset.Nonempty := by
+  let h : {Finset.Iic i | i : Fin (n+1)}.toFinset.Nonempty := by
     rw [Set.toFinset_nonempty, ← Set.range, Set.range_nonempty_iff_nonempty, ← Fin.pos_iff_nonempty]
     positivity
-  {sweep i | i : Fin (n+1)}.toFinset.inf' h (conductance G')
+  {Finset.Iic i | i : Fin (n+1)}.toFinset.inf' h (conductance G')
 
 theorem minConductance_le_minSweepConductance :
     minConductance G' ≤ minSweepConductance G' := by
@@ -162,17 +161,15 @@ theorem minConductance_le_minSweepConductance :
   use s
 
 lemma nonempty_helper :
-    {i : Fin (n+1) | vol G' (sweep i) ≤ vol G' (sweep i)ᶜ}.toFinset.Nonempty := by
+    {i : Fin (n+1) | vol G' (Finset.Iic i) ≤ vol G' (Finset.Iic i)ᶜ}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_ofPred_eq]
   use 0
-  have h : sweep (0 : Fin (n+1)) = {0} := by
-    apply eq_singleton_iff_unique_mem.mpr
-    all_goals simp [sweep]
+  have h : Finset.Iic (0 : Fin (n+1)) = {0} := Finset.Iic_bot
   rw [h, vol_singleton]
   apply degree_le_vol_complement
 
 def r : Fin (n+1) :=
-  {i : Fin (n+1) | vol G' (sweep i) ≤ vol G' (sweep i)ᶜ}.toFinset.max' (nonempty_helper G')
+  {i : Fin (n+1) | vol G' (Finset.Iic i) ≤ vol G' (Finset.Iic i)ᶜ}.toFinset.max' (nonempty_helper G')
 
 def shift (f : Fin (n+1) → ℝ) : Fin (n+1) → ℝ := fun i ↦ f (r G') - f i
 
@@ -229,7 +226,7 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
 lemma todo1 {f : Fin (n+1) → ℝ} (h0 : f (Fin.ofNat (n + 1) n) = 0) :
     ∑ i ∈ range (n + 1), f (Fin.ofNat (n + 1) i) * (G'.degree (Fin.ofNat (n + 1) i) : ℝ) =
       ∑ i ∈ range n, (f (Fin.ofNat (n + 1) i) - f (Fin.ofNat (n + 1) (i + 1))) *
-        vol G' (sweep (Fin.ofNat (n + 1) i)) := by
+        vol G' (Finset.Iic (Fin.ofNat (n + 1) i)) := by
   conv_lhs => arg 2; intro i; rw [← smul_eq_mul]
   rw [sum_range_by_parts, add_tsub_cancel_right, h0, zero_smul, zero_sub, neg_eq_neg_one_mul, mul_sum]
   simp_rw [neg_one_mul, smul_eq_mul, ← neg_mul, neg_sub]
@@ -238,7 +235,7 @@ lemma todo1 {f : Fin (n+1) → ℝ} (h0 : f (Fin.ofNat (n + 1) n) = 0) :
   congr
   unfold vol
   rw [Nat.cast_sum]
-  apply sum_bij' (fun (a : ℕ) (ha : a ∈ range (j + 1)) ↦ (⟨a, sorry⟩ : Fin (n + 1))) (fun (a : Fin (n + 1)) (ha : a ∈ sweep (Fin.ofNat (n + 1) j)) => a.val)
+  apply sum_bij' (fun (a : ℕ) (ha : a ∈ range (j + 1)) ↦ (⟨a, sorry⟩ : Fin (n + 1))) (fun (a : Fin (n + 1)) (ha : a ∈ Finset.Iic (Fin.ofNat (n + 1) j)) => a.val)
   all_goals sorry
 
 lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone f)
@@ -250,16 +247,16 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
   · calc
       _ = α ^ 2 / 2 * ((∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2 /
           (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry -- use div_self (NeZero.of_pos hpos).out, sum_range, Fin.cast_val_eq_self
-      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) * vol G' (sweep (Fin.ofNat _ i))) ^ 2 /
+      _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) * vol G' (Finset.Iic (Fin.ofNat _ i))) ^ 2 /
           (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := by
         rw [todo1 G' (f := fun i ↦ f' i ^ 2)]; rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero];
       _ = α ^ 2 / 2 * ((∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) *
-          min (vol G' (sweep (Fin.ofNat _ i))) ( vol G' (sweep (Fin.ofNat _ i))ᶜ)) ^ 2 /
+          min (vol G' (Finset.Iic (Fin.ofNat _ i))) ( vol G' (Finset.Iic (Fin.ofNat _ i))ᶜ)) ^ 2 /
           (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
       _ = (∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) *
-          (α * min (vol G' (sweep (Fin.ofNat _ i))) ( vol G' (sweep (Fin.ofNat _ i))ᶜ))) ^ 2 /
+          (α * min (vol G' (Finset.Iic (Fin.ofNat _ i))) ( vol G' (Finset.Iic (Fin.ofNat _ i))ᶜ))) ^ 2 /
           (2 * (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
-      _ ≤ (∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) * |∂ G' (sweep (Fin.ofNat _ i))|) ^ 2 /
+      _ ≤ (∑ i ∈ range n, (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ (i + 1)) ^ 2) * |∂ G' (Finset.Iic (Fin.ofNat _ i))|) ^ 2 /
           (2 * (∑ i ∈ range (n + 1), f' (Fin.ofNat _ i) ^ 2 * G'.degree (Fin.ofNat _ i)) ^ 2) := sorry
       _ = (∑ (i ∈ range (n + 1)) (j ∈ range (n + 1)) with
           G'.Adj (Fin.ofNat _ i) (Fin.ofNat _ j), (f' (Fin.ofNat _ i) ^ 2 - f' (Fin.ofNat _ j) ^ 2)) ^ 2 /

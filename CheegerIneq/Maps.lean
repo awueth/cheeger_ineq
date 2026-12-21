@@ -21,14 +21,6 @@ theorem sum_fun_mul_degree_map (e : G ≃g G') (g : W → ℝ) : ∑ w : W, g w 
   intro v
   rfl
 
-theorem important (f : G ≃g G') : ⇑f ∘ ⇑f.symm = id := by
-  funext w
-  simp
-
-theorem important' (f : G ≃g G') : ⇑f.symm ∘ ⇑f = id := by
-  funext w
-  simp
-
 def myEquiv (e : G ≃g G') :
     { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 } ≃ { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } :=
   {
