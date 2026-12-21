@@ -6,10 +6,12 @@ import Mathlib.Data.Fin.Tuple.Sort
 
 open BigOperators Finset Matrix
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 noncomputable section easy
+
+variable [DecidableEq V]
 
 def g (s : Finset V) : V → ℝ :=
   (vol G univ : V → ℝ) * (Set.indicator s 1) - (vol G s : V → ℝ)
@@ -140,6 +142,35 @@ end easy
 
 noncomputable section hard
 
+-- Sum over ordered adjacent pairs, counting each edge in both orientations.
+local macro "∑ " i:ident " ∼[" g:term "] " j:ident ", " body:term:67 : term =>
+  `(∑ ($i:ident) ($j:ident) with ($g).Adj $i $j, $body)
+
+lemma sum_adj_comm (F : V → V → ℝ) : (∑ i ∼[G] j, F i j) = ∑ i ∼[G] j, F j i := by
+  apply sum_nbij' Prod.swap Prod.swap <;> simp [G.adj_comm]
+
+lemma sum_adj_add_sq_le (f : V → ℝ) : (∑ i ∼[G] j, (f i + f j) ^ 2) ≤ 4 * ∑ i, f i ^ 2 * G.degree i := by
+  calc
+    _ ≤ ∑ i ∼[G] j, 2 * (f i ^ 2 + f j ^ 2) := by
+      exact sum_le_sum fun _ _ ↦ add_sq_le
+    _ = _ := by
+      rw [← mul_sum, sum_add_distrib, sum_adj_comm G (fun _ j ↦ f j ^ 2), ← two_mul, ← mul_assoc,
+        sum_filter, sum_product]
+      norm_num [← sum_filter, ← G.neighborFinset_eq_filter, mul_comm]
+
+lemma mul_cut_eq_sum_adj [DecidableEq V] (s : Finset V) (a : ℝ) :
+    a * |∂ G s| = ∑ u ∼[G] v, if (u, v) ∈ s ×ˢ sᶜ then a else 0 := by
+  rw [univ_product_univ, ← sum_filter, filter_comm, filter_univ_mem,
+    sum_const, nsmul_eq_mul, mul_comm, Rel.interedges]
+
+lemma sweep_div_le_of_le_four_mul {a b d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ≤ 4 * d) :
+    a * b / (8 * d ^ 2) ≤ a * b / (2 * a * d) := by
+  rcases ha.eq_or_lt with ha | ha
+  · simp [← ha]
+  have hd : 0 < d := by linarith
+  apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+  nlinarith
+
 variable {n : ℕ} (hc : Fintype.card V = n+1)
 
 section
@@ -249,6 +280,29 @@ lemma sum_mul_degree_eq_sum_sub_mul_vol_Iic {f : Fin (n+1) → ℝ} (h0 : f (Fin
   rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ (fun i ↦ f i * (vol G' (Iio i) : ℝ))]
   simp [h0, hIio, show Iio (0 : Fin (n+1)) = ∅ from Iio_bot, vol_empty, sub_mul, sum_sub_distrib]
 
+lemma sum_sweep_sub_eq_posPart {f : Fin (n+1) → ℝ} (hf : Antitone f) (u v : Fin (n+1)) :
+    (∑ i : Fin n, if u ≤ i.castSucc ∧ i.castSucc < v then f i.castSucc - f i.succ else 0) =
+      (f u - f v)⁺ := by
+  let g (k : Fin (n+1)) := f (min (max k u) v)
+  calc
+    _ = ∑ i : Fin n, (g i.castSucc - g i.succ) := by
+      refine sum_congr rfl fun i _ ↦ ?_
+      grind
+    _ = g 0 - g (Fin.last n) := by
+      rw [sum_sub_distrib, sub_eq_sub_iff_add_eq_add, ← Fin.sum_univ_castSucc, Fin.sum_univ_succ]
+    _ = (f u - f v)⁺ := by
+      simp [g, max_eq_left (Fin.le_last u), min_eq_right (Fin.le_last v)]
+      rw [hf.map_inf, sup_sub, sub_self, posPart_def]
+
+lemma sum_adj_abs_sub_eq_two_mul_sum_cut {f : Fin (n+1) → ℝ} (hf : Antitone f) :
+    (∑ u ∼[G'] v, |f u - f v|) =
+      2 * ∑ i : Fin n, (f i.castSucc - f i.succ) * |∂ G' (Iic i.castSucc)| := by
+  simp_rw [mul_cut_eq_sum_adj, mem_product, mem_compl, mem_Iic, not_le]
+  rw [sum_comm]
+  simp_rw [sum_sweep_sub_eq_posPart hf, two_mul]
+  nth_rw 2 [sum_adj_comm G' (fun u v ↦ (f u - f v)⁺)]
+  simp only [← sum_add_distrib, ← posPart_neg, neg_sub, ← posPart_add_negPart]
+
 lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone f)
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
     minSweepConductance G' ^ 2 / 2 ≤ R G' f := by
@@ -279,7 +333,9 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
         exact sum_le_sum fun i _ ↦
           mul_le_mul_of_nonneg_left (alpha_mul_min_vol_le_cut G' i.castSucc) (hd i)
       _ = (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, |f' i ^ 2 - f' j ^ 2|) ^ 2 /
-          (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+          (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
+        rw [sum_adj_abs_sub_eq_two_mul_sum_cut G' (shift_pos_sq_antitone G' hf)]
+        ring
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *
           (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
           (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
@@ -287,7 +343,11 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
         simpa only [sum_filter, sum_product, sq_sub_sq, abs_mul, sq_abs] using
           sum_mul_sq_le_sq_mul_sq ((univ ×ˢ univ).filter fun p ↦ G'.Adj p.1 p.2)
             (fun p ↦ |f' p.1 + f' p.2|) (fun p ↦ |f' p.1 - f' p.2|)
-      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) := sorry
+      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *
+          (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
+          (2 * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *
+            (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) :=
+        sweep_div_le_of_le_four_mul (by positivity) (by positivity) (sum_adj_add_sq_le G' f')
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
           (2 * ∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) := by
         rw [mul_assoc (2 : ℝ), mul_left_comm (2 : ℝ)]
@@ -306,7 +366,7 @@ instance instDecidableRelFinAdj : DecidableRel (G.overFin hc).Adj := by
 -- If n = 0, then minConductance = 1 and gap = 0.
 -- maybe replace hn by Nontrivial V
 include hc in
-theorem cheegerIneq_hard (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
+theorem cheegerIneq_hard [DecidableEq V] (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
   suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' by
     rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
     exact this (G.overFin hc) (instDecidableRelFinAdj G hc)

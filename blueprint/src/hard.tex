@@ -116,7 +116,7 @@ each of which is justified by its own lemma.
     & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2) \vol(S_i)\right)^2}{\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} & \ref{lem:sum_by_parts} \\
     & =\frac{\alpha_G^2}{2} \frac{\left(\sum_{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2) \min\{\vol(S_{i}), \vol(S_{i}^c)\}\right)^2}{\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
     & \leq \frac{\left(\sum_{i=0}^{n-1}(g_+(i)^2-g_+(i+1)^2)|\partial(S_i)|\right)^2}{2\left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
-    & = \frac{\left(\sum_{i \sim j, i<j} g_+(i)^2-g_+(j)^2\right)^2}{8 \left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
+    & = \frac{\left(\sum_{i \sim j} |g_+(i)^2-g_+(j)^2|\right)^2}{8 \left(\sum_{i=0}^{n} g_+(i)^2 d(i)\right)^2} \\
     & \leq \frac{\left(\sum_{i \sim j}(g_+(i)+g_+(j))^2\right)\left(\sum_{i \sim j}(g_+(i)-g_+(j))^2\right)}{2 \left(\sum_{i=0}^{n}g_+(i)^2 d(i)\right)\left(\sum_{i \sim j}(g_+(i)+g_+(j))^2\right)} \\
     & =\frac{\sum_{i \sim j}(g_+(i)-g_+(j))^2}{2 \sum_{i=0}^{n} g_+(i)^2 d(i)} \\
     & =R(g_+).
@@ -195,61 +195,68 @@ each of which is justified by its own lemma.
   
   \begin{lemma}
   \label{lem:foo1}
-  For any function \( f : \{ 1,\dots,n \} \to \mathbb{R} \),
+  \lean{sum_adj_abs_sub_eq_two_mul_sum_cut}
+  \uses{def:sweep}
+  \leanok
+  For any nonincreasing function \( f : \{ 0,\dots,n \} \to \mathbb{R} \),
   \begin{align*}
-    \sum_{i=0}^{n-1}(f(i)^2-f(i+1)^2)|\partial(S_i)| = \sum_{i \sim j} f(i)^2-f(j)^2
+    \sum_{i=0}^{n-1}(f(i)-f(i+1))|\partial(S_i)| = \frac{1}{2} \sum_{i \sim j} |f(i)-f(j)|
   \end{align*}
   \end{lemma}
   \begin{proof}
+  \leanok
   \begin{align*}
     \sum_{i=0}^{n-1}(f(i)-f(i+1))|\partial(S_i)|
     &= \sum_{i=0}^{n-1}(f(i)-f(i+1)) \sum_{j=0}^{i} \sum_{k=i+1}^{n} 1_{j \sim k} \\
     &= \sum_{j=0}^{n-1} \sum_{k=j+1}^{n} 1_{j \sim k} \sum_{i=j}^{k-1} (f(i)-f(i+1)) \\
     &= \sum_{j=0}^{n-1} \sum_{k=j+1}^{n} 1_{j \sim k} (f(j)-f(k)) \\
-    &= \sum_{i \sim j, i<j} (f(i)-f(j))
+    &= \sum_{i \sim j, i<j} (f(i)-f(j)) = \frac{1}{2} \sum_{i \sim j} |f(i)-f(j)|
   \end{align*}
   \end{proof}
   
   \begin{lemma}
   \label{lem:foo2}
-  For any function \( f : \{ 1,\dots,n \} \to \mathbb{R} \),
+  For any function \( f : \{ 0,\dots,n \} \to \mathbb{R} \),
   \[
-    \left(\sum_{i \sim j, i<j} f(i)^2-f(j)^2\right)^2 \leq \frac 1 2 \left(\sum_{i \sim j}\left(f(i)+f(j)\right)^2\right)\left(\sum_{i \sim j}\left(f(i)-f(j)\right)^2\right)
+    \left(\sum_{i \sim j} |f(i)^2-f(j)^2|\right)^2 \leq \left(\sum_{i \sim j}\left(f(i)+f(j)\right)^2\right)\left(\sum_{i \sim j}\left(f(i)-f(j)\right)^2\right)
   \]
   \end{lemma}
   \begin{proof}
-  This is an application of the Cauchy-Schwarz inequality to the matrices \( X(i,j) = 1_{i \sim j}(f(i) + f(j)) \) and \( Y(i,j) = 1_{i \sim j, i<j}(f(i) - f(j)) \). Their Frobenius inner product is
+  This is an application of the Cauchy-Schwarz inequality to the matrices \( X(i,j) = 1_{i \sim j}\allowbreak|f(i) + f(j)| \) and \( Y(i,j) = 1_{i \sim j}\allowbreak|f(i) - f(j)| \). Their Frobenius inner product is
   \begin{align*}
     \langle X, Y\rangle_{F} 
     &= \sum_{i, j} X^T(i, j) Y(i, j) \\
-    &= \sum_{i, j} 1_{i \sim j, i<j}(f(i)+f(j))(f_{+}(i)-f(j)) \\
-    &= \sum_{i \sim j, i<j} f(i)^2-f(j)^2 .
+    &= \sum_{i, j} 1_{i \sim j}|f(i)+f(j)|\,|f(i)-f(j)| \\
+    &= \sum_{i \sim j} |f(i)^2-f(j)^2| .
   \end{align*}
   
   The Frobenius norm of \( X \) is
   \[
     \|X\|_F^2 = \sum_{i, j} X(i, j)^2 = \sum_{i, j} 1_{i \sim j}\left(f(i)+f(j)\right)^2 = \sum_{i \sim j}\left(f(i)+f(j)\right)^2.	
   \]
-  Analogously for \( Y \) we have \( \|Y\|_F^2 = \frac{1}{2} \sum_{i \sim j}\left(f(i)-f(j)\right)^2 \). The lemma follows from the Cauchy-Schwarz inequality \( \langle X, Y\rangle_{F}^2 \leq\|X\|_F^2\|Y\|_F^2 \).
+  Analogously for \( Y \) we have \( \|Y\|_F^2 = \sum_{i \sim j}\left(f(i)-f(j)\right)^2 \). The lemma follows from the Cauchy-Schwarz inequality \( \langle X, Y\rangle_{F}^2 \leq\|X\|_F^2\|Y\|_F^2 \).
   
   
   \end{proof}
   
   \begin{lemma}
   \label{lem:foo3}
-  For any function \( f : \{ 1,\dots,n \} \to \mathbb{R} \),
+  \lean{sum_adj_add_sq_le}
+  \leanok
+  For any function \( f : \{ 0,\dots,n \} \to \mathbb{R} \),
   \[
     \sum_{i \sim j}(f(i)+f(j))^2 \leq 4 \sum_{i=0}^{n} f(i)^2 d_i
   \]
   \end{lemma}
   \begin{proof}
+  \leanok
   Using the theorem add\_sq\_le which states that \( (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2) \) for any \(a, b\) in a ring:
   \begin{align*}
     \sum_{i \sim j}(f(i)+f(j))^2
     &\leq \sum_{i \sim j}2(f(i)^2 + f(j)^2) \\
     &= 2 \sum_{i=0}^{n} \sum_{j=0}^{n} 1_{i \sim j} (f(i)^2 + f(j)^2) \\
     &= 2 \sum_{i=0}^{n} f(i)^{2} \sum_{j=0}^{n} 1_{i \sim j} + 2 \sum_{j=0}^{n} f(j)^{2} \sum_{i=0}^{n} 1_{i \sim j}  \\
-    &= 4 \sum_{i=0}^{n-1} f(i)^2 d(i).
+    &= 4 \sum_{i=0}^{n} f(i)^2 d(i).
   \end{align*}
   \end{proof}
   
