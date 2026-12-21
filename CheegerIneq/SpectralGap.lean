@@ -12,7 +12,7 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 noncomputable section
 
-abbrev R (f : V → ℝ) : ℝ := (∑ (u) (v) with G.Adj u v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v)
+abbrev R (f : V → ℝ) : ℝ := (∑ u ∼[G] v, (f u - f v) ^ 2) / (2 * ∑ v, f v ^ 2 * G.degree v)
 
 theorem R_eq_lapMatrix_div_degMatrix [DecidableEq V] (f : V → ℝ) : R G f = f ⬝ᵥ G.lapMatrix ℝ *ᵥ f / f ⬝ᵥ G.degMatrix ℝ *ᵥ f := by
   rw [R, Finset.sum_filter, Finset.sum_product, ← Matrix.toLinearMap₂'_apply',

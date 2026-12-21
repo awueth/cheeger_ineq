@@ -92,3 +92,9 @@ theorem min_le_mediant' {a b c d : ℝ} : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 
     · apply min_le_mediant
       · positivity
       · positivity
+
+lemma pos_div_le_or_pos_div_le {a b c d t : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hc : 0 ≤ c) (hd : 0 ≤ d) (hcd : 0 < c + d) (h : (a + b) / (c + d) ≤ t) :
+    (0 < c ∧ a / c ≤ t) ∨ (0 < d ∧ b / d ≤ t) := by
+  rcases hc.eq_or_lt with rfl | hc <;> rcases hd.eq_or_lt with rfl | hd <;>
+    simp_all [div_le_iff₀, mul_add] <;> grind

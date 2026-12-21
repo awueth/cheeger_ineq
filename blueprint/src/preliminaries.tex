@@ -8,7 +8,7 @@ From now on let \( G \) be a simple graph on finite vertex set \( V \). Furtherm
   \leanok
   The volume of \( S \) is defined as
     \[
-      \vol(S) = \sum_{v \in V} d(v),
+      \vol(S) = \sum_{v \in S} d(v),
     \]
     where \( d(v) \) denotes the degree of the vertex \( v \).
   \end{definition}
@@ -88,8 +88,9 @@ Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of ed
   \label{def:rayleigh}
   \lean{R}
   \leanok
+  We take \( R_G(f) = 0 \) if the denominator vanishes. Otherwise
   \[
-    R_G(f) := \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v) d(v)}
+    R_G(f) := \frac{\sum_{u \sim v} (f(u) - f(v))^2}{2 \sum_{v} f(v)^2 d(v)}
   \]
 \end{definition}
 
