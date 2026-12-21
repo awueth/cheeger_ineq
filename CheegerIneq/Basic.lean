@@ -221,6 +221,10 @@ lemma shift_pos_sq_antitone {f : Fin (n+1) → ℝ} (hf : Monotone f) :
   simp only [Pi.posPart_apply, shift]
   exact posPart_mono (sub_le_sub_left (hf hij) _)
 
+lemma shift_neg_sq_monotone {f : Fin (n+1) → ℝ} (hf : Monotone f) :
+    Monotone (fun i ↦ (shift G' f)⁻ i ^ 2) :=
+  fun _ _ h ↦ pow_le_pow_left₀ (negPart_nonneg _) (negPart_anti (sub_le_sub_left (hf h) _)) _
+
 theorem shift_pos_n_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) :
     (shift G' f)⁺ (Fin.last n) = 0 := by
   rw [Pi.posPart_apply, posPart_eq_zero, shift, sub_nonpos]
@@ -240,31 +244,22 @@ theorem sum_sq_deg_le {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0
   rw [← mul_sum, ← mul_sum, ← mul_sum, hf, mul_zero, mul_zero, sub_zero, le_add_iff_nonneg_left]
   positivity
 
-theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0) (_ : 0 < ∑ i, f i ^ 2 * G'.degree i) :
-    min (R G' (shift G' f)⁺) (R G' (shift G' f)⁻) ≤ R G' f := by
-  set g := shift G' f with hg
-
-  have h1 (i j : Fin (n+1)) : (g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2 ≤ (f i - f j) ^ 2 := by
-    calc
-      _ ≤ (g i - g j) ^ 2 := by simp [posPart_sub_sq_add_negPart_sub_sq]
-      _ = (f i - f j) ^ 2 := by simp_rw [hg, shift]; nlinarith
-  have h2 : ∑ i, f i ^ 2 * G'.degree i ≤ ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i := by
-    calc
-      _ ≤ ∑ i, g i ^ 2 * G'.degree i := sum_sq_deg_le G' hf
-      _ = ∑ i, (g⁺ i - g⁻ i) ^ 2 * G'.degree i := by simp_rw [Pi.posPart_apply, Pi.negPart_apply, posPart_sub_negPart]
-      _ ≤ ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i := by
-       gcongr;
-       rw [Pi.posPart_apply, Pi.negPart_apply];
-       exact sub_sq_le_sq_add_sq (posPart_nonneg g _) (negPart_nonneg g _);
-  calc
-    _ ≤ (∑ i ∼[G'] j, ((g⁺ i - g⁺ j) ^ 2) + ∑ i ∼[G'] j, ((g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, g⁺ i ^ 2 * G'.degree i + 2 * ∑ i, g⁻ i ^ 2 * G'.degree i) := by
-      apply min_le_mediant'; repeat positivity;
-    _ = (∑ i ∼[G'] j, ((g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
-      simp_rw [← mul_add, ← sum_add_distrib, add_mul];
-    _ ≤ (∑ i ∼[G'] j, (f i - f j) ^ 2) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
-      gcongr; simp_rw [h1]
-    _ ≤ (∑ i ∼[G'] j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
-    _ = R G' f := rfl
+theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0)
+    (hpos : 0 < ∑ i, f i ^ 2 * G'.degree i) :
+    (0 < ∑ i, (shift G' f)⁺ i ^ 2 * G'.degree i ∧ R G' (shift G' f)⁺ ≤ R G' f) ∨
+    (0 < ∑ i, (shift G' f)⁻ i ^ 2 * G'.degree i ∧ R G' (shift G' f)⁻ ≤ R G' f) := by
+  let g := shift G' f
+  have hdeg : ∑ i, f i ^ 2 * G'.degree i ≤ ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i := by
+    apply (sum_sq_deg_le G' hf).trans
+    gcongr with i
+    simpa using sub_sq_le_sq_add_sq (posPart_nonneg (g i)) (negPart_nonneg (g i))
+  nth_rw 2 [← mul_pos_iff_of_pos_left two_pos]
+  rw [← mul_pos_iff_of_pos_left two_pos]
+  apply pos_div_le_or_pos_div_le <;> try positivity
+  · simpa [add_mul, sum_add_distrib, mul_add] using mul_pos two_pos (hpos.trans_le hdeg)
+  · simp_rw [R, ← mul_add, ← sum_add_distrib, ← add_mul]
+    gcongr with p
+    simpa [g, shift, sub_sq_comm] using posPart_sub_sq_add_negPart_sub_sq (g p.1) (g p.2)
 
 lemma sum_mul_degree_eq_sum_sub_mul_vol_Iic {f : Fin (n+1) → ℝ} (h0 : f (Fin.last n) = 0) :
     ∑ i, f i * G'.degree i =
@@ -278,6 +273,17 @@ lemma sum_mul_degree_eq_sum_sub_mul_vol_Iic {f : Fin (n+1) → ℝ} (h0 : f (Fin
   simp_rw [hdeg, mul_sub, sum_sub_distrib]
   rw [Fin.sum_univ_castSucc, Fin.sum_univ_succ (fun i ↦ f i * (vol G' (Iio i) : ℝ))]
   simp [h0, hIio, show Iio (0 : Fin (n+1)) = ∅ from Iio_bot, vol_empty, sub_mul, sum_sub_distrib]
+
+lemma sum_mul_degree_eq_sum_sub_mul_vol_compl_Iic {f : Fin (n+1) → ℝ} (h0 : f 0 = 0) :
+    ∑ i, f i * G'.degree i =
+      ∑ i : Fin n, (f i.succ - f i.castSucc) * vol G' (Iic i.castSucc)ᶜ := by
+  have hdeg (i) : (G'.degree i : ℝ) = (vol G' (Ici i) : ℝ) - vol G' (Ioi i) := by
+    rw [vol, ← insert_Ioi, sum_insert (by simp), Nat.cast_add, vol, add_sub_cancel_right]
+  have hIci (i : Fin n) : Ici i.succ = Ioi i.castSucc := by ext; simp [Fin.castSucc_lt_iff_succ_le]
+  have hcompl (i : Fin (n+1)) : (Iic i)ᶜ = Ioi i := by ext; simp
+  simp_rw [hdeg, mul_sub, sum_sub_distrib]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_castSucc (fun i ↦ f i * (vol G' (Ioi i) : ℝ))]
+  simp [h0, hIci, hcompl, show Ioi (Fin.last n) = ∅ from Ioi_top, vol_empty, sub_mul, sum_sub_distrib]
 
 lemma sum_sweep_sub_eq_posPart {f : Fin (n+1) → ℝ} (hf : Antitone f) (u v : Fin (n+1)) :
     (∑ i : Fin n, if u ≤ i.castSucc ∧ i.castSucc < v then f i.castSucc - f i.succ else 0) =
@@ -302,65 +308,56 @@ lemma sum_adj_abs_sub_eq_two_mul_sum_cut {f : Fin (n+1) → ℝ} (hf : Antitone 
   nth_rw 2 [sum_adj_comm G' (fun u v ↦ (f u - f v)⁺)]
   simp only [← sum_add_distrib, ← posPart_neg, neg_sub, ← posPart_add_negPart]
 
+lemma sum_adj_abs_sub_eq_two_mul_sum_abs_mul_cut {f : Fin (n+1) → ℝ}
+    (hf : Antitone f ∨ Monotone f) :
+    (∑ u ∼[G'] v, |f u - f v|) =
+      2 * ∑ i : Fin n, |f i.castSucc - f i.succ| * |∂ G' (Iic i.castSucc)| := by
+  rcases hf with hf | hf
+  · simpa only [abs_of_nonneg (sub_nonneg.mpr (hf Fin.castSucc_lt_succ.le))] using
+      sum_adj_abs_sub_eq_two_mul_sum_cut G' hf
+  · simpa only [abs_of_nonpos (sub_nonpos.mpr (hf Fin.castSucc_lt_succ.le)), neg_sub,
+      neg_sub_neg, abs_sub_comm] using sum_adj_abs_sub_eq_two_mul_sum_cut G' hf.neg
+
+lemma minSweepConductance_sq_div_two_le_R_of_sweep {f' : Fin (n+1) → ℝ}
+    (hpos : 0 < ∑ i, f' i ^ 2 * G'.degree i)
+    (hf' : Antitone (fun i ↦ f' i ^ 2) ∨ Monotone (fun i ↦ f' i ^ 2))
+    (hvol : ∑ i, f' i ^ 2 * G'.degree i = ∑ i : Fin n, |f' i.castSucc ^ 2 - f' i.succ ^ 2| *
+      min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ)) :
+    minSweepConductance G' ^ 2 / 2 ≤ R G' f' := by
+  set d := ∑ i, f' i ^ 2 * G'.degree i
+  rw [R, div_mul_eq_div_div_swap, div_le_div_iff_of_pos_right two_pos, le_div_iff₀ hpos,
+    ← mul_le_mul_iff_right₀ (show 0 < 4 * d by positivity)]
+  calc
+    _ = (2 * ((minSweepConductance G' : ℝ) * d)) ^ 2 := by ring
+    _ ≤ (∑ i ∼[G'] j, |f' i ^ 2 - f' j ^ 2|) ^ 2 := by
+      rw [sum_adj_abs_sub_eq_two_mul_sum_abs_mul_cut G' hf', hvol, mul_sum]
+      simp_rw [mul_left_comm (minSweepConductance G' : ℝ)]
+      gcongr; apply alpha_mul_min_vol_le_cut
+    _ ≤ (∑ i ∼[G'] j, (f' i + f' j) ^ 2) * (∑ i ∼[G'] j, (f' i - f' j) ^ 2) := by
+      simpa only [abs_mul, sq_abs, sq_sub_sq] using
+        sum_mul_sq_le_sq_mul_sq ((univ ×ˢ univ).filter fun p ↦ G'.Adj p.1 p.2)
+          (fun p ↦ |f' p.1 + f' p.2|) (fun p ↦ |f' p.1 - f' p.2|)
+    _ ≤ _ := mul_le_mul_of_nonneg_right (sum_adj_add_sq_le G' f') (by positivity)
+
 lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone f)
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
     minSweepConductance G' ^ 2 / 2 ≤ R G' f := by
-  set α := minSweepConductance G'
-  set f' := (shift G' f)⁺ with hf'
-  rcases min_le_iff.1 (min_pos_neg_le_gap G' h0 hpos) with h | h
-  · calc
-      _ = α ^ 2 / 2 * ((∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2 /
-          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
-      _ = α ^ 2 / 2 * ((∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) * vol G' (Iic i.castSucc)) ^ 2 /
-          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
-        rw [sum_mul_degree_eq_sum_sub_mul_vol_Iic G' (f := fun i ↦ f' i ^ 2)]
-        rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero]
-      _ = α ^ 2 / 2 * ((∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) *
-          min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ)) ^ 2 /
-          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
-        congr 3
-        refine sum_congr rfl fun i _ ↦ ?_
-        by_cases hi : r G' ≤ i.castSucc
-        · simp [hf', shift, hf hi, hf (hi.trans i.castSucc_lt_succ.le)]
-        · rw [r_le_iff] at hi
-          rw [min_eq_left (le_of_not_ge hi)]
-      _ = (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) *
-          (α * min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ))) ^ 2 /
-          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
-        rw [div_mul_div_comm, ← mul_pow, mul_sum]
-        simp_rw [mul_left_comm (α : ℝ)]
-      _ ≤ (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) * |∂ G' (Iic i.castSucc)|) ^ 2 /
-          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
-        have hd (i : Fin n) : 0 ≤ f' i.castSucc ^ 2 - f' i.succ ^ 2 :=
-          sub_nonneg.mpr (shift_pos_sq_antitone G' hf i.castSucc_lt_succ.le)
-        apply div_le_div_of_nonneg_right _ (by positivity)
-        apply pow_le_pow_left₀ (sum_nonneg fun i _ ↦ mul_nonneg (hd i) (by positivity))
-        exact sum_le_sum fun i _ ↦
-          mul_le_mul_of_nonneg_left (alpha_mul_min_vol_le_cut G' i.castSucc) (hd i)
-      _ = (∑ i ∼[G'] j, |f' i ^ 2 - f' j ^ 2|) ^ 2 /
-          (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
-        rw [sum_adj_abs_sub_eq_two_mul_sum_cut G' (shift_pos_sq_antitone G' hf)]
-        ring
-      _ ≤ (∑ i ∼[G'] j, (f' i + f' j) ^ 2) *
-          (∑ i ∼[G'] j, (f' i - f' j) ^ 2) /
-          (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
-        apply div_le_div_of_nonneg_right _ (by positivity)
-        simpa only [sum_filter, sum_product, sq_sub_sq, abs_mul, sq_abs] using
-          sum_mul_sq_le_sq_mul_sq ((univ ×ˢ univ).filter fun p ↦ G'.Adj p.1 p.2)
-            (fun p ↦ |f' p.1 + f' p.2|) (fun p ↦ |f' p.1 - f' p.2|)
-      _ ≤ (∑ i ∼[G'] j, (f' i + f' j) ^ 2) *
-          (∑ i ∼[G'] j, (f' i - f' j) ^ 2) /
-          (2 * (∑ i ∼[G'] j, (f' i + f' j) ^ 2) *
-            (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) :=
-        sweep_div_le_of_le_four_mul (by positivity) (by positivity) (sum_adj_add_sq_le G' f')
-      _ ≤ (∑ i ∼[G'] j, (f' i - f' j) ^ 2) /
-          (2 * ∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) := by
-        rw [mul_assoc (2 : ℝ), mul_left_comm (2 : ℝ)]
-        exact mul_div_mul_left_le (by positivity)
-      _ ≤ R G' f := h
-  · calc
-      _ ≤ R G' ((shift G' f)⁻) := sorry
-      _ ≤ R G' f := h
+  rcases min_pos_neg_le_gap G' h0 hpos with ⟨hp, h⟩ | ⟨hn, h⟩
+  · have hm := shift_pos_sq_antitone G' hf
+    refine (minSweepConductance_sq_div_two_le_R_of_sweep G' hp (.inl hm) ?_).trans h
+    refine (sum_mul_degree_eq_sum_sub_mul_vol_Iic G' ?_).trans (sum_congr rfl fun i _ ↦ ?_)
+    · simp [shift_pos_n_eq_zero G' hf]
+    by_cases hi : r G' ≤ i.castSucc
+    · simp [shift, hf hi, hf (hi.trans i.castSucc_lt_succ.le)]
+    rw [min_eq_left (le_of_not_ge (mt (r_le_iff G').mpr hi)),
+      abs_of_nonneg (sub_nonneg.mpr (hm i.castSucc_lt_succ.le))]
+  · have hm := shift_neg_sq_monotone G' hf
+    refine (minSweepConductance_sq_div_two_le_R_of_sweep G' hn (.inr hm) ?_).trans h
+    refine (sum_mul_degree_eq_sum_sub_mul_vol_compl_Iic G' ?_).trans (sum_congr rfl fun i _ ↦ ?_)
+    · simp [shift_neg_0_eq_zero G' hf]
+    rcases le_or_gt (r G') i.castSucc with hi | hi
+    · rw [min_eq_right ((r_le_iff G').mp hi), abs_of_nonpos (sub_nonpos.mpr (hm i.castSucc_lt_succ.le)), neg_sub]
+    simp [shift, hf hi.le, hf (Fin.castSucc_lt_iff_succ_le.mp hi)]
 
 end
 
