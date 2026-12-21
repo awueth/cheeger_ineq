@@ -159,6 +159,18 @@ theorem minConductance_le_minSweepConductance :
   intro s _
   use s
 
+lemma alpha_mul_min_vol_le_cut (i : Fin (n+1)) :
+    (minSweepConductance G' : ℝ) * min (vol G' (Iic i)) (vol G' (Iic i)ᶜ) ≤ |∂ G' (Iic i)| := by
+  by_cases hi : Iic i = univ
+  · simp [hi, vol_empty]
+  have hα : (minSweepConductance G' : ℝ) ≤ conductance G' (Iic i) := by
+    apply NNReal.coe_le_coe.mpr
+    apply inf'_le
+    exact Set.mem_toFinset.mpr ⟨i, rfl⟩
+  rw [conductance, ite_eq_left ⟨nonempty_Iic, ssubset_univ_iff.mpr hi⟩,
+    NNReal.coe_div, NNReal.coe_natCast, NNReal.coe_natCast] at hα
+  exact mul_le_of_le_div₀ (by positivity) (by positivity) hα
+
 lemma nonempty_helper :
     {i : Fin (n+1) | vol G' (Finset.Iic i) ≤ vol G' (Finset.Iic i)ᶜ}.toFinset.Nonempty := by
   simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_ofPred_eq]
@@ -171,6 +183,13 @@ def r : Fin (n+1) :=
   {i : Fin (n+1) | vol G' (Finset.Iic i) ≤ vol G' (Finset.Iic i)ᶜ}.toFinset.max' (nonempty_helper G')
 
 def shift (f : Fin (n+1) → ℝ) : Fin (n+1) → ℝ := fun i ↦ f (r G') - f i
+
+lemma shift_pos_sq_antitone {f : Fin (n+1) → ℝ} (hf : Monotone f) :
+    Antitone (fun i ↦ (shift G' f)⁺ i ^ 2) := by
+  intro i j hij
+  apply pow_le_pow_left₀ (posPart_nonneg (shift G' f) _)
+  simp only [Pi.posPart_apply, shift]
+  exact posPart_mono (sub_le_sub_left (hf hij) _)
 
 theorem shift_pos_n_eq_zero {f : Fin (n+1) → ℝ} (hf : Monotone f) :
     (shift G' f)⁺ (Fin.last n) = 0 := by
@@ -252,7 +271,13 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
         rw [div_mul_div_comm, ← mul_pow, mul_sum]
         simp_rw [mul_left_comm (α : ℝ)]
       _ ≤ (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) * |∂ G' (Iic i.castSucc)|) ^ 2 /
-          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
+        have hd (i : Fin n) : 0 ≤ f' i.castSucc ^ 2 - f' i.succ ^ 2 :=
+          sub_nonneg.mpr (shift_pos_sq_antitone G' hf i.castSucc_lt_succ.le)
+        apply div_le_div_of_nonneg_right _ (by positivity)
+        apply pow_le_pow_left₀ (sum_nonneg fun i _ ↦ mul_nonneg (hd i) (by positivity))
+        exact sum_le_sum fun i _ ↦
+          mul_le_mul_of_nonneg_left (alpha_mul_min_vol_le_cut G' i.castSucc) (hd i)
       _ = (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, |f' i ^ 2 - f' j ^ 2|) ^ 2 /
           (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *

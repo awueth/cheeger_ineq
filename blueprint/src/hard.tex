@@ -179,15 +179,18 @@ each of which is justified by its own lemma.
   
   \begin{lemma}
   \label{lem:alpha_mul_min_vol_le_cut}
+  \lean{alpha_mul_min_vol_le_cut}
+  \leanok
   \(\alpha_G \min\{ \vol(S_i), \vol(S_i^c) \} \leq |\partial(S_i)|\) for any \( i \).
   \end{lemma}
   \begin{proof}
-  
-  \begin{align*}
-    \alpha_G \min\{ \vol(S_i), \vol(S_i^c) \}
-    &= \min_j \frac{|\partial S_j|}{\min\{ \vol(S_j), \vol(S_j^c) \}} \min\{ \vol(S_i), \vol(S_i^c) \} \\
-    &\leq \frac{|\partial S_i|}{\min\{ \vol(S_i), \vol(S_i^c) \}} \min\{ \vol(S_i), \vol(S_i^c) \}.
-  \end{align*}
+  \uses{def:minSweepConductance, def:conductance}
+  \leanok
+  Let \(m_i = \min\{\vol(S_i), \vol(S_i^c)\}\).
+  If \(m_i = 0\), the left-hand side is zero.
+  Otherwise \(S_i\) is a nonempty proper subset of \(V\), so
+  \(\alpha_G \leq \varphi(S_i) = |\partial S_i| / m_i\).
+  Multiplying by \(m_i\) gives the result.
   \end{proof}
   
   \begin{lemma}
