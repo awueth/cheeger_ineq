@@ -248,14 +248,25 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
           (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
       _ = (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) *
           (α * min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ))) ^ 2 /
-          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+          (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
+        rw [div_mul_div_comm, ← mul_pow, mul_sum]
+        simp_rw [mul_left_comm (α : ℝ)]
       _ ≤ (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) * |∂ G' (Iic i.castSucc)|) ^ 2 /
           (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
-      _ = (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i ^ 2 - f' j ^ 2)) ^ 2 /
-          (4 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
-      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (4 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ = (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, |f' i ^ 2 - f' j ^ 2|) ^ 2 /
+          (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *
+          (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
+          (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
+        apply div_le_div_of_nonneg_right _ (by positivity)
+        simpa only [sum_filter, sum_product, sq_sub_sq, abs_mul, sq_abs] using
+          sum_mul_sq_le_sq_mul_sq ((univ ×ˢ univ).filter fun p ↦ G'.Adj p.1 p.2)
+            (fun p ↦ |f' p.1 + f' p.2|) (fun p ↦ |f' p.1 - f' p.2|)
       _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) := sorry
-      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) / (2 * ∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) := sorry
+      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
+          (2 * ∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) := by
+        rw [mul_assoc (2 : ℝ), mul_left_comm (2 : ℝ)]
+        exact mul_div_mul_left_le (by positivity)
       _ ≤ R G' f := h
   · calc
       _ ≤ R G' ((shift G' f)⁻) := sorry
