@@ -54,17 +54,17 @@ Since this holds for arbitrary nonzero functions \( f \) with \( \sum_{v} f(v)d(
   \lean{shift}
   \leanok
   \uses{def:sweep, def:vol}
-  Let \( r \) be the largest integer such that \( \vol(S_r) \leq \vol(S_r^c) \). 
+  Let \( r \) be the smallest integer such that \( \vol(S_r^c) \leq \vol(S_r) \).
   Notice how such an integer always exists. 
-  Define \( f : \{0,...,n\} \to \mathbb R\) by
+  Define \( g : \{0,...,n\} \to \mathbb R\) by
   \[
-    f(i) := g(i) - g(r),
+    g(i) := f(r) - f(i),
   \]
-  and denote by \( f_+ \) and \( f_- \) the positive and negative part respectively.
+  and denote by \( g_+ \) and \( g_- \) the positive and negative part respectively.
 \end{definition}
 
-We will show that both \( \alpha_G^2 / 2 \leq R_G(f_-) \) and \( \alpha_G^2 / 2 \leq R_G(f_+) \).
-The following lemma shows that this is sufficient to prove \( \alpha_G^2 / 2 \leq \lambda_G \).
+We will show that \( \alpha_G^2 / 2 \leq R_G(g_-) \) and \( \alpha_G^2 / 2 \leq R_G(g_+) \) whenever the respective denominator is positive.
+To prove \( \alpha_G^2 / 2 \leq \lambda_G \), we need the following lemma with the minimum taken over the parts with positive denominator.
 
 \begin{lemma}
   \label{lem:min_Rfp_Rfn_le_gap}
@@ -72,7 +72,7 @@ The following lemma shows that this is sufficient to prove \( \alpha_G^2 / 2 \le
   \uses{def:gap, def:shift}
   \leanok
   \[
-    \min\{ R_G(f_-), R_G(f_+) \} \leq R_G(f) .
+    \min\{ R_G(g_-), R_G(g_+) \} \leq R_G(f) .
   \]
 \end{lemma}
 \begin{proof}
@@ -151,30 +151,30 @@ each of which is justified by its own lemma.
   \label{lem:support}
   For all \( i \in \{ 0,1,\dots,n \} \),
   \begin{align*}
-    g_+(i) \vol(S_i) &= g_+(i) \min\{ \vol(S_i), \vol(S_i)^c \} \\
-    g_-(i) \vol(S_i^c) &= g_-(i) \min\{ \vol(S_i), \vol(S_i)^c \}.
+    g_+(i) \vol(S_i) &= g_+(i) \min\{ \vol(S_i), \vol(S_i^c) \} \\
+    g_-(i) \vol(S_i^c) &= g_-(i) \min\{ \vol(S_i), \vol(S_i^c) \}.
   \end{align*}
   \end{lemma}
   \begin{proof}
-  Recall that \( r \) is the largest number such that \( \vol(S_{r}) \leq \vol(S_{r}^{c}) \). We claim that \( \vol(S_i) \leq \vol(S_i^c) \) if and only if \( i \leq r \). Using the claim and the monotonicity of \( f \) the lemma follows:
+  Recall that \( r \) is the smallest number such that \( \vol(S_{r}^{c}) \leq \vol(S_{r}) \). We claim that \( \vol(S_i^c) \leq \vol(S_i) \) if and only if \( r \leq i \). Using the claim and the monotonicity of \( f \) the lemma follows
   \begin{align*}
     \vol(S_i^c) \leq \vol(S_i) \implies r \leq i \implies f(r) - f(i) \leq 0 \implies g_+(i) = 0 \\
-    \vol(S_i) \leq \vol(S_i^c) \implies i \leq r \implies f(r) - f(i) \geq 0 \implies g_-(i) = 0.
+    \vol(S_i) < \vol(S_i^c) \implies i < r \implies f(r) - f(i) \geq 0 \implies g_-(i) = 0.
   \end{align*}
   
-  \emph{Proof of claim:} If \( \vol(S_i) \leq \vol(S_i^c)  \) then \( i \leq r \) by definition of \( r \).
-  Assume that \( i \leq r \), by monotonicity of \( \vol \) we have \( \vol(S_{i}) \leq \vol(S_{r}) \) and \( \vol(S_{r}^{c}) \leq \vol(S_{i}^{c}) \). Together with the definition of \( r \) this implies \( \vol(S_{i}) \leq \vol(S_{r}) \leq \vol(S_{r}^{c}) \leq \vol(S_{i}^{c}) \).
+  \emph{Proof of claim.} If \( \vol(S_i^c) \leq \vol(S_i) \) then \( r \leq i \) by definition of \( r \).
+  Assume that \( r \leq i \). By monotonicity of \( \vol \) we have \( \vol(S_{r}) \leq \vol(S_{i}) \) and \( \vol(S_{i}^{c}) \leq \vol(S_{r}^{c}) \). Together with the definition of \( r \) this implies \( \vol(S_{i}^{c}) \leq \vol(S_{r}^{c}) \leq \vol(S_{r}) \leq \vol(S_{i}) \).
   \end{proof}
   
   \begin{remark}
-  Lemma \ref{lem:support} does not prove 
+  The same argument as in Lemma \ref{lem:support} shows that for \( i < n \)
   \begin{align*}
-    g_+(i+1) \vol(S_i) = g_+(i+1) \min\{ \vol(S_i), \vol(S_i)^c \} \\
-    g_-(i+1) \vol(S_i^c) = g_-(i+1) \min\{ \vol(S_i), \vol(S_i)^c \}.
+    g_+(i+1) \vol(S_i) = g_+(i+1) \min\{ \vol(S_i), \vol(S_i^c) \} \\
+    g_-(i+1) \vol(S_i^c) = g_-(i+1) \min\{ \vol(S_i), \vol(S_i^c) \}.
   \end{align*}
-  For the positive part that is no problem since if \( r \leq i \) also \( r \leq i + 1 \) and thus the same argument as before applies. For the negative part however we have the problem that \( \vol(S_r) \leq \vol(S_r^c) \) but \( g_{-}(r+1) = f(r) - f(r+1) \) can only be nonnegative if \( f(r) = f(r+1) \).
-  
-  Chung avoids working with \( g_{-} \) all together by assuming without loss of generality that \( R_{G}(g_{+}) \leq R_{G}(g_{-}) \) \cite{chungspectral}. It is not clear to us how this is justified.
+  For the positive part that is no problem since if \( r \leq i \) also \( r \leq i + 1 \) and thus the same argument as before applies. For the negative part, if \( i < r \) then \( i+1 \leq r \) and hence \( g_-(i+1) = 0 \).
+
+  Chung \cite{chungspectral} takes \( r \) to be the largest integer such that \( \vol(S_r) \leq \vol(S_r^c) \) and assumes without loss of generality that \( R_G(g_+) \leq R_G(g_-) \).
   \end{remark}
   
   \begin{lemma}

@@ -199,15 +199,18 @@ lemma alpha_mul_min_vol_le_cut (i : Fin (n+1)) :
   exact mul_le_of_le_div₀ (by positivity) (by positivity) hα
 
 lemma nonempty_helper :
-    {i : Fin (n+1) | vol G' (Finset.Iic i) ≤ vol G' (Finset.Iic i)ᶜ}.toFinset.Nonempty := by
-  simp_rw [Set.toFinset_nonempty, Set.nonempty_def, Set.mem_ofPred_eq]
-  use 0
-  have h : Finset.Iic (0 : Fin (n+1)) = {0} := Finset.Iic_bot
-  rw [h, vol_singleton]
-  apply degree_le_vol_complement
+    {i : Fin (n+1) | vol G' (Iic i)ᶜ ≤ vol G' (Iic i)}.toFinset.Nonempty :=
+  ⟨⊤, by simp [vol_empty]⟩
 
 def r : Fin (n+1) :=
-  {i : Fin (n+1) | vol G' (Finset.Iic i) ≤ vol G' (Finset.Iic i)ᶜ}.toFinset.max' (nonempty_helper G')
+  {i : Fin (n+1) | vol G' (Iic i)ᶜ ≤ vol G' (Iic i)}.toFinset.min' (nonempty_helper G')
+
+lemma r_le_iff {i : Fin (n+1)} :
+    r G' ≤ i ↔ vol G' (Iic i)ᶜ ≤ vol G' (Iic i) := by
+  refine ⟨fun hi ↦ ?_, fun hi ↦ min'_le _ _ (Set.mem_toFinset.mpr hi)⟩
+  have hs := Iic_subset_Iic.mpr hi
+  refine (vol_monotone G' (compl_le_compl hs)).trans (le_trans ?_ (vol_monotone G' hs))
+  exact Set.mem_toFinset.mp (min'_mem _ (nonempty_helper G'))
 
 def shift (f : Fin (n+1) → ℝ) : Fin (n+1) → ℝ := fun i ↦ f (r G') - f i
 
@@ -314,7 +317,13 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
         rw [hf', shift_pos_n_eq_zero G' hf, zero_pow two_ne_zero]
       _ = α ^ 2 / 2 * ((∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) *
           min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ)) ^ 2 /
-          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := sorry
+          (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
+        congr 3
+        refine sum_congr rfl fun i _ ↦ ?_
+        by_cases hi : r G' ≤ i.castSucc
+        · simp [hf', shift, hf hi, hf (hi.trans i.castSucc_lt_succ.le)]
+        · rw [r_le_iff] at hi
+          rw [min_eq_left (le_of_not_ge hi)]
       _ = (∑ i : Fin n, (f' i.castSucc ^ 2 - f' i.succ ^ 2) *
           (α * min (vol G' (Iic i.castSucc)) (vol G' (Iic i.castSucc)ᶜ))) ^ 2 /
           (2 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
