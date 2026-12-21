@@ -37,7 +37,7 @@ theorem sum_g_mul_degree_eq_zero (s : Finset V) :
     sum_ite_mem, univ_inter, ← Nat.cast_sum, vol, mul_comm]
 
 theorem R_g (s : Finset V) : R G (g G s) = (vol G univ : ℝ) * ↑|∂ G s| / (↑(vol G s) * ↑(vol G sᶜ)) := by
-  have h_num : ∑ (u : V) (v : V) with G.Adj u v, (g G s u - g G s v) ^ 2 = 2 * (vol G univ : ℝ) ^ 2 * |∂ G s| := by
+  have h_num : ∑ u ∼[G] v, (g G s u - g G s v) ^ 2 = 2 * (vol G univ : ℝ) ^ 2 * |∂ G s| := by
     simp_rw [univ_product_univ, g, Pi.natCast_def, Pi.sub_apply, Pi.mul_apply, sub_sub_sub_cancel_right,
       ← mul_sub, mul_pow, ← mul_sum, Set.indicator_apply, mem_coe, Pi.one_apply]
     have h (x : V × V) : ((if x.1 ∈ s then (1 : ℝ) else 0) - if x.2 ∈ s then 1 else 0) ^ 2
@@ -141,10 +141,6 @@ end easy
 
 
 noncomputable section hard
-
--- Sum over ordered adjacent pairs, counting each edge in both orientations.
-local macro "∑ " i:ident " ∼[" g:term "] " j:ident ", " body:term:67 : term =>
-  `(∑ ($i:ident) ($j:ident) with ($g).Adj $i $j, $body)
 
 lemma sum_adj_comm (F : V → V → ℝ) : (∑ i ∼[G] j, F i j) = ∑ i ∼[G] j, F j i := by
   apply sum_nbij' Prod.swap Prod.swap <;> simp [G.adj_comm]
@@ -258,13 +254,13 @@ theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree 
        rw [Pi.posPart_apply, Pi.negPart_apply];
        exact sub_sq_le_sq_add_sq (posPart_nonneg g _) (negPart_nonneg g _);
   calc
-    _ ≤ (∑ (i) (j) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2) + ∑ (i) (j) with G'.Adj i j, ((g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, g⁺ i ^ 2 * G'.degree i + 2 * ∑ i, g⁻ i ^ 2 * G'.degree i) := by
+    _ ≤ (∑ i ∼[G'] j, ((g⁺ i - g⁺ j) ^ 2) + ∑ i ∼[G'] j, ((g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, g⁺ i ^ 2 * G'.degree i + 2 * ∑ i, g⁻ i ^ 2 * G'.degree i) := by
       apply min_le_mediant'; repeat positivity;
-    _ = (∑ (i) (j) with G'.Adj i j, ((g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
+    _ = (∑ i ∼[G'] j, ((g⁺ i - g⁺ j) ^ 2 + (g⁻ i - g⁻ j) ^ 2)) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
       simp_rw [← mul_add, ← sum_add_distrib, add_mul];
-    _ ≤ (∑ (i) (j) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
+    _ ≤ (∑ i ∼[G'] j, (f i - f j) ^ 2) / (2 * ∑ i, (g⁺ i ^ 2 + g⁻ i ^ 2) * G'.degree i) := by
       gcongr; simp_rw [h1]
-    _ ≤ (∑ (i) (j) with G'.Adj i j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
+    _ ≤ (∑ i ∼[G'] j, (f i - f j) ^ 2) / (2 * ∑ i, f i ^ 2 * G'.degree i) := by gcongr;
     _ = R G' f := rfl
 
 lemma sum_mul_degree_eq_sum_sub_mul_vol_Iic {f : Fin (n+1) → ℝ} (h0 : f (Fin.last n) = 0) :
@@ -332,23 +328,23 @@ lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone
         apply pow_le_pow_left₀ (sum_nonneg fun i _ ↦ mul_nonneg (hd i) (by positivity))
         exact sum_le_sum fun i _ ↦
           mul_le_mul_of_nonneg_left (alpha_mul_min_vol_le_cut G' i.castSucc) (hd i)
-      _ = (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, |f' i ^ 2 - f' j ^ 2|) ^ 2 /
+      _ = (∑ i ∼[G'] j, |f' i ^ 2 - f' j ^ 2|) ^ 2 /
           (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
         rw [sum_adj_abs_sub_eq_two_mul_sum_cut G' (shift_pos_sq_antitone G' hf)]
         ring
-      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *
-          (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
+      _ ≤ (∑ i ∼[G'] j, (f' i + f' j) ^ 2) *
+          (∑ i ∼[G'] j, (f' i - f' j) ^ 2) /
           (8 * (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) ^ 2) := by
         apply div_le_div_of_nonneg_right _ (by positivity)
         simpa only [sum_filter, sum_product, sq_sub_sq, abs_mul, sq_abs] using
           sum_mul_sq_le_sq_mul_sq ((univ ×ˢ univ).filter fun p ↦ G'.Adj p.1 p.2)
             (fun p ↦ |f' p.1 + f' p.2|) (fun p ↦ |f' p.1 - f' p.2|)
-      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *
-          (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
-          (2 * (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i + f' j) ^ 2) *
+      _ ≤ (∑ i ∼[G'] j, (f' i + f' j) ^ 2) *
+          (∑ i ∼[G'] j, (f' i - f' j) ^ 2) /
+          (2 * (∑ i ∼[G'] j, (f' i + f' j) ^ 2) *
             (∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i)) :=
         sweep_div_le_of_le_four_mul (by positivity) (by positivity) (sum_adj_add_sq_le G' f')
-      _ ≤ (∑ (i : Fin (n + 1)) (j : Fin (n + 1)) with G'.Adj i j, (f' i - f' j) ^ 2) /
+      _ ≤ (∑ i ∼[G'] j, (f' i - f' j) ^ 2) /
           (2 * ∑ i : Fin (n + 1), f' i ^ 2 * G'.degree i) := by
         rw [mul_assoc (2 : ℝ), mul_left_comm (2 : ℝ)]
         exact mul_div_mul_left_le (by positivity)
