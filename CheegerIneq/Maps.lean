@@ -10,19 +10,13 @@ variable [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel G'.Adj]
 
 variable [DecidableEq V] [DecidableEq W]
 
-theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.degree v := by
-  rw [degree, eq_comm]
-  apply Finset.card_bijective f (RelIso.bijective f)
-  intro w
-  simp_rw [mem_neighborFinset, f.map_adj_iff]
-
 theorem Iso.map_vol_eq_vol (f : G ≃g G') (s : Finset V) : vol G' (s.map f) = vol G s := by
   unfold vol
   rw [Finset.sum_map]
-  exact Finset.sum_congr rfl fun v _ ↦ Iso.map_degree_eq_degree f v
+  exact Finset.sum_congr rfl fun v _ ↦ f.degree_eq v
 
 theorem sum_fun_mul_degree_map (e : G ≃g G') (g : W → ℝ) : ∑ w : W, g w * G'.degree w = ∑ v : V, g (e v) * G.degree v := by
-  simp_rw [← Iso.map_degree_eq_degree e]
+  simp_rw [← e.degree_eq]
   rw [Fintype.sum_equiv (e : V ≃ W) (fun v => g (e v) * G'.degree (e v)) (fun w => g w * G'.degree w)]
   intro v
   rfl
@@ -56,7 +50,7 @@ theorem extracted (f : G ≃g G') (x : { f : W → ℝ // ∑ v : W, f v * ↑(G
   · apply Finset.sum_equiv f
     · simp
     · intro v _
-      rw [← Iso.map_degree_eq_degree f v]
+      rw [← f.degree_eq v]
       rfl
 
 theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
