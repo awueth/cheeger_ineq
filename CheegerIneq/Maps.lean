@@ -8,29 +8,13 @@ variable {V W : Type*} {G : SimpleGraph V} {G' : SimpleGraph W}
 
 variable [Fintype V] [Fintype W] [DecidableRel G.Adj] [DecidableRel G'.Adj]
 
-variable [DecidableEq V] [DecidableEq W]
-
-theorem Iso.map_degree_eq_degree (f : G ≃g G') (v : V) : G'.degree (f v) = G.degree v := by
-  rw [degree, eq_comm]
-  apply Finset.card_bijective f (RelIso.bijective f)
-  intro w
-  simp_rw [mem_neighborFinset, f.map_adj_iff]
-
 theorem Iso.map_vol_eq_vol (f : G ≃g G') (s : Finset V) : vol G' (s.map f) = vol G s := by
-  simp [vol, Iso.map_degree_eq_degree]
+  unfold vol
+  rw [Finset.sum_map]
+  exact Finset.sum_congr rfl fun v _ ↦ f.degree_eq v
 
 theorem sum_fun_mul_degree_map (e : G ≃g G') (g : W → ℝ) : ∑ w : W, g w * G'.degree w = ∑ v : V, g (e v) * G.degree v := by
-  simp_rw [← Iso.map_degree_eq_degree e]
-  rw [Fintype.sum_equiv (e : V ≃ W) (fun v => g (e v) * G'.degree (e v)) (fun w => g w * G'.degree w)]
-  simp
-
-theorem important (f : G ≃g G') : ⇑f ∘ ⇑f.symm = id := by
-  funext w
-  simp
-
-theorem important' (f : G ≃g G') : ⇑f.symm ∘ ⇑f = id := by
-  funext w
-  simp
+  simpa using (e.toEquiv.sum_comp fun w ↦ g w * G'.degree w).symm
 
 def myEquiv (e : G ≃g G') :
     { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 } ≃ { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } :=
@@ -39,8 +23,8 @@ def myEquiv (e : G ≃g G') :
       ⟨g.1 ∘ e.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e g, g.2.1], by rw [ne_eq, ← e.eq_comp_symm g.1 (0 : V → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩,
     invFun := fun g =>
       ⟨g.1 ∘ e.symm.toEquiv, ⟨by simp [← sum_fun_mul_degree_map e.symm g, g.2.1], by rw [ne_eq, ← e.symm.eq_comp_symm g.1 (0 : W → ℝ), Pi.zero_comp]; exact g.2.2⟩⟩
-    left_inv := by simp [Function.LeftInverse, Function.comp.assoc, important],
-    right_inv := by simp [Function.RightInverse, Function.LeftInverse, Function.comp.assoc, important']
+    left_inv := by simp [Function.LeftInverse, Function.comp_assoc],
+    right_inv := by simp [Function.RightInverse, Function.LeftInverse, Function.comp_assoc]
   }
 theorem extracted (f : G ≃g G') (x : { f : W → ℝ // ∑ v : W, f v * ↑(G'.degree v) = 0 ∧ f ≠ 0 }) :
     R G ((myEquiv f) x) = R G' x := by
@@ -53,7 +37,8 @@ theorem extracted (f : G ≃g G') (x : { f : W → ℝ // ∑ v : W, f v * ↑(G
   · apply Finset.sum_equiv f
     · simp
     · intro v _
-      simp [myEquiv, Iso.map_degree_eq_degree f v]
+      rw [← f.degree_eq v]
+      rfl
 
 theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
   unfold gap
@@ -64,9 +49,9 @@ variable {α : Type*} [Fintype α] [DecidableEq α] {β : Type*} [Fintype β] [D
 
 theorem Finset.map_compl_eq_compl_map  (f : α ≃ β) (s : Finset α) :
     (s.map f)ᶜ = sᶜ.map f.toEmbedding := by
-  apply Finset.coe_injective
-  simp only [coe_compl, coe_map, Equiv.coe_toEmbedding]
-  exact Eq.symm (Equiv.image_compl f ↑s)
+  simp [compl_eq_univ_sdiff, map_sdiff]
+
+variable [DecidableEq V] [DecidableEq W]
 
 theorem Finset.map_cut_eq_cut_map (f : G ≃g G') (s : Finset V) :
     |∂ G' (s.map f)| = |∂ G s| := by

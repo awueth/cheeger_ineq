@@ -15,7 +15,7 @@ fun_of_deg_zero
 fun_of_deg_zero
 cheegerEasy
 cheegerIneq_hard
-sweep
+Finset.Iic
 minSweepConductance
 shift
 min_pos_neg_le_gap
