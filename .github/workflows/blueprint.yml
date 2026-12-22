@@ -48,16 +48,17 @@ jobs:
       - name: Cache dependency documentation
         uses: actions/cache@v5
         with:
-          # Regenerate references.json together with the uncached doc/references.bib.
           path: |
             .lake/build/api-docs.db
             .lake/build/doc-data
-            !.lake/build/doc-data/CheegerIneq*
-            !.lake/build/doc-data/references.json*
           key: doc-gen4-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
 
       - name: Build API documentation
-        run: lake -R -Kenv=dev build CheegerIneq:docs
+        run: |
+          # The cached build records outlive the site moved to _site/docs.
+          # Force both the bibliography prepass and HTML generation on every runner.
+          rm -f .lake/build/doc-data/references.json* .lake/build/doc-data/*.docs_built*
+          lake -R -Kenv=dev build CheegerIneq:docs
 
       - name: Assemble site
         if: github.event_name == 'push'
