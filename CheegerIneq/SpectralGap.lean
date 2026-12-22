@@ -37,13 +37,13 @@ theorem R_le_two [DecidableEq V] (f : V → ℝ) : R G f ≤ 2 := by
   rw [← dotProduct_add, ← add_mulVec, dotProduct_mulVec_degMatrix_add_adjMatrix]
   positivity
 
-def gap : ℝ := ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0}, R G f
+def spectralGap : ℝ := ⨅ f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0}, R G f
 
-theorem gap_nonneg : 0 ≤ gap G :=
+theorem spectralGap_nonneg : 0 ≤ spectralGap G :=
   Real.iInf_nonneg (fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} => R_nonneg G f)
 
-theorem gap_le_two [DecidableEq V] : gap G ≤ 2 := by
-  unfold gap
+theorem spectralGap_le_two [DecidableEq V] : spectralGap G ≤ 2 := by
+  unfold spectralGap
   rcases isEmpty_or_nonempty { f : V → ℝ // ∑ v : V, f v * ↑(G.degree v) = 0 ∧ f ≠ 0 } with h | h;
   · simp
   · let h' := h

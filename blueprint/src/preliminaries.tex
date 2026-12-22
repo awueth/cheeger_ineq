@@ -95,8 +95,8 @@ Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of ed
 \end{definition}
 
 \begin{definition}
-  \label{def:gap}
-  \lean{gap}
+  \label{def:spectralGap}
+  \lean{spectralGap}
   \leanok
   We define the spectral gap of \( G \) as
   \[
@@ -114,9 +114,9 @@ this is the reason for the factor two in the denominator of the definition of th
 This notation is different from the one used by \href{https://www.math.ucsd.edu/~fan/cbms.pdf}{Chung}, where \( \sum_{u \sim v } F(u, v) \) stands for \( \sum_{u, v} 1_{u \sim v, u < v} F(u, v) \) and an order on the vertices is implicitly assumed. We don't use this definition since we want to avoid choosing an order on \( V \).
 
 \begin{theorem}
-  \label{prop:gap_le_two}
-  \lean{gap_le_two}
-  \uses{def:gap}
+  \label{prop:spectralGap_le_two}
+  \lean{spectralGap_le_two}
+  \uses{def:spectralGap}
   \leanok
   \( \lambda_G \leq 2 \)
 \end{theorem}

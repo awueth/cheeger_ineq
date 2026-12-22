@@ -18,7 +18,7 @@ If all vertices have positive degree, taking the infimum over \( f \) therefore 
   \label{thm:cheeger_hard}
   \lean{cheegerIneq_hard}
   \leanok
-  \uses{def:cheeger_constant, def:gap}
+  \uses{def:cheeger_constant, def:spectralGap}
   \[
     \frac{h_G^2}{2} \leq \lambda_G 
   \]
@@ -72,8 +72,8 @@ We will show that \( \alpha_G^2 / 2 \leq R_G(g_-) \) and \( \alpha_G^2 / 2 \leq 
 To prove \( \alpha_G^2 / 2 \leq R_G(f) \), we need the following lemma.
 
 \begin{lemma}
-  \label{lem:min_Rfp_Rfn_le_gap}
-  \lean{min_pos_neg_le_gap}
+  \label{lem:min_Rfp_Rfn_le_spectralGap}
+  \lean{min_pos_neg_le_spectralGap}
   \uses{def:rayleigh, def:shift}
   \leanok
   For at least one of the parts \( g_\pm \) we have
@@ -110,10 +110,10 @@ each of which is justified by its own lemma.
   \]
 \end{theorem}
 \begin{proof}
-  \uses{lem:sum_by_parts, lem:alpha_mul_min_vol_le_cut, lem:min_Rfp_Rfn_le_gap, lem:foo1, lem:foo2, lem:foo3, lem:support}
+  \uses{lem:sum_by_parts, lem:alpha_mul_min_vol_le_cut, lem:min_Rfp_Rfn_le_spectralGap, lem:foo1, lem:foo2, lem:foo3, lem:support}
   \leanok
 
-  According to lemma \ref{lem:min_Rfp_Rfn_le_gap} we have \( R_{G}(g_{-}) \leq R_{G}(f) \) or \( R_{G}(g_{+}) \leq R_{G}(f) \).
+  According to lemma \ref{lem:min_Rfp_Rfn_le_spectralGap} we have \( R_{G}(g_{-}) \leq R_{G}(f) \) or \( R_{G}(g_{+}) \leq R_{G}(f) \).
   We only present the proof here for the latter case with \( \sum_i g_+(i)^2 d(i)>0 \), as the proof for the first case is almost identical.
   We use that \( g_+ \) is nonincreasing and \( g_+(n)=0 \).
 

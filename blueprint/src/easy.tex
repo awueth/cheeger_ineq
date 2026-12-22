@@ -120,14 +120,14 @@ We are now ready to prove the main theorem.
   \label{thm:cheeger_easy}
   \lean{cheegerEasy}
   \leanok
-  \uses{def:cheeger_constant, def:gap}
+  \uses{def:cheeger_constant, def:spectralGap}
   \[
     \lambda_G \leq 2 h_G
   \]
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:sum_g_mul_degree_eq_zero, lem:rayleigh_of_g, lem:R_fun_of_deg_zero, prop:gap_le_two, prop:conductance_le_one, lem:g_ne_zero}
+  \uses{lem:sum_g_mul_degree_eq_zero, lem:rayleigh_of_g, lem:R_fun_of_deg_zero, prop:spectralGap_le_two, prop:conductance_le_one, lem:g_ne_zero}
   Let \( S \) be a such that \( \varphi(S) = h_G \). If \( S = \varnothing \) or \( S = V\) we have
   \( h_G = 1 \) and the theorem follows immeadiately by proposition \ref{prop:conductance_le_one}.
   We can therefore assume from now on that \( S \) is a nonempty proper subset of \( V \).

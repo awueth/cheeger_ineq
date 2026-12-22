@@ -116,10 +116,10 @@ theorem fBddBelow (hV : Nonempty V) :
   apply BddBelow.range_mono (fun _ ↦ 0) (fun f : {f : V → ℝ // ∑ v, f v * G.degree v = 0 ∧ f ≠ 0} => R_nonneg G ↑f)
   simp_rw [Set.range_const, bddBelow_singleton]
 
-theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
+theorem cheegerEasy : spectralGap G ≤ 2 * (minConductance G : ℝ) := by
   obtain ⟨s, _, h⟩ := exists_mem_eq_inf' (univ.powerset_nonempty) (conductance G)
   rw [minConductance, h]
-  by_cases hs : s.Nonempty ∧ s ⊂ univ; swap; simp [conductance, hs, gap_le_two]
+  by_cases hs : s.Nonempty ∧ s ⊂ univ; swap; simp [conductance, hs, spectralGap_le_two]
   obtain ⟨u, hu⟩ := hs.1
   have hV : Nonempty V := Nonempty.intro u
   by_cases hd : ∀ v, 0 < G.degree v;
@@ -127,9 +127,9 @@ theorem cheegerEasy : gap G ≤ 2 * (minConductance G : ℝ) := by
       obtain ⟨v, _, hv⟩ := Finset.exists_of_ssubset hs.2
       exact ⟨sum_g_mul_degree_eq_zero G s, g_ne_zero hu hv (hd v)⟩
     calc
-      gap G ≤ R G (g G s) := by rw [gap]; apply csInf_le (fBddBelow G hV) (Set.mem_range_self ⟨g G s, hg⟩);
+      spectralGap G ≤ R G (g G s) := by rw [spectralGap]; apply csInf_le (fBddBelow G hV) (Set.mem_range_self ⟨g G s, hg⟩);
       _ ≤ 2 * (conductance G s) := R_g_le_two_mul_conductance G s
-  · suffices h0 : gap G = 0 by rw [h0]; positivity
+  · suffices h0 : spectralGap G = 0 by rw [h0]; positivity
     simp_rw [not_forall, not_lt, nonpos_iff_eq_zero] at hd
     obtain ⟨v0, hv0⟩ := hd
     refine ciInf_eq_of_forall_ge_of_forall_gt_exists_lt (fun f ↦ R_nonneg G f) ?_
@@ -244,7 +244,7 @@ theorem sum_sq_deg_le {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0
   rw [← mul_sum, ← mul_sum, ← mul_sum, hf, mul_zero, mul_zero, sub_zero, le_add_iff_nonneg_left]
   positivity
 
-theorem min_pos_neg_le_gap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0)
+theorem min_pos_neg_le_spectralGap {f : Fin (n+1) → ℝ} (hf : ∑ i, f i * G'.degree i = 0)
     (hpos : 0 < ∑ i, f i ^ 2 * G'.degree i) :
     (0 < ∑ i, (shift G' f)⁺ i ^ 2 * G'.degree i ∧ R G' (shift G' f)⁺ ≤ R G' f) ∨
     (0 < ∑ i, (shift G' f)⁻ i ^ 2 * G'.degree i ∧ R G' (shift G' f)⁻ ≤ R G' f) := by
@@ -342,7 +342,7 @@ lemma minSweepConductance_sq_div_two_le_R_of_sweep {f' : Fin (n+1) → ℝ}
 lemma minSweepConductance_sq_div_two_le_R {f : Fin (n+1) → ℝ} (hf : Monotone f)
   (h0 : ∑ i, f i * G'.degree i = 0) (hpos : 0 < ∑ i : Fin (n + 1), f i ^ 2 * ↑(G'.degree i)) :
     minSweepConductance G' ^ 2 / 2 ≤ R G' f := by
-  rcases min_pos_neg_le_gap G' h0 hpos with ⟨hp, h⟩ | ⟨hn, h⟩
+  rcases min_pos_neg_le_spectralGap G' h0 hpos with ⟨hp, h⟩ | ⟨hn, h⟩
   · have hm := shift_pos_sq_antitone G' hf
     refine (minSweepConductance_sq_div_two_le_R_of_sweep G' hp (.inl hm) ?_).trans h
     refine (sum_mul_degree_eq_sum_sub_mul_vol_Iic G' ?_).trans (sum_congr rfl fun i _ ↦ ?_)
@@ -368,9 +368,9 @@ instance instDecidableRelFinAdj : DecidableRel (G.overFin hc).Adj := by
 -- If n = 0, then minConductance = 1 and gap = 0.
 -- maybe replace hn by Nontrivial V
 include hc in
-theorem cheegerIneq_hard [DecidableEq V] (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ gap G := by
-  suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ gap G' by
-    rw [← minConductance_equiv (G.overFinIso hc), ← gap_equiv (G.overFinIso hc)]
+theorem cheegerIneq_hard [DecidableEq V] (hn : 0 < n) : (minConductance G : ℝ)^2 / 2 ≤ spectralGap G := by
+  suffices ∀ G' : SimpleGraph (Fin (n + 1)), ∀ _ : DecidableRel G'.Adj, (minConductance G' : ℝ)^2 / 2 ≤ spectralGap G' by
+    rw [← minConductance_equiv (G.overFinIso hc), ← spectralGap_equiv (G.overFinIso hc)]
     exact this (G.overFin hc) (instDecidableRelFinAdj G hc)
   intro G' _
   apply le_ciInf

@@ -40,8 +40,8 @@ theorem extracted (f : G ≃g G') (x : { f : W → ℝ // ∑ v : W, f v * ↑(G
       rw [← f.degree_eq v]
       rfl
 
-theorem gap_equiv (f : G ≃g G') : gap G' = gap G := by
-  unfold gap
+theorem spectralGap_equiv (f : G ≃g G') : spectralGap G' = spectralGap G := by
+  unfold spectralGap
   refine Equiv.iInf_congr (myEquiv f) ?_
   exact fun x ↦ extracted f x
 

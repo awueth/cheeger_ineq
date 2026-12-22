@@ -5,8 +5,8 @@ conductance
 conductance_le_one
 minConductance
 R
-gap
-gap_le_two
+spectralGap
+spectralGap_le_two
 g
 g_ne_zero
 sum_g_mul_degree_eq_zero
@@ -18,7 +18,7 @@ cheegerIneq_hard
 Finset.Iic
 minSweepConductance
 shift
-min_pos_neg_le_gap
+min_pos_neg_le_spectralGap
 minSweepConductance_sq_div_two_le_R
 minSweepConductance_sq_div_two_le_R_of_sweep
 sum_mul_degree_eq_sum_sub_mul_vol_Iic
