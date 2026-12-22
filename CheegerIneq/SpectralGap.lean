@@ -4,6 +4,7 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.LinearAlgebra.Matrix.PosDef -- To get the positivity tactic working in R_nonneg, probably there is a better import
 import CheegerIneq.GraphMatrices
+import CheegerIneq.RayleighQuotient
 
 open BigOperators Finset Matrix
 
@@ -18,6 +19,26 @@ theorem R_eq_lapMatrix_div_degMatrix [DecidableEq V] (f : V → ℝ) : R G f = f
   rw [R, Finset.sum_filter, Finset.sum_product, ← Matrix.toLinearMap₂'_apply',
     SimpleGraph.lapMatrix_toLinearMap₂', SimpleGraph.dotProduct_mulVec_degMatrix, div_div]
   simp_rw [mul_assoc (G.degree _ : ℝ), ← sq, mul_comm (G.degree _ : ℝ)]
+
+theorem R_eq_normalizedLapMatrix_rayleighQuotient [DecidableEq V] (f : V → ℝ) :
+    R G f = G.normalizedLapMatrix.rayleighQuotient (fun v ↦ Real.sqrt (G.degree v : ℝ) * f v) := by
+  symm
+  rw [Matrix.rayleighQuotient_eq_dotProduct, R_eq_lapMatrix_div_degMatrix]
+  unfold SimpleGraph.normalizedLapMatrix
+  congr 1
+  · rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, ← mulVec_transpose,
+      diagonal_transpose]
+    simp_rw [← Matrix.toLinearMap₂'_apply', SimpleGraph.lapMatrix_toLinearMap₂']
+    congr 1
+    refine sum_congr rfl fun v _ ↦ sum_congr rfl fun u _ ↦ ?_
+    by_cases h : G.Adj v u
+    · have := h.degree_pos_left
+      have := h.degree_pos_right
+      simp (disch := positivity) [h, mulVec_diagonal, inv_mul_cancel_left₀]
+    · simp [h]
+  · rw [SimpleGraph.dotProduct_mulVec_degMatrix]
+    refine sum_congr rfl fun v _ ↦ ?_
+    rw [← sq, mul_pow, Real.sq_sqrt (by positivity), sq, mul_assoc]
 
 theorem R_nonneg (f : V → ℝ) : 0 ≤ R G f := by positivity
 
