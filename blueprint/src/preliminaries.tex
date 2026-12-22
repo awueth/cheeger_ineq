@@ -120,6 +120,13 @@ This notation is different from the one used by \href{https://www.math.ucsd.edu/
   \leanok
   \( \lambda_G \leq 2 \)
 \end{theorem}
+\begin{proof}
+  \leanok
+  If there are no admissible functions, the infimum is zero by convention in Lean.
+  Otherwise, choose an admissible function \( f \). Then
+  \( \lambda_G \leq R_G(f) \leq 2 \), where the last inequality follows by summing
+  \( (f(u)-f(v))^2 \leq 2(f(u)^2+f(v)^2) \) over adjacent vertices.
+\end{proof}
 
 \begin{theorem}[Cheegers Inequality]
   \label{thm:Cheegers Inequality}
