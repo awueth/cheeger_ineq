@@ -105,13 +105,13 @@ Let \( S \) be a subset of \( V \). We denote by $|\partial S|$ the number of ed
   where the infimum ranges over all nonzero functions \( f : V \to \mathbb{R} \) with \( \sum_v f(v) d_v = 0 \).
 \end{definition}
 
-Chung calls the fraction on the right-hand side the Rayleigh quotient of the normalised graph laplacian \cite{chungspectral}, we will just call it the \emph{Rayleigh quotient} and denote it by \( R_{G}(f) \). 
+\href{https://www.math.ucsd.edu/~fan/cbms.pdf}{Chung} calls the fraction on the right-hand side the Rayleigh quotient of the normalised graph laplacian, we will just call it the \emph{Rayleigh quotient} and denote it by \( R_{G}(f) \).
 
 Whenever we write \( \sum_{u \sim v } F(u, v) \) we mean \( \sum_{u, v \in V} 1_{u \sim v} F(u, v) \),
 where \( 1_{u \sim v} \) is one if \( u \) and \( v \) are adjacent and zero otherwise. 
 Therefore, every pair of adjacent vertices appears twice in the sum, 
 this is the reason for the factor two in the denominator of the definition of the spectral gap.
-This notation is different from the one used by Chung \cite{chungspectral}, where \( \sum_{u \sim v } F(u, v) \) stands for \( \sum_{u, v} 1_{u \sim v, u < v} F(u, v) \) and an order on the vertices is implicitly assumed. We don't use this definition since we want to avoid choosing an order on \( V \). 
+This notation is different from the one used by \href{https://www.math.ucsd.edu/~fan/cbms.pdf}{Chung}, where \( \sum_{u \sim v } F(u, v) \) stands for \( \sum_{u, v} 1_{u \sim v, u < v} F(u, v) \) and an order on the vertices is implicitly assumed. We don't use this definition since we want to avoid choosing an order on \( V \).
 
 \begin{theorem}
   \label{prop:gap_le_two}
